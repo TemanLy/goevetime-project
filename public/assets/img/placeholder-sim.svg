@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 108" width="172" height="108" role="img" aria-label="Contoh foto SIM (placeholder)">
+  <!-- PLACEHOLDER: diganti foto SIM yang diunggah penyewa (disimpan private, dibuka lewat route admin) -->
+  <rect width="172" height="108" fill="#EAE6DC"/>
+  <!-- Kartu -->
+  <rect x="8" y="8" width="156" height="92" rx="4" fill="#FBFAF6" stroke="#8A8577" stroke-width="1.5"/>
+  <!-- Kepala kartu -->
+  <rect x="8.75" y="8.75" width="154.5" height="14" fill="#1B1F1D"/>
+  <text x="16" y="19" font-family="monospace" font-size="8" font-weight="600" fill="#E8A317">SIM A</text>
+  <rect x="50" y="13.5" width="50" height="4" rx="1" fill="#5A615C"/>
+  <!-- Foto -->
+  <rect x="16" y="30" width="34" height="44" rx="2" fill="#EAE6DC" stroke="#8A8577"/>
+  <circle cx="33" cy="46" r="7" fill="none" stroke="#8A8577" stroke-width="1.5"/>
+  <path d="M22 70c1.5-7 6-10 11-10s9.5 3 11 10" fill="none" stroke="#8A8577" stroke-width="1.5"/>
+  <!-- Nomor SIM -->
+  <rect x="60" y="30" width="80" height="6" rx="1" fill="#1B1F1D"/>
+  <!-- Baris data -->
+  <g fill="#D6D0C2">
+    <rect x="60" y="44" width="70" height="4" rx="1"/>
+    <rect x="60" y="54" width="56" height="4" rx="1"/>
+    <rect x="60" y="64" width="84" height="4" rx="1"/>
+    <rect x="60" y="74" width="44" height="4" rx="1"/>
+  </g>
+  <!-- Masa berlaku -->
+  <rect x="16" y="84" width="24" height="4" rx="1" fill="#D6D0C2"/>
+  <rect x="44" y="83" width="40" height="6" rx="1" fill="#E8A317"/>
+</svg>

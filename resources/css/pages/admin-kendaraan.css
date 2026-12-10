@@ -1,0 +1,78 @@
+/* ==========================================================================
+   pages/admin-kendaraan.css — Khusus admin/kendaraan.html
+   Isi: unit (sel unit di tabel), vehicle-form (tata letak form tambah/ubah)
+   Kerangka admin, admin-toolbar/search/pager, tabs, table, form-section,
+   plate--sm, badge--service ada di components.css
+   Bergantung pada tokens.css, base.css, components.css
+   ========================================================================== */
+
+/* ---- Sel unit: foto kecil + nama + kategori ---------------------------- */
+.unit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* max-width: none -> lebar gambar ikut dihitung saat tabel menentukan
+   lebar kolom (max-width: 100% dari base.css membuatnya dianggap 0) */
+.unit__image {
+  flex-shrink: 0;
+  max-width: none;
+  width: 4rem;
+  height: 2.5rem;
+  object-fit: cover;
+  background: var(--paper-sunken);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.unit__name {
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+/* ---- Form tambah / ubah ------------------------------------------------ */
+/* Mobile: bar admin menempel di atas (4rem), jadi anchor #form-kendaraan
+   diberi jarak tambahan (di luar scroll-padding-top dari base.css) */
+.vehicle-form {
+  display: grid;
+  gap: var(--space-4);
+  scroll-margin-top: 4rem;
+}
+
+.vehicle-form__layout {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.vehicle-form__main {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.vehicle-form__aside {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.vehicle-form__actions {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (min-width: 64em) {
+  .vehicle-form {
+    scroll-margin-top: 0;
+  }
+
+  .vehicle-form__layout {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+
+  .vehicle-form__aside {
+    position: sticky;
+    top: var(--space-5);
+  }
+}

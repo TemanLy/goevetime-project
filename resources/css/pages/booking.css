@@ -1,0 +1,51 @@
+/* ==========================================================================
+   pages/booking.css — Khusus Form pemesanan (booking.html)
+   Komponen form-section, choice, summary, progress-steps ada di components.css
+   Bergantung pada tokens.css, base.css, components.css
+   ========================================================================== */
+
+/* Mobile: form -> ringkasan (berisi tombol kirim)
+   Desktop: form di kiri, ringkasan menempel (sticky) di kanan */
+.booking {
+  display: grid;
+  /* Kolom eksplisit: tanpa ini lebar kolom ikut isi terlebar dan halaman
+     melebar 2px di layar 375px */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.booking__form {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.booking__account {
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper-sunken);
+  border-left: 4px solid var(--road);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.booking__back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 64em) {
+  .booking {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    column-gap: var(--space-7);
+    align-items: start;
+  }
+
+  .booking__summary {
+    position: sticky;
+    top: var(--space-5);
+  }
+}

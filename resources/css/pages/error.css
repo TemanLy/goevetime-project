@@ -1,0 +1,149 @@
+/* ==========================================================================
+   pages/error.css — Dipakai bersama errors/404, 403, 419, 500, 503
+   (di Laravel: satu layout resources/views/errors/layout.blade.php)
+   Isi: error (layout), rambu SVG, pelat kode, tombol, baris bantuan
+   Header ringkas memakai .site-header + .site-header__brand dari
+   components.css (tanpa menu/@auth supaya aman saat sistem bermasalah).
+   Bergantung pada tokens.css, base.css, components.css
+   ========================================================================== */
+
+/* Halaman setinggi layar: header -> isi (mengisi sisa) -> bantuan */
+.error-page {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.error {
+  position: relative;
+  display: grid;
+  align-items: center;
+  padding-block: var(--space-7) var(--space-8);
+}
+
+/* Marka jalan putus-putus di dasar halaman (sama dengan .page-head) */
+.error::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--signal) 0 2rem,
+    transparent 2rem 3.5rem
+  );
+}
+
+/* Mobile: rambu + pelat di atas teks. Tablet ke atas: tiang rambu di kiri */
+.error__inner {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 52rem;
+}
+
+@media (min-width: 48em) {
+  .error__inner {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: start;
+  }
+}
+
+/* ---- Rambu + pelat kode ------------------------------------------------ */
+.error__post {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+@media (min-width: 48em) {
+  .error__post {
+    justify-items: center;
+    padding-bottom: var(--space-5);
+    border-bottom: var(--border-width) solid var(--ink);
+  }
+}
+
+/* Ilustrasi rambu: satu gaya garis, aksen kuning marka (dekoratif) */
+.error__sign {
+  width: 6rem;
+  height: 6rem;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 48em) {
+  .error__sign {
+    width: 8rem;
+    height: 8rem;
+  }
+}
+
+.error__sign-accent {
+  fill: var(--signal);
+}
+
+.error__sign-paper {
+  fill: var(--paper-raised);
+}
+
+/* Kode error sebagai pelat nomor besar.
+   .plate punya justify-self: start; di tiang rambu (tablet ke atas) ditengahkan */
+@media (min-width: 48em) {
+  .error__plate {
+    justify-self: center;
+  }
+}
+
+.error__plate .plate__number {
+  font-size: var(--text-3xl);
+  letter-spacing: 0.12em;
+}
+
+/* ---- Teks -------------------------------------------------------------- */
+.error__body {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.error__title {
+  font-size: var(--text-3xl);
+}
+
+@media (min-width: 64em) {
+  .error__title {
+    font-size: var(--text-4xl);
+  }
+}
+
+.error__lead {
+  max-width: 34rem;
+  font-size: var(--text-lg);
+}
+
+/* Peringatan penting di dalam penjelasan (mis. jangan transfer ulang) */
+.error__lead strong {
+  font-weight: var(--weight-semibold);
+}
+
+.error__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.error__help {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: var(--border-width) dashed var(--line-strong);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}

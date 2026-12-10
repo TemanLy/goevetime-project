@@ -1,0 +1,46 @@
+/* ==========================================================================
+   pages/pesanan.css — Khusus Riwayat pesanan (pesanan.html)
+   Isi: orders (layout), toolbar (tabs + cari)
+   Komponen tabs, ticket--compact, empty-state ada di components.css
+   Bergantung pada tokens.css, base.css, components.css
+   ========================================================================== */
+
+.orders {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+/* ---- Toolbar: tab status + cari kode ----------------------------------- */
+.orders__toolbar {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.orders__search {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.orders__search-input {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (min-width: 64em) {
+  .orders__toolbar {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: end;
+  }
+}
+
+/* ---- Daftar ------------------------------------------------------------ */
+.orders__list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.orders__count {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}

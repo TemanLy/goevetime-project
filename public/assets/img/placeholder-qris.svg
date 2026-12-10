@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Contoh kode QRIS (placeholder)">
+  <!-- PLACEHOLDER: diganti gambar QRIS asli (statis atau dari payment gateway) -->
+  <rect width="200" height="200" fill="#FBFAF6"/>
+  <g fill="#1B1F1D">
+    <!-- Tiga penanda sudut -->
+    <path d="M16 16h48v48H16zM24 24v32h32V24z" fill-rule="evenodd"/>
+    <rect x="32" y="32" width="16" height="16"/>
+    <path d="M136 16h48v48h-48zM144 24v32h32V24z" fill-rule="evenodd"/>
+    <rect x="152" y="32" width="16" height="16"/>
+    <path d="M16 136h48v48H16zM24 144v32h32v-32z" fill-rule="evenodd"/>
+    <rect x="32" y="152" width="16" height="16"/>
+    <!-- Pola modul acak -->
+    <rect x="76" y="16" width="8" height="8"/><rect x="92" y="16" width="16" height="8"/><rect x="116" y="24" width="8" height="8"/>
+    <rect x="76" y="32" width="8" height="16"/><rect x="100" y="36" width="8" height="8"/><rect x="84" y="52" width="24" height="8"/>
+    <rect x="16" y="76" width="8" height="8"/><rect x="32" y="76" width="16" height="8"/><rect x="56" y="84" width="8" height="16"/>
+    <rect x="20" y="96" width="24" height="8"/><rect x="16" y="112" width="8" height="8"/><rect x="40" y="112" width="16" height="8"/>
+    <rect x="136" y="76" width="8" height="8"/><rect x="152" y="80" width="16" height="8"/><rect x="176" y="76" width="8" height="16"/>
+    <rect x="140" y="100" width="8" height="8"/><rect x="160" y="104" width="24" height="8"/><rect x="144" y="120" width="16" height="8"/>
+    <rect x="76" y="140" width="16" height="8"/><rect x="100" y="148" width="8" height="8"/><rect x="116" y="136" width="8" height="16"/>
+    <rect x="76" y="164" width="8" height="16"/><rect x="92" y="172" width="24" height="8"/><rect x="136" y="140" width="8" height="8"/>
+    <rect x="152" y="148" width="8" height="16"/><rect x="168" y="140" width="16" height="8"/><rect x="140" y="172" width="8" height="8"/>
+    <rect x="164" y="168" width="8" height="8"/><rect x="176" y="176" width="8" height="8"/><rect x="124" y="164" width="8" height="8"/>
+  </g>
+  <!-- Label tengah -->
+  <rect x="70" y="84" width="60" height="32" fill="#E8A317" stroke="#1B1F1D" stroke-width="1.5"/>
+  <text x="100" y="105" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-size="16" font-weight="700" fill="#1B1F1D">QRIS</text>
+</svg>

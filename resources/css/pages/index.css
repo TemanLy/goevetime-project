@@ -1,0 +1,357 @@
+/* ==========================================================================
+   pages/index.css — Khusus Beranda (index.html)
+   Isi: hero, search-panel, board, category-card, steps, terms
+   Bergantung pada tokens.css, base.css, components.css
+   ========================================================================== */
+
+/* ---- Hero -------------------------------------------------------------- */
+.hero {
+  position: relative;
+  padding-block: var(--space-6) var(--space-7);
+  background: var(--road);
+  color: var(--on-dark);
+}
+
+/* Marka jalan putus-putus di bawah hero */
+.hero::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--signal) 0 2rem,
+    transparent 2rem 3.5rem
+  );
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-areas:
+    "intro"
+    "search"
+    "board";
+  gap: var(--space-6);
+}
+
+.hero__intro {
+  grid-area: intro;
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+/* .eyebrow default berwarna ink-muted; di atas road perlu teks terang */
+.hero__eyebrow {
+  color: var(--on-dark);
+}
+
+.hero__lead {
+  max-width: 36rem;
+  font-size: var(--text-lg);
+}
+
+/* ---- Search panel (form di hero) --------------------------------------- */
+.search-panel {
+  grid-area: search;
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+  padding: var(--space-5);
+  background: var(--paper-raised);
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+
+.search-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--border-width) dashed var(--line-strong);
+}
+
+.search-panel__title {
+  font-size: var(--text-2xl);
+}
+
+.search-panel__duration {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper-sunken);
+  border-radius: var(--radius-sm);
+}
+
+.search-panel__days {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+/* ---- Board: papan informasi unit --------------------------------------- */
+.board {
+  grid-area: board;
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.board__title {
+  color: var(--on-dark);
+}
+
+.board__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: var(--border-width) dashed var(--line-strong);
+}
+
+.board__item {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+}
+
+.board__item + .board__item {
+  padding-left: var(--space-3);
+  border-left: var(--border-width) dashed var(--line-strong);
+}
+
+.board__item dt {
+  font-size: var(--text-sm);
+}
+
+/* Signal di atas road 4.28:1 -> hanya untuk teks besar (>= 24px) */
+.board__value {
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  color: var(--signal);
+}
+
+@media (min-width: 64em) {
+  .hero {
+    padding-block: var(--space-8);
+  }
+
+  .hero__inner {
+    grid-template-areas:
+      "intro search"
+      "board search";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-8);
+  }
+
+  .hero__title {
+    font-size: var(--text-5xl);
+  }
+
+  .board {
+    align-self: end;
+  }
+}
+
+/* ---- Kategori ---------------------------------------------------------- */
+.category-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.category-card:hover {
+  border-color: var(--ink);
+}
+
+.category-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category-card__title {
+  font-size: var(--text-3xl);
+}
+
+.category-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+.category-card__from,
+.category-card__unit {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.category-card__amount {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+@media (min-width: 48em) {
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+/* ---- Steps: cara sewa sebagai rute bernomor ---------------------------- */
+/* Mobile: garis putus-putus vertikal; desktop: horizontal */
+.steps {
+  --step-size: 2.75rem;
+  display: grid;
+  gap: var(--space-5);
+}
+
+.steps__item {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  min-height: var(--step-size);
+  padding-left: calc(var(--step-size) + var(--space-4));
+}
+
+.steps__item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: var(--step-size);
+  bottom: calc(var(--space-5) * -1);
+  left: calc(var(--step-size) / 2);
+  border-left: var(--border-width) dashed var(--ink);
+}
+
+.steps__num {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--step-size);
+  height: var(--step-size);
+  background: var(--signal);
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.steps__title {
+  font-size: var(--text-xl);
+}
+
+.steps__text {
+  color: var(--ink-muted);
+}
+
+@media (min-width: 64em) {
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .steps__item {
+    padding-top: calc(var(--step-size) + var(--space-4));
+    padding-left: 0;
+  }
+
+  .steps__item:not(:last-child)::before {
+    top: calc(var(--step-size) / 2);
+    right: calc(var(--space-6) * -1);
+    bottom: auto;
+    left: var(--step-size);
+    border-top: var(--border-width) dashed var(--ink);
+    border-left: 0;
+  }
+}
+
+/* ---- Syarat ------------------------------------------------------------ */
+.terms-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.terms-rules {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-5);
+  border: var(--border-width) dashed var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.terms-rules__title {
+  font-size: var(--text-xl);
+}
+
+.terms-rules__list {
+  display: grid;
+}
+
+.terms-rules__item {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+  border-bottom: var(--border-width) solid var(--line);
+}
+
+.terms-rules__item:last-child {
+  border-bottom: 0;
+}
+
+.terms-rules__item dt {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+@media (min-width: 48em) {
+  .terms-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .terms-rules {
+    grid-column: 1 / -1;
+  }
+
+  .terms-rules__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+
+  .terms-rules__item:nth-last-child(2) {
+    border-bottom: 0;
+  }
+}
+
+@media (min-width: 64em) {
+  .terms-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .terms-rules {
+    grid-column: auto;
+  }
+
+  .terms-rules__list {
+    grid-template-columns: 1fr;
+  }
+
+  .terms-rules__item:nth-last-child(2) {
+    border-bottom: var(--border-width) solid var(--line);
+  }
+}
+
+/* Kartu kategori lebar: media dipendekkan supaya tidak terlalu tinggi */
+@media (min-width: 48em) {
+  .category-card__media {
+    aspect-ratio: 2 / 1;
+  }
+}

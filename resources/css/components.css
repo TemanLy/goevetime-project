@@ -1,0 +1,2328 @@
+/* ==========================================================================
+   components.css — Komponen dasar (BEM)
+   Isi: icon, button, form (field, check, segmented, form-grid),
+        card, vehicle-card, ticket, badge (+ --service), plate (+ --sm),
+        layout halaman (section, vehicle-grid), site-header, site-footer,
+        page-head, breadcrumb, chip, pagination, empty-state,
+        progress-steps, form-section, choice, summary, notice,
+        ticket--compact, tabs, site-nav__user, field__group/field__reveal,
+        admin (admin-bar, admin-nav, admin-main, admin-head, admin-panel,
+        admin-toolbar, admin-search, admin-pager), stat, table
+   Bergantung pada tokens.css dan base.css
+   ========================================================================== */
+
+/* ==========================================================================
+   Icon — SVG inline, satu gaya garis (stroke 1.5)
+   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">...</svg>
+   ========================================================================== */
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--sm {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ==========================================================================
+   Button
+   <button class="btn btn--primary">...</button>
+   <a class="btn btn--secondary" href="...">...</a>
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0 var(--space-5);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.btn--primary {
+  background: var(--signal);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn--primary:hover {
+  background: var(--signal-strong);
+}
+
+.btn--secondary {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn--secondary:hover {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+.btn--dark {
+  background: var(--road);
+  border-color: var(--road);
+  color: var(--on-dark);
+}
+
+.btn--dark:hover {
+  background: var(--road-strong);
+  border-color: var(--road-strong);
+}
+
+.btn--ghost {
+  padding-inline: var(--space-3);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.btn--ghost:hover {
+  background: var(--paper-sunken);
+}
+
+.btn--sm {
+  min-height: var(--control-height-sm);
+  padding-inline: var(--space-4);
+  font-size: var(--text-base);
+}
+
+.btn--lg {
+  min-height: var(--control-height-lg);
+  padding-inline: var(--space-6);
+  font-size: var(--text-xl);
+}
+
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background: var(--paper-sunken);
+  border-color: var(--line);
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Form — field
+   <div class="field">
+     <label class="field__label" for="x">Label</label>
+     <input class="field__input" id="x" name="x">
+     <p class="field__hint">Petunjuk</p>
+     <p class="field__error" hidden>Pesan error</p>   -> @error('x')
+   </div>
+   ========================================================================== */
+.field {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.field__label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.field__required {
+  color: var(--warn-strong);
+}
+
+.field__hint {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.field__error {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--warn-strong);
+}
+
+.field__input {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  background: var(--paper-raised);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  line-height: var(--leading-snug);
+  transition: border-color var(--transition);
+}
+
+.field__input::placeholder {
+  color: var(--ink-muted);
+}
+
+.field__input:hover,
+.field__input:focus-visible {
+  border-color: var(--ink);
+}
+
+/* Tanggal & angka tampil monospace */
+.field__input[type="date"],
+.field__input[type="time"],
+.field__input[type="number"],
+.field__input[type="tel"] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.field__input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+.field__input--textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.field__input--file {
+  padding: var(--space-1);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.field__input--file::file-selector-button {
+  margin-right: var(--space-3);
+  min-height: calc(var(--control-height) - var(--space-3));
+  padding: 0 var(--space-4);
+  background: var(--paper);
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.field__input--file:hover::file-selector-button {
+  background: var(--paper-sunken);
+}
+
+/* Select dengan panah dari CSS (bukan gambar) */
+.field__select {
+  position: relative;
+}
+
+.field__select .field__input {
+  appearance: none;
+  padding-right: var(--space-7);
+  cursor: pointer;
+}
+
+.field__select::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--space-4);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* Keadaan error: tambahkan .field--invalid dan aria-invalid="true" */
+.field--invalid .field__input {
+  border-color: var(--warn-strong);
+  box-shadow: inset 3px 0 0 var(--warn);
+}
+
+.field--invalid .field__input:focus-visible {
+  box-shadow: 0 0 0 5px var(--focus-edge);
+}
+
+/* Grup checkbox / radio */
+.fieldset {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start; /* tidak ikut memanjang di dalam .form-grid */
+}
+
+.fieldset__legend {
+  margin-bottom: var(--space-2);
+}
+
+/* ==========================================================================
+   Check — checkbox & radio
+   <label class="check">
+     <input class="check__input" type="checkbox" name="with_driver" value="1">
+     <span class="check__text">Pakai sopir <span class="check__meta">+Rp 150.000/hari</span></span>
+   </label>
+   ========================================================================== */
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  cursor: pointer;
+}
+
+.check__input {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.2em;
+  flex-shrink: 0;
+  accent-color: var(--road);
+  cursor: pointer;
+}
+
+.check__text {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.check__meta {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Segmented — pilihan tunggal (Mobil / Motor), berbasis radio
+   ========================================================================== */
+.segmented {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.segmented--block {
+  display: flex;
+  width: 100%;
+}
+
+.segmented__option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0 var(--space-5);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.segmented__option:not(:first-of-type) {
+  border-left: var(--border-width) solid var(--ink);
+}
+
+.segmented__option:first-of-type {
+  border-radius: calc(var(--radius) - 1px) 0 0 calc(var(--radius) - 1px);
+}
+
+.segmented__option:last-of-type {
+  border-radius: 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0;
+}
+
+.segmented__input:not(:checked) + .segmented__option:hover {
+  background: var(--paper-sunken);
+}
+
+.segmented__input:checked + .segmented__option {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+.segmented__input:focus-visible + .segmented__option {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--focus-ring);
+  box-shadow: 0 0 0 5px var(--focus-edge);
+}
+
+/* ==========================================================================
+   Form layout
+   ========================================================================== */
+.form-grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 48em) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid__full {
+    grid-column: 1 / -1;
+  }
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ==========================================================================
+   Card — permukaan dasar
+   <article class="card">
+     <div class="card__media">...</div>
+     <div class="card__body">...</div>
+     <div class="card__footer">...</div>
+   </article>
+   ========================================================================== */
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-raised);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius);
+  transition: border-color var(--transition);
+}
+
+.card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--paper-sunken);
+  border-bottom: var(--border-width) solid var(--line);
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+}
+
+.card__body {
+  display: grid;
+  flex: 1;
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-5);
+}
+
+.card__title {
+  font-size: var(--text-xl);
+}
+
+.card__list {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
+}
+
+.card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-top: var(--border-width) dashed var(--line-strong);
+}
+
+/* ==========================================================================
+   Vehicle card — dipakai bersama .card
+   <article class="card vehicle-card">
+   ========================================================================== */
+.vehicle-card:hover {
+  border-color: var(--ink);
+}
+
+.vehicle-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vehicle-card__status {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+}
+
+.vehicle-card__name a {
+  text-decoration: none;
+}
+
+.vehicle-card__name a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.vehicle-card__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.vehicle-card__spec {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.vehicle-card__spec .icon {
+  color: var(--ink);
+}
+
+.vehicle-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+.vehicle-card__amount {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.vehicle-card__unit {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.vehicle-card--unavailable .vehicle-card__image {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+/* ==========================================================================
+   Ticket — ringkasan booking bergaya tiket
+   <article class="ticket"><div class="ticket__body">
+     .ticket__main | .ticket__tear | .ticket__stub
+   </div></article>
+   Lubang sobekan memakai warna latar halaman (--ticket-cutout).
+   Ganti variabel itu kalau tiket diletakkan di atas latar lain.
+   Tata letak mengikuti lebar WADAH (container query), bukan layar:
+   sempit = bertumpuk, wadah >= 36rem = menyamping.
+   ========================================================================== */
+.ticket {
+  --ticket-cutout: var(--paper);
+  container-type: inline-size;
+}
+
+.ticket__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-raised);
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.ticket__main {
+  display: grid;
+  flex: 1;
+  gap: var(--space-4);
+  align-content: start;
+  padding: var(--space-5);
+}
+
+.ticket__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.ticket__vehicle {
+  font-size: var(--text-2xl);
+}
+
+.ticket__details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--line);
+}
+
+.ticket__item {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.ticket__value {
+  font-weight: var(--weight-medium);
+}
+
+/* Garis sobekan + dua lubang setengah lingkaran */
+.ticket__tear {
+  position: relative;
+  border-top: var(--border-width) dashed var(--line-strong);
+}
+
+.ticket__tear::before,
+.ticket__tear::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--notch) / -2 - 0.5px);
+  width: var(--notch);
+  height: var(--notch);
+  background: var(--ticket-cutout);
+  border: var(--border-width) solid var(--ink);
+  border-radius: 50%;
+}
+
+.ticket__tear::before {
+  left: calc(var(--notch) / -2 - 1px);
+  clip-path: inset(0 0 0 50%);
+}
+
+.ticket__tear::after {
+  right: calc(var(--notch) / -2 - 1px);
+  clip-path: inset(0 50% 0 0);
+}
+
+.ticket__stub {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding: var(--space-5);
+}
+
+.ticket__code {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+}
+
+.ticket__total {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.ticket__stub-group {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.ticket__barcode {
+  height: 2.5rem;
+  margin-top: var(--space-3);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 2px,
+    transparent 2px 4px,
+    var(--ink) 4px 5px,
+    transparent 5px 8px,
+    var(--ink) 8px 11px,
+    transparent 11px 12px,
+    var(--ink) 12px 13px,
+    transparent 13px 16px
+  );
+}
+
+@container (min-width: 36rem) {
+  .ticket__body {
+    flex-direction: row;
+  }
+
+  .ticket__tear {
+    border-top: 0;
+    border-left: var(--border-width) dashed var(--line-strong);
+  }
+
+  .ticket__tear::before,
+  .ticket__tear::after {
+    left: calc(var(--notch) / -2 - 0.5px);
+    right: auto;
+  }
+
+  .ticket__tear::before {
+    top: calc(var(--notch) / -2 - 1px);
+    clip-path: inset(50% 0 0 0);
+  }
+
+  .ticket__tear::after {
+    top: auto;
+    bottom: calc(var(--notch) / -2 - 1px);
+    clip-path: inset(0 0 50% 0);
+  }
+
+  .ticket__stub {
+    flex: 0 0 15rem;
+  }
+}
+
+/* ==========================================================================
+   Badge — status pesanan & ketersediaan
+   Pesanan : --pending --paid --active --done --cancelled
+   Kendaraan: --available --rented --service
+   ========================================================================== */
+.badge {
+  --badge-dot: var(--line-strong);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  background: var(--paper-sunken);
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-caps);
+  line-height: var(--leading-snug);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+  background: var(--badge-dot);
+  border-radius: 1px;
+}
+
+.badge--pending {
+  --badge-dot: var(--signal);
+  background: var(--pending-tint);
+  color: var(--pending-strong);
+}
+
+.badge--paid,
+.badge--available {
+  --badge-dot: var(--ok);
+  background: var(--ok-tint);
+  color: var(--ok-strong);
+}
+
+.badge--active {
+  --badge-dot: var(--signal);
+  background: var(--road);
+  color: var(--on-dark);
+}
+
+.badge--done {
+  --badge-dot: var(--ink-muted);
+}
+
+.badge--cancelled {
+  --badge-dot: var(--warn);
+  background: var(--warn-tint);
+  color: var(--warn-strong);
+}
+
+.badge--rented {
+  --badge-dot: var(--line-strong);
+}
+
+/* Unit sedang servis (admin). Warna sama dengan status servis di dasbor */
+.badge--service {
+  --badge-dot: var(--warn);
+  background: var(--warn-tint);
+  color: var(--warn-strong);
+}
+
+/* ==========================================================================
+   Plate — aksen pelat nomor
+   <span class="plate"><span class="plate__number">BH 1234 AB</span>
+   <span class="plate__expiry">09.27</span></span>
+   .plate--sm : versi kecil untuk sel tabel admin
+   ========================================================================== */
+.plate {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-self: start;
+  padding: var(--space-2) var(--space-3) var(--space-1);
+  background: var(--ink);
+  border-radius: var(--radius);
+  box-shadow:
+    inset 0 0 0 2px var(--ink),
+    inset 0 0 0 3px var(--on-dark);
+  color: var(--on-dark);
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+}
+
+.plate__number {
+  text-transform: uppercase;
+  font-size: var(--text-xl);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.plate__expiry {
+  margin-top: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1em;
+}
+
+.plate--sm {
+  padding: var(--space-1) var(--space-2) 2px;
+  border-radius: var(--radius-sm);
+  box-shadow:
+    inset 0 0 0 1px var(--ink),
+    inset 0 0 0 2px var(--on-dark);
+}
+
+.plate--sm .plate__number {
+  font-size: var(--text-base);
+  letter-spacing: 0.08em;
+}
+
+.plate--sm .plate__expiry {
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   Layout halaman — dipakai di semua halaman publik
+   .section, .section--sunken, .section-head, .section__actions, .vehicle-grid
+   ========================================================================== */
+.section {
+  padding-block: var(--space-7);
+}
+
+.section--sunken {
+  background: var(--paper-sunken);
+  border-block: var(--border-width) solid var(--line);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.section-head > div {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.section-head__lead {
+  max-width: 34rem;
+  color: var(--ink-muted);
+}
+
+.section__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.vehicle-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 48em) {
+  .section {
+    padding-block: var(--space-8);
+  }
+
+  .vehicle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+@media (min-width: 64em) {
+  .vehicle-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Site header — partials/header.html
+   Menu mobile: tanpa JS selalu tampil. Alpine memberi data-menu="closed|open"
+   dan memunculkan tombol .site-header__toggle.
+   ========================================================================== */
+.site-header {
+  position: relative;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: var(--border-width) solid var(--ink);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 4.5rem;
+  padding-block: var(--space-3);
+}
+
+.site-header__brand {
+  display: inline-flex;
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+.site-nav {
+  display: grid;
+  flex-basis: 100%;
+  gap: var(--space-4);
+  padding-block: var(--space-2) var(--space-3);
+  border-top: var(--border-width) dashed var(--line-strong);
+}
+
+.site-nav[data-menu="closed"] {
+  display: none;
+}
+
+.site-nav__link {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding-inline: var(--space-1);
+  border-bottom: var(--border-width) solid var(--line);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: box-shadow var(--transition), background-color var(--transition);
+}
+
+.site-nav__link:hover {
+  background: var(--paper-sunken);
+}
+
+.site-nav__link[aria-current="page"] {
+  box-shadow: inset 4px 0 0 var(--signal);
+  padding-inline-start: var(--space-3);
+}
+
+.site-nav__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (min-width: 64em) {
+  .site-header__toggle {
+    display: none;
+  }
+
+  .site-nav,
+  .site-nav[data-menu="closed"] {
+    display: flex;
+    flex-basis: auto;
+    align-items: center;
+    gap: var(--space-5);
+    padding: 0;
+    border: 0;
+  }
+
+  .site-nav__list {
+    display: flex;
+    gap: var(--space-1);
+  }
+
+  .site-nav__link {
+    padding-inline: var(--space-3);
+    border-bottom: 0;
+    font-size: var(--text-base);
+  }
+
+  .site-nav__link[aria-current="page"] {
+    box-shadow: inset 0 -3px 0 var(--signal);
+    padding-inline-start: var(--space-3);
+  }
+}
+
+/* ==========================================================================
+   Site footer — partials/footer.html
+   ========================================================================== */
+.site-footer {
+  position: relative;
+  padding-block: var(--space-7) var(--space-5);
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+/* Marka jalan putus-putus di atas footer */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--signal) 0 2rem,
+    transparent 2rem 3.5rem
+  );
+}
+
+.site-footer__inner {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.site-footer__brand {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  max-width: 22rem;
+}
+
+.site-footer__group {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.site-footer__title {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-caps);
+}
+
+.site-footer__list {
+  display: grid;
+  gap: var(--space-2);
+  font-style: normal;
+}
+
+.site-footer__hours {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.site-footer__hours > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: 18rem;
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-7);
+  padding-top: var(--space-4);
+  border-top: var(--border-width) dashed var(--line-strong);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 48em) {
+  .site-footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64em) {
+  .site-footer__inner {
+    grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Page head — pita judul halaman dalam (katalog, detail, booking, pesanan)
+   <header class="page-head"><div class="container page-head__inner">
+     <p class="page-head__eyebrow eyebrow">..</p><h1 class="page-head__title">..</h1>
+   </div></header>
+   ========================================================================== */
+.page-head {
+  position: relative;
+  padding-block: var(--space-6);
+  background: var(--road);
+  color: var(--on-dark);
+}
+
+.page-head::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--signal) 0 2rem,
+    transparent 2rem 3.5rem
+  );
+}
+
+.page-head__inner {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* .eyebrow default ink-muted; di atas road perlu teks terang */
+.page-head__eyebrow {
+  color: var(--on-dark);
+}
+
+.page-head__lead {
+  max-width: 40rem;
+}
+
+/* Baris tambahan di bawah judul: pelat nomor, badge status, dll. */
+.page-head__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* ==========================================================================
+   Breadcrumb — dipakai di dalam .page-head (warna mengikuti induk)
+   <nav class="breadcrumb" aria-label="Breadcrumb"><ol class="breadcrumb__list">
+     <li class="breadcrumb__item"><a href="..">Katalog</a></li>
+     <li class="breadcrumb__item"><span aria-current="page">Avanza</span></li>
+   </ol></nav>
+   ========================================================================== */
+.breadcrumb {
+  margin-bottom: var(--space-2);
+}
+
+.breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  list-style: none;
+  padding: 0;
+  font-size: var(--text-sm);
+}
+
+.breadcrumb__item + .breadcrumb__item::before {
+  content: "/";
+  margin-right: var(--space-2);
+  font-family: var(--font-mono);
+}
+
+/* ==========================================================================
+   Chip — filter aktif (link yang menghapus filter)
+   <ul class="chip-list"><li><a class="chip" href="...">Matic ×</a></li></ul>
+   ========================================================================== */
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+  background: var(--paper-raised);
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  transition: background-color var(--transition);
+}
+
+.chip:hover {
+  background: var(--paper-sunken);
+}
+
+.chip--plain {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Pagination — partials/pagination.html
+   ========================================================================== */
+.pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+}
+
+.pagination__link,
+.pagination__gap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--control-height);
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+.pagination__link {
+  border: var(--border-width) solid var(--line-strong);
+  background: var(--paper-raised);
+  text-decoration: none;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+a.pagination__link:hover {
+  border-color: var(--ink);
+  background: var(--paper-sunken);
+}
+
+.pagination__link[aria-current="page"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+.pagination__link[aria-disabled="true"] {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--ink-muted);
+}
+
+.pagination__gap {
+  color: var(--ink-muted);
+}
+
+/* Mobile: tombol langkah hanya ikon; teksnya tetap terbaca screen reader */
+.pagination__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (min-width: 48em) {
+  .pagination__label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+}
+
+/* ==========================================================================
+   Empty state — daftar kosong (@empty / @forelse)
+   ========================================================================== */
+.empty-state {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  padding: var(--space-7) var(--space-5);
+  border: var(--border-width) dashed var(--line-strong);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.empty-state > p {
+  max-width: 32rem;
+  color: var(--ink-muted);
+}
+
+.empty-state__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.empty-state__title {
+  font-size: var(--text-xl);
+}
+
+/* ==========================================================================
+   Progress steps — tahapan pemesanan (booking, checkout, konfirmasi)
+   Dipasang di dalam .page-head (warna teks mengikuti induk).
+   Item: --done, --current (+ aria-current="step"), tanpa modifier = belum.
+   Mobile: hanya label langkah aktif yang terlihat.
+   ========================================================================== */
+.progress-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+  list-style: none;
+  padding: 0;
+  font-size: var(--text-sm);
+}
+
+.progress-steps__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Garis putus-putus penghubung antar langkah */
+.progress-steps__item + .progress-steps__item::before {
+  content: "";
+  width: 1.25rem;
+  border-top: var(--border-width) dashed currentColor;
+}
+
+.progress-steps__num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: var(--border-width) solid currentColor;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.progress-steps__item--done .progress-steps__num {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+}
+
+.progress-steps__item--current .progress-steps__num {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--ink);
+}
+
+.progress-steps__item--current .progress-steps__label {
+  font-weight: var(--weight-semibold);
+}
+
+.progress-steps__item:not(.progress-steps__item--current) .progress-steps__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (min-width: 48em) {
+  .progress-steps__item:not(.progress-steps__item--current) .progress-steps__label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .progress-steps__item + .progress-steps__item::before {
+    width: 2rem;
+  }
+}
+
+/* ==========================================================================
+   Form section — kelompok isian bernomor pada form panjang
+   <section class="form-section"><header class="form-section__head">
+     <span class="form-section__num num">01</span>
+     <h2 class="form-section__title">..</h2><p class="form-section__desc">..</p>
+   </header> ...isi... </section>
+   ========================================================================== */
+.form-section {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  background: var(--paper-raised);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.form-section__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--border-width) dashed var(--line-strong);
+}
+
+.form-section__num {
+  grid-row: span 2;
+  align-self: start;
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--signal);
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.form-section__title {
+  font-size: var(--text-xl);
+}
+
+.form-section__desc {
+  grid-column: 2;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Choice — pilihan berbentuk kartu (radio/checkbox): antar, sopir, metode bayar
+   <label class="choice">
+     <input class="check__input" type="radio" name="delivery_option" value="pickup">
+     <span class="choice__body">
+       <span class="choice__title">..</span><span class="choice__meta">..</span>
+       <span class="choice__price num">..</span>
+     </span>
+   </label>
+   ========================================================================== */
+.choice-group {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--paper);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.choice:hover {
+  border-color: var(--ink);
+}
+
+/* Terpilih: tepi ink 2px + strip signal di kiri */
+.choice:has(input:checked) {
+  border-color: var(--ink);
+  box-shadow:
+    inset 0 0 0 1px var(--ink),
+    inset 5px 0 0 var(--signal);
+}
+
+.choice__body {
+  display: grid;
+  gap: var(--space-1);
+}
+
+/* flex supaya ikon SVG (display: block dari base) sebaris dengan teks */
+.choice__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--weight-semibold);
+}
+
+.choice__meta {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.choice__price {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+@media (min-width: 48em) {
+  .choice-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* 3 pilihan sejajar (metode bayar) */
+  .choice-group--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Summary — ringkasan pesanan di samping form (booking, checkout)
+   ========================================================================== */
+.summary {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--paper-raised);
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.summary__title {
+  font-size: var(--text-xl);
+}
+
+.summary__vehicle {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--border-width) dashed var(--line-strong);
+}
+
+.summary__thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--paper-sunken);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.summary__name {
+  font-size: var(--text-lg);
+}
+
+.summary__plate {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.summary__list {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.summary__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.summary__row dt {
+  color: var(--ink-muted);
+}
+
+.summary__row dd {
+  text-align: right;
+}
+
+.summary__list--costs {
+  padding-top: var(--space-4);
+  border-top: var(--border-width) dashed var(--line-strong);
+}
+
+.summary__list--costs dd {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.summary__row--total {
+  margin-top: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: var(--border-width) solid var(--ink);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+}
+
+.summary__row--total dt {
+  color: var(--ink);
+}
+
+.summary__row--total dd {
+  font-size: var(--text-lg);
+}
+
+.summary__note {
+  padding: var(--space-3);
+  background: var(--paper-sunken);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.summary__hint {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Notice — pemberitahuan dalam halaman (batas bayar, berhasil, gagal)
+   <div class="notice notice--pending" role="status">
+     <svg class="icon notice__icon">..</svg>
+     <div class="notice__body"><p class="notice__title">..</p><p>..</p></div>
+   </div>
+   Modifier: --pending (kuning), --ok (hijau), --warn (oranye)
+   ========================================================================== */
+.notice {
+  --notice-accent: var(--line-strong);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--paper-raised);
+  border: var(--border-width) solid var(--notice-accent);
+  border-left-width: 4px;
+  border-radius: var(--radius);
+}
+
+.notice__icon {
+  margin-top: 0.1em;
+}
+
+.notice__body {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.notice__title {
+  font-weight: var(--weight-semibold);
+}
+
+.notice--pending {
+  --notice-accent: var(--signal);
+  background: var(--pending-tint);
+}
+
+.notice--pending .notice__icon {
+  color: var(--pending-strong);
+}
+
+.notice--ok {
+  --notice-accent: var(--ok);
+  background: var(--ok-tint);
+}
+
+.notice--ok .notice__icon {
+  color: var(--ok-strong);
+}
+
+.notice--warn {
+  --notice-accent: var(--warn);
+  background: var(--warn-tint);
+}
+
+.notice--warn .notice__icon {
+  color: var(--warn-strong);
+}
+
+/* Daftar di dalam notice, mis. ringkasan error validasi (link ke isian) */
+.notice__list {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
+/* ==========================================================================
+   Ticket — tambahan untuk daftar pesanan
+   .ticket--compact : tiket ringkas tanpa barcode (pesanan.html, admin)
+   .ticket__note    : pesan status di bagian utama (--pending, --warn)
+   .ticket__actions : tombol aksi di potongan tiket
+   ========================================================================== */
+.ticket__note {
+  padding: var(--space-2) var(--space-3);
+  background: var(--paper-sunken);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.ticket__note--pending {
+  background: var(--pending-tint);
+  color: var(--pending-strong);
+}
+
+.ticket__note--warn {
+  background: var(--warn-tint);
+  color: var(--warn-strong);
+}
+
+.ticket__actions {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.ticket--compact .ticket__main,
+.ticket--compact .ticket__stub {
+  padding: var(--space-4) var(--space-5);
+}
+
+.ticket--compact .ticket__main {
+  gap: var(--space-3);
+}
+
+.ticket--compact .ticket__vehicle {
+  font-size: var(--text-xl);
+}
+
+.ticket--compact .ticket__details {
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+}
+
+.ticket--compact .ticket__code {
+  font-size: var(--text-lg);
+}
+
+.ticket--compact .ticket__total {
+  font-size: var(--text-base);
+}
+
+/* Tiket lebar: ambil, kembali, lokasi dalam satu baris */
+@container (min-width: 48rem) {
+  .ticket--compact .ticket__details {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Site nav — nama pengguna saat login (cabang @auth di header)
+   ========================================================================== */
+/* Nama pengguna = link ke halaman akun (akun.html) */
+.site-nav__user {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: background-color var(--transition), box-shadow var(--transition);
+}
+
+.site-nav__user:hover {
+  background: var(--paper-sunken);
+}
+
+.site-nav__user[aria-current="page"] {
+  box-shadow: inset 0 -3px 0 var(--signal);
+}
+
+/* ==========================================================================
+   Tabs — filter berupa link (status pesanan, admin)
+   <nav class="tabs" aria-label=".."><ul class="tabs__list" role="list">
+     <li><a class="tabs__link" href=".." aria-current="page">Semua
+       <span class="tabs__count num">6</span></a></li>
+   </ul></nav>
+   Mobile: bisa digeser ke samping.
+   ========================================================================== */
+.tabs {
+  overflow-x: auto;
+  border-bottom: var(--border-width) solid var(--line-strong);
+}
+
+.tabs__list {
+  display: flex;
+  gap: var(--space-1);
+  min-width: max-content;
+  list-style: none;
+  padding: 0;
+}
+
+.tabs__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--transition);
+}
+
+.tabs__link:hover {
+  background: var(--paper-sunken);
+}
+
+/* Aktif: garis ink tebal di bawah (bukan signal, supaya kontras >= 3:1) */
+.tabs__link[aria-current="page"] {
+  box-shadow: inset 0 -3px 0 var(--ink);
+}
+
+/* Cincin fokus di dalam, karena wadah tabs memotong yang di luar */
+.tabs__link:focus-visible {
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px var(--focus-edge);
+}
+
+.tabs__count {
+  min-width: 1.5rem;
+  padding: 0 var(--space-1);
+  background: var(--paper-sunken);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+.tabs__link[aria-current="page"] .tabs__count {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+/* ==========================================================================
+   Field group — input dengan tombol di dalamnya (lihat/sembunyikan password)
+   <div class="field__group">
+     <input class="field__input" type="password" ...>
+     <button class="field__reveal" type="button" hidden :hidden="false">Lihat</button>
+   </div>
+   ========================================================================== */
+.field__group {
+  position: relative;
+}
+
+/* Ruang untuk tombol hanya kalau tombolnya tampil (JS jalan) */
+.field__group:has(.field__reveal:not([hidden])) .field__input {
+  padding-right: 8.5rem;
+}
+
+.field__reveal {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  bottom: var(--space-1);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-3);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  transition: background-color var(--transition);
+}
+
+.field__reveal:hover {
+  background: var(--paper-sunken);
+}
+
+.field__reveal[aria-pressed="true"] {
+  background: var(--paper-sunken);
+}
+
+/* ==========================================================================
+   ADMIN — kerangka halaman admin (partials/admin-sidebar.html)
+   <body class="admin"> header.admin-bar + main.admin-main
+   Mobile: bar atas aspal + menu (data-menu). Desktop: sidebar menempel di kiri.
+   ========================================================================== */
+@media (min-width: 64em) {
+  .admin {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    min-height: 100vh;
+  }
+}
+
+.admin-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--road);
+  color: var(--on-dark);
+}
+
+.admin-bar__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 4rem;
+  padding: var(--space-3) var(--gutter);
+}
+
+.admin-bar__brand {
+  display: inline-flex;
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+/* Tombol bergaris di atas aspal: garis & teks terang */
+.admin-bar .btn--secondary {
+  border-color: var(--on-dark);
+  color: var(--on-dark);
+}
+
+.admin-bar .btn--secondary:hover {
+  background: var(--on-dark);
+  color: var(--ink);
+}
+
+.admin-nav {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-3) var(--gutter) var(--space-5);
+  border-top: var(--border-width) dashed var(--line-strong);
+}
+
+.admin-nav[data-menu="closed"] {
+  display: none;
+}
+
+.admin-nav__list {
+  display: grid;
+  gap: var(--space-1);
+  list-style: none;
+  padding: 0;
+}
+
+.admin-nav__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color var(--transition);
+}
+
+.admin-nav__link:hover {
+  background: var(--road-strong);
+}
+
+.admin-nav__link[aria-current="page"] {
+  background: var(--ink);
+  box-shadow: inset 4px 0 0 var(--signal);
+}
+
+.admin-nav__count {
+  margin-left: auto;
+  min-width: 1.5rem;
+  padding: 0 var(--space-2);
+  background: var(--signal);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: var(--text-xs);
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.admin-nav__foot {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: var(--border-width) dashed var(--line-strong);
+  font-size: var(--text-sm);
+}
+
+.admin-nav__site {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-self: start;
+}
+
+.admin-nav__user {
+  display: grid;
+}
+
+.admin-nav__name {
+  font-weight: var(--weight-semibold);
+}
+
+.admin-nav__role {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+@media (min-width: 64em) {
+  .admin-bar {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .admin-bar__top {
+    padding: var(--space-5) var(--space-4) var(--space-4);
+  }
+
+  .admin-bar__toggle {
+    display: none;
+  }
+
+  .admin-nav,
+  .admin-nav[data-menu="closed"] {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--space-4);
+  }
+}
+
+/* ---- Isi halaman admin ------------------------------------------------- */
+.admin-main {
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+  width: 100%;
+  max-width: 80rem;
+  min-width: 0;
+  padding: var(--space-5) var(--gutter) var(--space-8);
+}
+
+@media (min-width: 48em) {
+  .admin-main {
+    padding: var(--space-6) var(--space-6) var(--space-8);
+  }
+}
+
+@media (min-width: 64em) {
+  .admin-main {
+    padding-inline: var(--space-7);
+  }
+}
+
+.admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--border-width) solid var(--ink);
+}
+
+.admin-head__text {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.admin-head__title {
+  font-size: var(--text-3xl);
+}
+
+.admin-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Panel isi admin (tabel, daftar, ringkasan) */
+.admin-panel {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  min-width: 0;
+  padding: var(--space-4);
+  background: var(--paper-raised);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+@media (min-width: 48em) {
+  .admin-panel {
+    padding: var(--space-5);
+  }
+}
+
+.admin-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.admin-panel__title {
+  font-size: var(--text-xl);
+}
+
+.admin-panel__link,
+.admin-panel__note {
+  font-size: var(--text-sm);
+}
+
+.admin-panel__note,
+.admin-panel__foot {
+  color: var(--ink-muted);
+}
+
+.admin-panel__foot {
+  padding-top: var(--space-3);
+  border-top: var(--border-width) dashed var(--line-strong);
+  font-size: var(--text-sm);
+}
+
+/* ---- Toolbar daftar admin: tabs + form cari ---------------------------- */
+/* <div class="admin-toolbar">
+     <nav class="tabs">..</nav>
+     <form class="admin-search" method="GET" role="search">
+       <div class="field__select admin-search__filter"><select class="field__input">..</select></div>
+       <input class="field__input admin-search__input" type="search" name="q">
+       <button class="btn btn--secondary">Cari</button>
+     </form>
+   </div> */
+.admin-toolbar {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.admin-search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.admin-search__filter {
+  flex: 1 1 100%;
+}
+
+.admin-search__input {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+@media (min-width: 48em) {
+  .admin-search__filter {
+    flex: 0 0 11rem;
+  }
+}
+
+@media (min-width: 64em) {
+  .admin-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  /* Tab banyak (mis. 7 status pesanan): tab satu baris penuh, cari di bawah */
+  .admin-toolbar--stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-search {
+    flex-wrap: nowrap;
+  }
+
+  .admin-search__input {
+    flex: 0 0 15rem;
+  }
+}
+
+/* ---- Kaki daftar admin: jumlah hasil + paginasi ------------------------ */
+.admin-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+
+.admin-pager__count {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Stat — angka utama (KPI row). Label kalimat biasa, nilai mono (aturan
+   proyek untuk angka), delta selalu ikon + teks, tidak hanya warna.
+   ========================================================================== */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-4);
+  list-style: none;
+  padding: 0;
+}
+
+.stat {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  padding: var(--space-4) var(--space-5);
+  background: var(--paper-raised);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+/* Kartu yang menuntut tindakan: tepi ink + strip signal */
+.stat--action {
+  border-color: var(--ink);
+  box-shadow: inset 4px 0 0 var(--signal);
+}
+
+.stat__label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--ink-muted);
+}
+
+.stat__value {
+  margin-block: var(--space-1);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.stat__of {
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  color: var(--ink-muted);
+}
+
+.stat__meta {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.stat__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.stat__delta--up {
+  color: var(--ok-strong);
+}
+
+.stat__delta--down {
+  color: var(--warn-strong);
+}
+
+.stat__link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+/* ==========================================================================
+   Table — tabel data admin
+   <div class="table-wrap" tabindex="0" role="region" aria-labelledby="..">
+     <table class="table">...</table>
+   </div>
+   Layar sempit: wadah bisa digeser ke samping (tabindex untuk keyboard).
+   ========================================================================== */
+/* position: relative supaya teks .visually-hidden (absolute) di dalam sel
+   ikut terpotong wadah, tidak melebarkan halaman di layar sempit */
+.table-wrap {
+  position: relative;
+  overflow-x: auto;
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.table th {
+  padding: var(--space-2) var(--space-3);
+  background: var(--paper-sunken);
+  border-bottom: var(--border-width) solid var(--line-strong);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-caps);
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--space-3);
+  border-bottom: var(--border-width) solid var(--line);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr {
+  transition: background-color var(--transition);
+}
+
+.table tbody tr:hover {
+  background: var(--paper);
+}
+
+.table__num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table th.table__num {
+  text-align: right;
+}
+
+.table__code {
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+/* Angka (tanggal, nomor HP, harga) di tabel tidak dipecah ke baris baru */
+.table td.num {
+  white-space: nowrap;
+}
+
+/* Baris kedua kecil di dalam sel (mis. nomor HP di bawah nama) */
+.table__sub {
+  display: block;
+  white-space: nowrap;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.table__action {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Beberapa tombol aksi dalam satu sel tabel */
+.table__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* Baris yang perlu ditindaklanjuti: strip signal di kiri */
+.table__row--attention td:first-child {
+  box-shadow: inset 3px 0 0 var(--signal);
+}

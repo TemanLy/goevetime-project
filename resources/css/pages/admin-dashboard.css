@@ -1,0 +1,182 @@
+/* ==========================================================================
+   pages/admin-dashboard.css — Khusus admin/dashboard.html
+   Isi: dash-grid, agenda (jadwal 24 jam), fleet (status armada + segbar)
+   Kerangka admin, stat, table, admin-panel ada di components.css
+   Bergantung pada tokens.css, base.css, components.css
+   ========================================================================== */
+
+.dash-grid {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (min-width: 64em) {
+  .dash-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- Agenda: jadwal ambil & kembali ------------------------------------ */
+.agenda {
+  display: grid;
+  list-style: none;
+  padding: 0;
+}
+
+.agenda__item {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: var(--border-width) dashed var(--line-strong);
+}
+
+.agenda__item:first-child {
+  padding-top: 0;
+}
+
+.agenda__item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.agenda__time {
+  display: grid;
+  align-content: start;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.agenda__day {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  color: var(--ink-muted);
+}
+
+.agenda__body {
+  display: grid;
+  gap: 2px;
+}
+
+/* Jenis jadwal: ikon arah + teks, tidak hanya warna */
+.agenda__type {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.agenda__type--pickup {
+  color: var(--ok-strong);
+}
+
+.agenda__type--return {
+  color: var(--ink);
+}
+
+.agenda__vehicle {
+  font-weight: var(--weight-semibold);
+}
+
+.agenda__vehicle .num {
+  margin-left: var(--space-1);
+  white-space: nowrap;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  color: var(--ink-muted);
+}
+
+.agenda__meta {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.agenda__meta strong {
+  color: var(--pending-strong);
+}
+
+/* ---- Status armada ----------------------------------------------------- */
+/* Palet divalidasi (dataviz validate_palette, permukaan paper-raised):
+   ok -> signal-strong -> warn lolos lightness, chroma, CVD, normal vision.
+   signal-strong 2.82:1 = WARN kontras -> angka & nama selalu tertulis di samping bar. */
+.fleet-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  list-style: none;
+  padding: 0;
+  font-size: var(--text-sm);
+}
+
+.fleet-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.fleet-legend__swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+}
+
+.fleet-legend__swatch--available { background: var(--ok); }
+.fleet-legend__swatch--rented    { background: var(--signal-strong); }
+.fleet-legend__swatch--service   { background: var(--warn); }
+
+.fleet {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.fleet__row {
+  display: grid;
+  grid-template-areas:
+    "name figure"
+    "bar  bar";
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+}
+
+.fleet__name {
+  grid-area: name;
+  font-weight: var(--weight-semibold);
+}
+
+.fleet__figure {
+  grid-area: figure;
+  text-align: right;
+}
+
+.fleet__detail {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.fleet__bar {
+  grid-area: bar;
+}
+
+/* Thin segmented bar: 8px, ujung bulat, celah 2px dari stroke warna permukaan */
+.segbar {
+  display: block;
+  overflow: visible;
+}
+
+.segbar__part {
+  stroke: var(--paper-raised);
+  stroke-width: 2px;
+}
+
+.segbar__part--available { fill: var(--ok); }
+.segbar__part--rented    { fill: var(--signal-strong); }
+.segbar__part--service   { fill: var(--warn); }

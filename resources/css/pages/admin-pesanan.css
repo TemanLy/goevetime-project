@@ -1,0 +1,217 @@
+/* ==========================================================================
+   pages/admin-pesanan.css — Khusus admin/pesanan.html
+   Isi: verify (kartu verifikasi pembayaran: bukti, data, terima/tolak)
+   Kerangka admin, admin-toolbar/search/pager, tabs, table, badge, check,
+   field ada di components.css
+   Bergantung pada tokens.css, base.css, components.css
+   ========================================================================== */
+
+.verify-list {
+  display: grid;
+  gap: var(--space-4);
+  list-style: none;
+  padding: 0;
+}
+
+/* ---- Kartu ------------------------------------------------------------- */
+/* scroll-margin: bar admin menempel di atas pada mobile (4rem) */
+.verify {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--paper);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius);
+  scroll-margin-top: 4rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+/* Dibuka dari tombol "Verifikasi" (dasbor / tabel): tandai kartunya */
+.verify:target {
+  border-color: var(--ink);
+  box-shadow: inset 4px 0 0 var(--signal);
+}
+
+@media (min-width: 48em) {
+  .verify {
+    padding: var(--space-5);
+  }
+}
+
+@media (min-width: 64em) {
+  .verify {
+    scroll-margin-top: 0;
+  }
+}
+
+.verify__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--border-width) dashed var(--line-strong);
+}
+
+.verify__code {
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Lama menunggu: ikon jam + teks; lewat target = warna warn + tebal */
+.verify__wait {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+@media (min-width: 48em) {
+  .verify__wait {
+    margin-left: auto;
+  }
+}
+
+.verify__wait--late {
+  color: var(--warn-strong);
+  font-weight: var(--weight-semibold);
+}
+
+/* ---- Isi: bukti | data | aksi ------------------------------------------ */
+.verify__body {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.verify__actions {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 48em) {
+  .verify__body {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: var(--space-4) var(--space-5);
+  }
+}
+
+@media (min-width: 64em) {
+  .verify__body {
+    grid-template-columns: 7rem minmax(0, 1fr) 17rem;
+  }
+
+  .verify__actions {
+    grid-column: auto;
+  }
+}
+
+/* Thumbnail bukti bayar = link ke file ukuran penuh */
+.verify__proof {
+  display: grid;
+  gap: 2px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.verify__proof-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  margin-bottom: var(--space-1);
+  object-fit: cover;
+  background: var(--paper-sunken);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition);
+}
+
+.verify__proof:hover .verify__proof-image {
+  border-color: var(--ink);
+}
+
+.verify__proof-label {
+  font-weight: var(--weight-semibold);
+}
+
+.verify__proof-meta {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+/* Data pesanan: 1 kolom di mobile, 2–3 kolom kalau lebar cukup */
+.verify__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+
+.verify__fact {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+}
+
+.verify__sub {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.verify__amount {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+/* Kode unik disorot: ink di atas signal (lolos AA), plus teks visually-hidden */
+.verify__unique {
+  padding: 0 2px;
+  background: var(--signal);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+}
+
+/* ---- Aksi: terima + tolak ---------------------------------------------- */
+.verify__actions {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.verify__approve {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.verify__approve .check {
+  font-size: var(--text-sm);
+}
+
+/* <details> tanpa penanda segitiga bawaan; summary bergaya .btn--ghost */
+.verify__reject > summary {
+  list-style: none;
+}
+
+.verify__reject > summary::-webkit-details-marker {
+  display: none;
+}
+
+.verify__reject[open] > summary {
+  background: var(--paper-sunken);
+}
+
+.verify__reject-form {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: var(--border-width) dashed var(--line-strong);
+}
+
+.verify__reject-form .field {
+  width: 100%;
+}

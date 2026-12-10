@@ -1,0 +1,218 @@
+/* ==========================================================================
+   pages/konfirmasi.css — Khusus Booking berhasil (konfirmasi.html)
+   Isi: confirm (layout), timeline (langkah berikutnya), bring-list, cetak
+   Komponen ticket, notice, card ada di components.css
+   Bergantung pada tokens.css, base.css, components.css
+   ========================================================================== */
+
+/* ---- Layout ------------------------------------------------------------ */
+/* Mobile: notice -> tiket -> langkah berikutnya -> yang dibawa & bantuan
+   Desktop: notice & tiket selebar penuh, lalu timeline | aside */
+.confirm {
+  display: grid;
+  grid-template-areas:
+    "notice"
+    "ticket"
+    "next"
+    "aside";
+  gap: var(--space-6);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.confirm__notice { grid-area: notice; }
+.confirm__ticket { grid-area: ticket; }
+.confirm__next   { grid-area: next; }
+.confirm__aside  { grid-area: aside; }
+
+.confirm__ticket {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.confirm__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.confirm__next {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+}
+
+.confirm__title {
+  font-size: var(--text-2xl);
+}
+
+.confirm__aside {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.confirm__address {
+  font-style: normal;
+}
+
+.confirm__help {
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 64em) {
+  .confirm {
+    grid-template-areas:
+      "notice notice"
+      "ticket ticket"
+      "next   aside";
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    column-gap: var(--space-7);
+  }
+}
+
+/* ---- Timeline: langkah berikutnya -------------------------------------- */
+/* Selesai = kotak ink + garis tegas; sekarang = kotak signal; belum = kotak kosong
+   + garis putus-putus. Status juga ditulis sebagai teks visually-hidden. */
+.timeline {
+  --marker: 2rem;
+  display: grid;
+  list-style: none;
+  padding: 0;
+}
+
+.timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--marker) minmax(0, 1fr);
+  column-gap: var(--space-4);
+  padding-bottom: var(--space-5);
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+/* Garis penghubung ke langkah berikutnya */
+.timeline__item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: var(--marker);
+  bottom: 0;
+  left: calc(var(--marker) / 2);
+  border-left: var(--border-width) dashed var(--line-strong);
+}
+
+.timeline__item--done:not(:last-child)::before {
+  border-left-style: solid;
+  border-left-color: var(--ink);
+}
+
+.timeline__marker {
+  display: grid;
+  place-items: center;
+  width: var(--marker);
+  height: var(--marker);
+  background: var(--paper-raised);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+}
+
+.timeline__item--done .timeline__marker {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-dark);
+}
+
+.timeline__item--current .timeline__marker {
+  background: var(--signal);
+  border-color: var(--ink);
+}
+
+/* Titik di tengah kotak "sekarang" */
+.timeline__item--current .timeline__marker::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--ink);
+  border-radius: 1px;
+}
+
+.timeline__body {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  padding-top: 0.25rem;
+}
+
+.timeline__meta {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.timeline__title {
+  font-size: var(--text-lg);
+}
+
+.timeline__text {
+  max-width: 36rem;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+/* ---- Yang perlu dibawa ------------------------------------------------- */
+.bring-list {
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+}
+
+.bring-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.bring-list__item .icon {
+  margin-top: 0.15em;
+}
+
+/* ---- Cetak tiket ------------------------------------------------------- */
+/* Hanya tiket, judul, dan informasi penting yang ikut tercetak */
+@media print {
+  .skip-link,
+  .site-header,
+  .site-footer,
+  .progress-steps,
+  .confirm__notice,
+  .confirm__actions,
+  .confirm__help {
+    display: none !important;
+  }
+
+  .page-head {
+    padding-block: 0 var(--space-4);
+    background: none;
+    color: var(--ink);
+  }
+
+  .page-head::after {
+    display: none;
+  }
+
+  .confirm {
+    grid-template-areas:
+      "ticket"
+      "aside"
+      "next";
+    grid-template-columns: 1fr;
+    padding-block: 0;
+  }
+
+  .ticket,
+  .card,
+  .timeline__item {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,154 @@
+/* ==========================================================================
+   pages/auth.css — Dipakai bersama login, register, lupa-password, reset-password
+   (strukturnya sama, jadi satu file; di Laravel: layout auth)
+   Isi: auth (layout), kartu form, panel samping
+   Bergantung pada tokens.css, base.css, components.css
+   ========================================================================== */
+
+/* ---- Layout ------------------------------------------------------------ */
+/* Mobile: form -> panel samping. Desktop: dua kolom, panel aspal di kanan */
+.auth {
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.auth__inner {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 60rem;
+}
+
+@media (min-width: 48em) {
+  .auth {
+    padding-block: var(--space-8);
+  }
+}
+
+@media (min-width: 64em) {
+  .auth__inner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 0;
+  }
+
+  /* Kartu & panel menyatu seperti dua sisi tiket */
+  .auth__card {
+    border-right-style: dashed;
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+
+  .auth__aside {
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+}
+
+/* ---- Kartu form -------------------------------------------------------- */
+.auth__card {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+  padding: var(--space-5);
+  background: var(--paper-raised);
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius);
+}
+
+@media (min-width: 48em) {
+  .auth__card {
+    padding: var(--space-6) var(--space-7);
+  }
+}
+
+.auth__head {
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--border-width) dashed var(--line-strong);
+}
+
+.auth__lead {
+  color: var(--ink-muted);
+}
+
+.auth__form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.auth__form .btn--lg {
+  margin-top: var(--space-2);
+}
+
+/* Label + link "Lupa password?" sebaris */
+.auth__label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.auth__small-link {
+  font-size: var(--text-sm);
+}
+
+/* Link "Kembali ke halaman masuk" + ikon panah (lupa-password.html) */
+.auth__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-self: start;
+}
+
+/* ---- Panel samping (permukaan aspal) ----------------------------------- */
+.auth__aside {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  padding: var(--space-5);
+  background: var(--road);
+  border: var(--border-width) solid var(--road);
+  border-radius: var(--radius);
+  color: var(--on-dark);
+}
+
+@media (min-width: 48em) {
+  .auth__aside {
+    padding: var(--space-6);
+  }
+}
+
+.auth__aside-title {
+  font-size: var(--text-2xl);
+}
+
+.auth__aside-title--sub {
+  margin-top: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: var(--border-width) dashed var(--line-strong);
+  font-size: var(--text-lg);
+}
+
+.auth__benefits {
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+}
+
+.auth__benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+/* Ikon centang signal di atas road: elemen grafis (>= 3:1), bukan teks */
+.auth__benefit .icon {
+  margin-top: 0.2em;
+  color: var(--signal);
+}
+
+.auth__aside-note {
+  padding-top: var(--space-4);
+  border-top: var(--border-width) dashed var(--line-strong);
+  font-size: var(--text-sm);
+}

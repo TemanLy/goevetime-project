@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="Ilustrasi mobil (placeholder)">
+  <!-- PLACEHOLDER: diganti foto kendaraan asli dari database -->
+  <rect width="320" height="200" fill="#EAE6DC"/>
+  <path d="M0 158h320" stroke="#8A8577" stroke-width="1.5"/>
+  <path d="M24 158h24M72 158h24M120 158h24M168 158h24M216 158h24M264 158h24" stroke="#E8A317" stroke-width="3"/>
+  <g fill="none" stroke="#3D4A44" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 132v-18c0-7 4-11 11-12l42-6 30-24c5-4 10-6 17-6h66c7 0 12 2 17 7l26 25 26 5c8 2 13 7 13 15v14"/>
+    <path d="M44 132h29M115 132h96M253 132h23"/>
+    <path d="M108 96l26-20c3-3 7-4 11-4h32v24z"/>
+    <path d="M185 72h27c5 0 9 2 12 5l19 19h-58z"/>
+    <path d="M181 96v36M132 108h12M201 108h12"/>
+    <circle cx="94" cy="134" r="20"/>
+    <circle cx="94" cy="134" r="8"/>
+    <circle cx="232" cy="134" r="20"/>
+    <circle cx="232" cy="134" r="8"/>
+  </g>
+</svg>

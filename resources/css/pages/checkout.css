@@ -1,0 +1,140 @@
+/* ==========================================================================
+   pages/checkout.css — Khusus Pembayaran (checkout.html)
+   Isi: checkout (layout), kode booking di page head, pay-info (instruksi
+        bayar), terms-box (syarat bergulir)
+   Komponen notice, form-section, choice, summary ada di components.css
+   Bergantung pada tokens.css, base.css, components.css
+   ========================================================================== */
+
+/* ---- Layout ------------------------------------------------------------ */
+/* Mobile: notice -> form -> rincian biaya (berisi tombol kirim)
+   Desktop: form di kiri, rincian menempel (sticky) di kanan */
+.checkout {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.checkout__main,
+.checkout__form {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+@media (min-width: 64em) {
+  .checkout {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    column-gap: var(--space-7);
+    align-items: start;
+  }
+
+  .checkout__summary {
+    position: sticky;
+    top: var(--space-5);
+  }
+}
+
+/* Kode booking di page head (di atas road) */
+.checkout__code {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+}
+
+/* ---- Instruksi bayar --------------------------------------------------- */
+.pay-info {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--paper);
+  border: var(--border-width) dashed var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.pay-info__title {
+  font-size: var(--text-lg);
+}
+
+.pay-info__amount {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+}
+
+/* Kode unik disorot seperti stabilo */
+.pay-info__unique {
+  padding-inline: var(--space-1);
+  background: var(--signal);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+}
+
+.pay-info__accounts {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+}
+
+.pay-info__account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper-raised);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.pay-info__number {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.pay-info__holder {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.pay-info__qr {
+  width: 12.5rem;
+  border: var(--border-width) solid var(--ink);
+  border-radius: var(--radius-sm);
+}
+
+.pay-info__steps {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
+}
+
+@media (min-width: 48em) {
+  .pay-info--qris {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-5);
+    align-items: start;
+  }
+
+  .pay-info--qris .pay-info__title {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---- Syarat bergulir --------------------------------------------------- */
+.terms-box {
+  max-height: 15rem;
+  overflow-y: auto;
+  padding: var(--space-4);
+  background: var(--paper);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.terms-box__list {
+  display: grid;
+  gap: var(--space-3);
+  padding-left: var(--space-5);
+}
