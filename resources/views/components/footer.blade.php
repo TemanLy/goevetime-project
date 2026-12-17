@@ -1,16 +1,17 @@
-<!-- PARTIAL: partials/footer.html -->
-<!-- Laravel: resources/views/partials/footer.blade.php -> @include('partials.footer') -->
+{{-- PARTIAL: partials/footer.html --}}
+{{-- Laravel: resources/views/partials/footer.blade.php -> @include('partials.footer') --}}
 <footer class="site-footer">
   <div class="container site-footer__inner">
     <div class="site-footer__brand">
-      <!-- DATA: config('app.name') -->
-      <span class="plate"><span class="plate__number">Lajur</span><span class="plate__expiry">SEWA · JBI</span></span>
+      <span class="plate">
+        <span class="plate__number">{{ config('app.name', 'Lajur') }}</span>
+        <span class="plate__expiry">SEWA · JBI</span>
+      </span>
       <p>Sewa mobil dan motor harian di Kota Jambi. Lepas kunci atau dengan sopir.</p>
     </div>
 
     <section class="site-footer__group" aria-labelledby="footer-kontak">
       <h2 class="site-footer__title" id="footer-kontak">Kontak</h2>
-      <!-- DATA: config('lajur.address'), config('lajur.phone'), config('lajur.email') -->
       <address class="site-footer__list">
         <span>Jl. Kapten Pattimura No. 12, Telanaipura, Kota Jambi 36124</span>
         <a href="https://wa.me/6281274001234">WhatsApp <span class="num">0812-7400-1234</span></a>
@@ -29,17 +30,16 @@
     <nav class="site-footer__group" aria-labelledby="footer-tautan">
       <h2 class="site-footer__title" id="footer-tautan">Tautan</h2>
       <ul class="site-footer__list" role="list">
-        <li><a href="katalog.html">Katalog kendaraan</a></li>
-        <li><a href="index.html#syarat">Syarat sewa</a></li>
-        <li><a href="pesanan.html">Cek pesanan</a></li>
+        <li><a href="{{ url('/katalog') }}">Katalog kendaraan</a></li>
+        <li><a href="{{ url('/#syarat') }}">Syarat sewa</a></li>
+        <li><a href="{{ url('/pesanan') }}">Cek pesanan</a></li>
       </ul>
     </nav>
   </div>
 
   <div class="container site-footer__bottom">
-    <!-- DATA: date('Y'), config('app.name') -->
-    <p class="num">© 2026 Lajur</p>
+    <p class="num">© {{ date('Y') }} {{ config('app.name', 'Lajur') }}</p>
     <p>Harga dapat berubah saat musim libur. Harga final tampil di halaman pembayaran.</p>
   </div>
 </footer>
-<!-- /PARTIAL -->
+{{-- /PARTIAL --}}

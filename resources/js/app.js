@@ -5,6 +5,9 @@
    Hanya untuk tampilan: harga final dan validasi utama tetap di server (Laravel).
    Laravel: pindah ke resources/js/app.js (Vite).
    ========================================================================== */
+import Alpine from "alpinejs";
+
+window.Alpine=Alpine;
 
 document.addEventListener('alpine:init', () => {
   /* ---- Format tampilan ------------------------------------------------- */
@@ -49,3 +52,4 @@ document.addEventListener('alpine:init', () => {
     jam,
   }));
 });
+Alpine.start();
