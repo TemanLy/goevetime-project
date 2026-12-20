@@ -21,11 +21,11 @@
 <body>
   <a class="skip-link" href="#konten">Langsung ke konten</a>
 
-  <!-- PARTIAL: partials/header.html -->
+  {{-- PARTIAL: partials/header.html --}}
   <header class="site-header" x-data="{ open: false }" @keydown.escape="open = false">
     <div class="container site-header__inner">
       <a class="site-header__brand" href="index.html">
-        <!-- DATA: config('app.name') -->
+        {{-- DATA: config('app.name') --}}
         <span class="plate"><span class="plate__number">Lajur</span><span class="plate__expiry">SEWA · JBI</span></span>
         <span class="visually-hidden">: beranda</span>
       </a>
@@ -45,23 +45,23 @@
           <li><a class="site-nav__link" href="index.html#syarat">Syarat</a></li>
           <li><a class="site-nav__link" href="pesanan.html">Pesanan saya</a></li>
         </ul>
-        <!-- @guest -->
+        {{-- @guest --}}
         <div class="site-nav__actions">
           <a class="btn btn--ghost btn--sm" href="login.html" aria-current="page">Masuk</a>
           <a class="btn btn--secondary btn--sm" href="register.html">Daftar</a>
         </div>
-        <!-- @endguest -->
+        {{-- @endguest --}}
       </nav>
     </div>
   </header>
-  <!-- /PARTIAL -->
+  {{-- /PARTIAL --}}
 
   <main id="konten" class="auth">
     <div class="container auth__inner">
 
-      <!-- ================================================================ -->
-      <!-- FORM MASUK                                                       -->
-      <!-- ================================================================ -->
+      {{-- ================================================================ --}}
+      {{-- FORM MASUK                                                       --}}
+      {{-- ================================================================ --}}
       <section class="auth__card" aria-labelledby="auth-title">
         <header class="auth__head">
           <p class="eyebrow">Akun penyewa</p>
@@ -79,38 +79,38 @@
             <p>Setelah masuk, Anda kembali ke form booking dengan kendaraan dan tanggal yang sama. Belum punya akun? <a href="register.html">Daftar</a> dulu.</p>
           </div>
         </div>
-        <!-- @endif -->
+        {{-- @endif --}}
 
-        <!-- @if (session('status')) — mis. setelah daftar atau reset password -->
+        {{-- @if (session('status')) — mis. setelah daftar atau reset password --}}
         <div class="notice notice--ok" role="status" hidden>
           <svg class="icon notice__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
           <div class="notice__body">
-            <!-- DATA: session('status'), mis. "Akun berhasil dibuat. Silakan masuk." -->
+            {{-- DATA: session('status'), mis. "Akun berhasil dibuat. Silakan masuk." --}}
             <p>Password berhasil diganti. Silakan masuk dengan password baru.</p>
           </div>
         </div>
-        <!-- @endif -->
+        {{-- @endif --}}
 
-        <!-- @error('email') — gagal masuk (Laravel menaruh pesan auth di key email) -->
+        {{-- @error('email') — gagal masuk (Laravel menaruh pesan auth di key email) --}}
         <div class="notice notice--warn" role="alert" hidden>
           <svg class="icon notice__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5M12 16v.01"/></svg>
           <div class="notice__body">
             <p class="notice__title">Email atau password salah</p>
-            <!-- Laravel: route('password.request') -->
+            {{-- Laravel: route('password.request') --}}
             <p>Periksa lagi, atau gunakan <a href="lupa-password.html">lupa password</a>.</p>
           </div>
         </div>
-        <!-- @enderror -->
+        {{-- @enderror --}}
 
-        <!-- Laravel: action="{{ route('login') }}" -->
+        {{-- Laravel: action="{{ route('login') }}" --}}
         <form class="auth__form" method="POST" action="/login">
-          <!-- @csrf -->
+          {{-- @csrf --}}
           <!-- Satu login untuk semua: setelah berhasil, role `admin` -> /admin,
                role `customer` -> redirect()->intended('/') (mis. kembali ke /booking) -->
 
           <div class="field">
             <label class="field__label" for="email">Email</label>
-            <!-- DATA: value = old('email') -->
+            {{-- DATA: value = old('email') --}}
             <input class="field__input" type="email" id="email" name="email"
                    autocomplete="username" placeholder="nama@contoh.com" required autofocus>
             <p class="field__error" id="email-error" hidden>Email wajib diisi.</p>
@@ -119,13 +119,13 @@
           <div class="field" x-data="{ show: false }">
             <div class="auth__label-row">
               <label class="field__label" for="password">Password</label>
-              <!-- Laravel: route('password.request') -->
+              {{-- Laravel: route('password.request') --}}
               <a class="auth__small-link" href="lupa-password.html">Lupa password?</a>
             </div>
             <div class="field__group">
               <input class="field__input" type="password" id="password" name="password"
                      autocomplete="current-password" required :type="show ? 'text' : 'password'">
-              <!-- Tombol lihat password hanya muncul kalau JS jalan -->
+              {{-- Tombol lihat password hanya muncul kalau JS jalan --}}
               <button class="field__reveal" type="button" hidden :hidden="false"
                       :aria-pressed="show.toString()" aria-controls="password" @click="show = !show">
                 <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.5"/></svg>
@@ -145,9 +145,9 @@
         </form>
       </section>
 
-      <!-- ================================================================ -->
-      <!-- PANEL SAMPING                                                    -->
-      <!-- ================================================================ -->
+      {{-- ================================================================ --}}
+      {{-- PANEL SAMPING                                                    --}}
+      {{-- ================================================================ --}}
       <aside class="auth__aside" aria-labelledby="aside-title">
         <h2 class="auth__aside-title" id="aside-title">Belum punya akun?</h2>
         <p>Daftar sekali, lalu semua tiket dan riwayat sewa tersimpan di satu tempat.</p>
@@ -165,25 +165,25 @@
             <span>Pantau status bayar, verifikasi, dan jadwal kembali</span>
           </li>
         </ul>
-        <!-- Laravel: route('register') -->
+        {{-- Laravel: route('register') --}}
         <a class="btn btn--primary btn--block" href="register.html">Daftar akun baru</a>
         <p class="auth__aside-note">Akun dibutuhkan untuk memesan, supaya tiket, pembayaran, dan riwayat sewa tersimpan di satu tempat.</p>
       </aside>
     </div>
   </main>
 
-  <!-- PARTIAL: partials/footer.html -->
+  {{-- PARTIAL: partials/footer.html --}}
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <div class="site-footer__brand">
-        <!-- DATA: config('app.name') -->
+        {{-- DATA: config('app.name') --}}
         <span class="plate"><span class="plate__number">Lajur</span><span class="plate__expiry">SEWA · JBI</span></span>
         <p>Sewa mobil dan motor harian di Kota Jambi. Lepas kunci atau dengan sopir.</p>
       </div>
 
       <section class="site-footer__group" aria-labelledby="footer-kontak">
         <h2 class="site-footer__title" id="footer-kontak">Kontak</h2>
-        <!-- DATA: config('lajur.address'), config('lajur.phone'), config('lajur.email') -->
+        {{-- DATA: config('lajur.address'), config('lajur.phone'), config('lajur.email') --}}
         <address class="site-footer__list">
           <span>Jl. Kapten Pattimura No. 12, Telanaipura, Kota Jambi 36124</span>
           <a href="https://wa.me/6281274001234">WhatsApp <span class="num">0812-7400-1234</span></a>
@@ -210,11 +210,11 @@
     </div>
 
     <div class="container site-footer__bottom">
-      <!-- DATA: date('Y'), config('app.name') -->
+      {{-- DATA: date('Y'), config('app.name') --}}
       <p class="num">© 2026 Lajur</p>
       <p>Harga dapat berubah saat musim libur. Harga final tampil di halaman pembayaran.</p>
     </div>
   </footer>
-  <!-- /PARTIAL -->
+  {{-- /PARTIAL --}}
 </body>
 </html>

@@ -21,11 +21,11 @@
 <body>
   <a class="skip-link" href="#konten">Langsung ke konten</a>
 
-  <!-- PARTIAL: partials/header.html -->
+  {{-- PARTIAL: partials/header.html --}}
   <header class="site-header" x-data="{ open: false }" @keydown.escape="open = false">
     <div class="container site-header__inner">
       <a class="site-header__brand" href="index.html">
-        <!-- DATA: config('app.name') -->
+        {{-- DATA: config('app.name') --}}
         <span class="plate"><span class="plate__number">Lajur</span><span class="plate__expiry">SEWA · JBI</span></span>
         <span class="visually-hidden">: beranda</span>
       </a>
@@ -45,24 +45,24 @@
           <li><a class="site-nav__link" href="index.html#syarat">Syarat</a></li>
           <li><a class="site-nav__link" href="pesanan.html">Pesanan saya</a></li>
         </ul>
-        <!-- @guest -->
+        {{-- @guest --}}
         <div class="site-nav__actions">
           <a class="btn btn--ghost btn--sm" href="login.html">Masuk</a>
           <a class="btn btn--secondary btn--sm" href="register.html">Daftar</a>
         </div>
-        <!-- @endguest -->
+        {{-- @endguest --}}
       </nav>
     </div>
   </header>
-  <!-- /PARTIAL -->
+  {{-- /PARTIAL --}}
 
-  <!-- Laravel: GET /forgot-password -> route('password.request') -->
+  {{-- Laravel: GET /forgot-password -> route('password.request') --}}
   <main id="konten" class="auth">
     <div class="container auth__inner">
 
-      <!-- ================================================================ -->
-      <!-- FORM MINTA LINK RESET                                            -->
-      <!-- ================================================================ -->
+      {{-- ================================================================ --}}
+      {{-- FORM MINTA LINK RESET                                            --}}
+      {{-- ================================================================ --}}
       <section class="auth__card" aria-labelledby="auth-title">
         <header class="auth__head">
           <p class="eyebrow">Akun penyewa</p>
@@ -79,38 +79,38 @@
           <svg class="icon notice__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
           <div class="notice__body">
             <p class="notice__title">Cek email Anda</p>
-            <!-- DATA: session('status') -->
+            {{-- DATA: session('status') --}}
             <p>Kalau email itu terdaftar, link untuk membuat password baru sudah kami kirim. Link berlaku <span class="num">60 menit</span>. Cek juga folder spam.</p>
           </div>
         </div>
-        <!-- @endif -->
+        {{-- @endif --}}
 
-        <!-- Laravel: action="{{ route('password.email') }}" -->
+        {{-- Laravel: action="{{ route('password.email') }}" --}}
         <form class="auth__form" method="POST" action="/forgot-password">
-          <!-- @csrf -->
+          {{-- @csrf --}}
 
           <div class="field">
             <label class="field__label" for="email">Email <span class="field__required" aria-hidden="true">*</span></label>
-            <!-- DATA: value = old('email') -->
+            {{-- DATA: value = old('email') --}}
             <input class="field__input" type="email" id="email" name="email"
                    autocomplete="email" placeholder="nama@contoh.com" required autofocus>
-            <!-- @error('email') — format salah, atau terlalu sering (passwords.throttled) -->
+            {{-- @error('email') — format salah, atau terlalu sering (passwords.throttled) --}}
             <p class="field__error" id="email-error" hidden>Tunggu <span class="num">60</span> detik sebelum meminta link lagi.</p>
           </div>
 
           <button class="btn btn--primary btn--lg btn--block" type="submit">Kirim link reset</button>
         </form>
 
-        <!-- Laravel: route('login') -->
+        {{-- Laravel: route('login') --}}
         <a class="auth__small-link auth__back" href="login.html">
           <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
           Kembali ke halaman masuk
         </a>
       </section>
 
-      <!-- ================================================================ -->
-      <!-- PANEL SAMPING                                                    -->
-      <!-- ================================================================ -->
+      {{-- ================================================================ --}}
+      {{-- PANEL SAMPING                                                    --}}
+      {{-- ================================================================ --}}
       <aside class="auth__aside" aria-labelledby="aside-title">
         <h2 class="auth__aside-title" id="aside-title">Tidak bisa membuka email?</h2>
         <p>Hubungi petugas lewat WhatsApp. Sebutkan nama dan nomor HP yang terdaftar di akun.</p>
@@ -128,25 +128,25 @@
             <span>Petugas tidak pernah meminta password Anda</span>
           </li>
         </ul>
-        <!-- DATA: config('lajur.whatsapp') -->
+        {{-- DATA: config('lajur.whatsapp') --}}
         <a class="btn btn--primary btn--block" href="https://wa.me/6281274001234?text=Halo%20Lajur%2C%20saya%20tidak%20bisa%20masuk%20ke%20akun" target="_blank" rel="noopener">WhatsApp <span class="num">0812-7400-1234</span><span class="visually-hidden"> (tab baru)</span></a>
         <p class="auth__aside-note">Jam operasional: Senin–Sabtu <span class="num">07.00–21.00</span>, Minggu &amp; libur <span class="num">08.00–18.00</span>.</p>
       </aside>
     </div>
   </main>
 
-  <!-- PARTIAL: partials/footer.html -->
+  {{-- PARTIAL: partials/footer.html --}}
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <div class="site-footer__brand">
-        <!-- DATA: config('app.name') -->
+        {{-- DATA: config('app.name') --}}
         <span class="plate"><span class="plate__number">Lajur</span><span class="plate__expiry">SEWA · JBI</span></span>
         <p>Sewa mobil dan motor harian di Kota Jambi. Lepas kunci atau dengan sopir.</p>
       </div>
 
       <section class="site-footer__group" aria-labelledby="footer-kontak">
         <h2 class="site-footer__title" id="footer-kontak">Kontak</h2>
-        <!-- DATA: config('lajur.address'), config('lajur.phone'), config('lajur.email') -->
+        {{-- DATA: config('lajur.address'), config('lajur.phone'), config('lajur.email') --}}
         <address class="site-footer__list">
           <span>Jl. Kapten Pattimura No. 12, Telanaipura, Kota Jambi 36124</span>
           <a href="https://wa.me/6281274001234">WhatsApp <span class="num">0812-7400-1234</span></a>
@@ -173,11 +173,11 @@
     </div>
 
     <div class="container site-footer__bottom">
-      <!-- DATA: date('Y'), config('app.name') -->
+      {{-- DATA: date('Y'), config('app.name') --}}
       <p class="num">© 2026 Lajur</p>
       <p>Harga dapat berubah saat musim libur. Harga final tampil di halaman pembayaran.</p>
     </div>
   </footer>
-  <!-- /PARTIAL -->
+  {{-- /PARTIAL --}}
 </body>
 </html>

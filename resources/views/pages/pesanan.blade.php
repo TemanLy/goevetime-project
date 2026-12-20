@@ -21,11 +21,11 @@
 <body>
   <a class="skip-link" href="#konten">Langsung ke konten</a>
 
-  <!-- PARTIAL: partials/header.html -->
+  {{-- PARTIAL: partials/header.html --}}
   <header class="site-header" x-data="{ open: false }" @keydown.escape="open = false">
     <div class="container site-header__inner">
       <a class="site-header__brand" href="index.html">
-        <!-- DATA: config('app.name') -->
+        {{-- DATA: config('app.name') --}}
         <span class="plate"><span class="plate__number">Lajur</span><span class="plate__expiry">SEWA · JBI</span></span>
         <span class="visually-hidden">: beranda</span>
       </a>
@@ -45,30 +45,30 @@
           <li><a class="site-nav__link" href="index.html#syarat">Syarat</a></li>
           <li><a class="site-nav__link" href="pesanan.html" aria-current="page">Pesanan saya</a></li>
         </ul>
-        <!-- @auth (versi login; lihat partials/header.html untuk @guest) -->
+        {{-- @auth (versi login; lihat partials/header.html untuk @guest) --}}
         <div class="site-nav__actions">
-          <!-- Laravel: route('profile.edit') -->
+          {{-- Laravel: route('profile.edit') --}}
           <a class="site-nav__user" href="akun.html">
             <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>
-            <!-- DATA: auth()->user()->name -->
+            {{-- DATA: auth()->user()->name --}}
             Rizky Pratama
           </a>
-          <!-- Laravel: action="{{ route('logout') }}" -->
+          {{-- Laravel: action="{{ route('logout') }}" --}}
           <form method="POST" action="/logout">
-            <!-- @csrf -->
+            {{-- @csrf --}}
             <button class="btn btn--ghost btn--sm" type="submit">Keluar</button>
           </form>
         </div>
-        <!-- @endauth -->
+        {{-- @endauth --}}
       </nav>
     </div>
   </header>
-  <!-- /PARTIAL -->
+  {{-- /PARTIAL --}}
 
   <main id="konten">
     <header class="page-head">
       <div class="container page-head__inner">
-        <!-- DATA: auth()->user()->name -->
+        {{-- DATA: auth()->user()->name --}}
         <p class="page-head__eyebrow eyebrow">Akun · Rizky Pratama</p>
         <h1 class="page-head__title">Pesanan saya</h1>
         <p class="page-head__lead">Status pesanan diperbarui otomatis. Tiket bisa dibuka dan dicetak dari sini kapan saja.</p>
@@ -77,36 +77,36 @@
 
     <div class="container orders">
 
-      <!-- PARTIAL: partials/flash.html -->
+      {{-- PARTIAL: partials/flash.html --}}
       <!-- @if (session('status')) — mis. setelah POST /booking/{code}/cancel
            (hidden di template: tiket 0051 di bawah masih contoh "Menunggu bayar") -->
       <div class="notice notice--ok" role="status" hidden>
         <svg class="icon notice__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
         <div class="notice__body">
-          <!-- DATA: session('status') -->
+          {{-- DATA: session('status') --}}
           <p>Pesanan <span class="num">LJR-2611-0051</span> dibatalkan. Unit dilepas untuk penyewa lain.</p>
         </div>
       </div>
-      <!-- @endif -->
-      <!-- @if (session('error')) — mis. membuka checkout padahal batas bayar sudah lewat -->
+      {{-- @endif --}}
+      {{-- @if (session('error')) — mis. membuka checkout padahal batas bayar sudah lewat --}}
       <div class="notice notice--warn" role="alert" hidden>
         <svg class="icon notice__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5M12 16v.01"/></svg>
         <div class="notice__body">
-          <!-- DATA: session('error') -->
+          {{-- DATA: session('error') --}}
           <p>Batas bayar <span class="num">LJR-2611-0051</span> sudah lewat, jadi pesanan dibatalkan otomatis. Silakan pesan ulang.</p>
         </div>
       </div>
-      <!-- @endif -->
-      <!-- /PARTIAL -->
+      {{-- @endif --}}
+      {{-- /PARTIAL --}}
 
-      <!-- ================================================================ -->
-      <!-- TOOLBAR: tab status (link GET) + cari kode booking               -->
-      <!-- ================================================================ -->
+      {{-- ================================================================ --}}
+      {{-- TOOLBAR: tab status (link GET) + cari kode booking               --}}
+      {{-- ================================================================ --}}
       <div class="orders__toolbar">
-        <!-- Laravel: href="{{ route('bookings.index', ['status' => ...]) }}", aria-current sesuai request('status') -->
+        {{-- Laravel: href="{{ route('bookings.index', ['status' => ...]) }}", aria-current sesuai request('status') --}}
         <nav class="tabs" aria-label="Filter status pesanan">
           <ul class="tabs__list" role="list">
-            <!-- DATA: jumlah per status dari $statusCounts -->
+            {{-- DATA: jumlah per status dari $statusCounts --}}
             <li><a class="tabs__link" href="pesanan.html" aria-current="page">Semua <span class="tabs__count num">7</span></a></li>
             <li><a class="tabs__link" href="pesanan.html?status=pending">Menunggu bayar <span class="tabs__count num">3</span></a></li>
             <li><a class="tabs__link" href="pesanan.html?status=paid">Dibayar <span class="tabs__count num">1</span></a></li>
@@ -118,7 +118,7 @@
 
         <form class="orders__search" method="GET" action="/pesanan" role="search">
           <label class="visually-hidden" for="q">Cari kode booking</label>
-          <!-- DATA: value = request('q') -->
+          {{-- DATA: value = request('q') --}}
           <input class="field__input orders__search-input num" type="search" id="q" name="q"
                  placeholder="LJR-2611-0042" autocomplete="off">
           <button class="btn btn--secondary" type="submit">
@@ -128,47 +128,47 @@
         </form>
       </div>
 
-      <!-- ================================================================ -->
-      <!-- DAFTAR PESANAN: tiap pesanan = tiket ringkas (.ticket--compact)  -->
-      <!-- ================================================================ -->
+      {{-- ================================================================ --}}
+      {{-- DAFTAR PESANAN: tiap pesanan = tiket ringkas (.ticket--compact)  --}}
+      {{-- ================================================================ --}}
       <section class="orders__list" aria-labelledby="orders-title">
         <h2 class="visually-hidden" id="orders-title">Daftar pesanan</h2>
-        <!-- DATA: $bookings->total() -->
+        {{-- DATA: $bookings->total() --}}
         <p class="orders__count" aria-live="polite"><span class="num">7</span> pesanan, terbaru di atas</p>
 
-        <!-- @forelse ($bookings as $booking) -->
-        <!-- PARTIAL: partials/booking-ticket.html (varian ringkas: .ticket--compact) -->
+        {{-- @forelse ($bookings as $booking) --}}
+        {{-- PARTIAL: partials/booking-ticket.html (varian ringkas: .ticket--compact) --}}
         <!-- Keadaan: pembayaran ditolak admin (status = pending, payment_status = rejected).
              Batas bayar TIDAK diperpanjang; penyewa unggah ulang bukti di checkout. -->
         <article class="ticket ticket--compact" aria-labelledby="code-LJR-2611-0054">
           <div class="ticket__body">
             <div class="ticket__main">
               <header class="ticket__header">
-                <!-- DATA: $booking->vehicle->type, $booking->duration_days, $booking->with_driver -->
+                {{-- DATA: $booking->vehicle->type, $booking->duration_days, $booking->with_driver --}}
                 <p class="eyebrow">Mobil · 2 hari</p>
-                <!-- DATA: $booking->status / $booking->payment_status (class badge--pending|paid|active|done|cancelled) -->
+                {{-- DATA: $booking->status / $booking->payment_status (class badge--pending|paid|active|done|cancelled) --}}
                 <span class="badge badge--pending">Pembayaran ditolak</span>
               </header>
-              <!-- DATA: $booking->vehicle->name -->
+              {{-- DATA: $booking->vehicle->name --}}
               <h3 class="ticket__vehicle">Honda Brio 2023</h3>
               <dl class="ticket__details">
                 <div class="ticket__item">
                   <dt class="eyebrow">Ambil</dt>
-                  <!-- DATA: $booking->pickup_date, $booking->pickup_time -->
+                  {{-- DATA: $booking->pickup_date, $booking->pickup_time --}}
                   <dd class="ticket__value num">Rab, 2 Des 2026 · 10.00</dd>
                 </div>
                 <div class="ticket__item">
                   <dt class="eyebrow">Kembali</dt>
-                  <!-- DATA: $booking->return_date -->
+                  {{-- DATA: $booking->return_date --}}
                   <dd class="ticket__value num">Jum, 4 Des 2026 · 10.00</dd>
                 </div>
                 <div class="ticket__item">
                   <dt class="eyebrow">Lokasi</dt>
-                  <!-- DATA: $booking->location->name -->
+                  {{-- DATA: $booking->location->name --}}
                   <dd class="ticket__value">Bandara Sultan Thaha</dd>
                 </div>
               </dl>
-              <!-- @if ($booking->payment_status === 'rejected') -->
+              {{-- @if ($booking->payment_status === 'rejected') --}}
               <!-- DATA: label $booking->payment->rejection_reason (amount_mismatch = Nominal tidak sesuai,
                    not_received = Dana belum masuk, unreadable = Bukti tidak terbaca, other = Lainnya),
                    $booking->payment->rejection_note, $booking->payment_deadline -->
@@ -182,91 +182,91 @@
             <div class="ticket__stub">
               <div class="ticket__stub-group">
                 <p class="eyebrow">Kode booking</p>
-                <!-- DATA: $booking->code -->
+                {{-- DATA: $booking->code --}}
                 <p class="ticket__code num" id="code-LJR-2611-0054">LJR-2611-0054</p>
               </div>
               <div class="ticket__stub-group">
                 <p class="eyebrow">Total bayar</p>
-                <!-- DATA: $booking->total_with_unique_code (format Rupiah) -->
+                {{-- DATA: $booking->total_with_unique_code (format Rupiah) --}}
                 <p class="ticket__total num">Rp 600.054</p>
               </div>
               <div class="ticket__actions">
-                <!-- DATA: tombol sesuai status -->
-                <!-- DATA: route('bookings.payment', $booking) -->
+                {{-- DATA: tombol sesuai status --}}
+                {{-- DATA: route('bookings.payment', $booking) --}}
                 <a class="btn btn--primary btn--sm btn--block" href="checkout.html">Unggah ulang bukti</a>
-                <!-- Laravel: action="{{ route('bookings.cancel', $booking) }}" -->
+                {{-- Laravel: action="{{ route('bookings.cancel', $booking) }}" --}}
                 <form method="POST" action="/booking/LJR-2611-0054/cancel"
                       x-data @submit="if (!confirm('Batalkan pesanan LJR-2611-0054?')) $event.preventDefault()">
-                  <!-- @csrf -->
+                  {{-- @csrf --}}
                   <button class="btn btn--ghost btn--sm btn--block" type="submit">Batalkan</button>
                 </form>
               </div>
             </div>
           </div>
         </article>
-        <!-- /PARTIAL -->
+        {{-- /PARTIAL --}}
 
-        <!-- PARTIAL: partials/booking-ticket.html (varian ringkas: .ticket--compact) -->
+        {{-- PARTIAL: partials/booking-ticket.html (varian ringkas: .ticket--compact) --}}
         <article class="ticket ticket--compact" aria-labelledby="code-LJR-2611-0051">
           <div class="ticket__body">
             <div class="ticket__main">
               <header class="ticket__header">
-                <!-- DATA: $booking->vehicle->type, $booking->duration_days, $booking->with_driver -->
+                {{-- DATA: $booking->vehicle->type, $booking->duration_days, $booking->with_driver --}}
                 <p class="eyebrow">Motor · 2 hari</p>
-                <!-- DATA: $booking->status / $booking->payment_status (class badge--pending|paid|active|done|cancelled) -->
+                {{-- DATA: $booking->status / $booking->payment_status (class badge--pending|paid|active|done|cancelled) --}}
                 <span class="badge badge--pending">Menunggu bayar</span>
               </header>
-              <!-- DATA: $booking->vehicle->name -->
+              {{-- DATA: $booking->vehicle->name --}}
               <h3 class="ticket__vehicle">Honda Beat 2023</h3>
               <dl class="ticket__details">
                 <div class="ticket__item">
                   <dt class="eyebrow">Ambil</dt>
-                  <!-- DATA: $booking->pickup_date, $booking->pickup_time -->
+                  {{-- DATA: $booking->pickup_date, $booking->pickup_time --}}
                   <dd class="ticket__value num">Sab, 5 Des 2026 · 08.00</dd>
                 </div>
                 <div class="ticket__item">
                   <dt class="eyebrow">Kembali</dt>
-                  <!-- DATA: $booking->return_date -->
+                  {{-- DATA: $booking->return_date --}}
                   <dd class="ticket__value num">Sen, 7 Des 2026 · 08.00</dd>
                 </div>
                 <div class="ticket__item">
                   <dt class="eyebrow">Lokasi</dt>
-                  <!-- DATA: $booking->location->name -->
+                  {{-- DATA: $booking->location->name --}}
                   <dd class="ticket__value">Kantor Lajur, Telanaipura</dd>
                 </div>
               </dl>
-              <!-- DATA: pesan sesuai status (batas bayar, jadwal kembali, alasan batal) -->
+              {{-- DATA: pesan sesuai status (batas bayar, jadwal kembali, alasan batal) --}}
               <p class="ticket__note ticket__note--pending">Bayar sebelum <span class="num">Min, 29 Nov 2026 · 18.05</span> atau pesanan dibatalkan otomatis.</p>
             </div>
             <div class="ticket__tear" aria-hidden="true"></div>
             <div class="ticket__stub">
               <div class="ticket__stub-group">
                 <p class="eyebrow">Kode booking</p>
-                <!-- DATA: $booking->code -->
+                {{-- DATA: $booking->code --}}
                 <p class="ticket__code num" id="code-LJR-2611-0051">LJR-2611-0051</p>
               </div>
               <div class="ticket__stub-group">
                 <p class="eyebrow">Total bayar</p>
-                <!-- DATA: $booking->total_with_unique_code (format Rupiah) -->
+                {{-- DATA: $booking->total_with_unique_code (format Rupiah) --}}
                 <p class="ticket__total num">Rp 150.051</p>
               </div>
               <div class="ticket__actions">
-                <!-- DATA: tombol sesuai status -->
-                <!-- DATA: route('bookings.payment', $booking) -->
+                {{-- DATA: tombol sesuai status --}}
+                {{-- DATA: route('bookings.payment', $booking) --}}
                 <a class="btn btn--primary btn--sm btn--block" href="checkout.html">Bayar sekarang</a>
-                <!-- Laravel: action="{{ route('bookings.cancel', $booking) }}" -->
+                {{-- Laravel: action="{{ route('bookings.cancel', $booking) }}" --}}
                 <form method="POST" action="/booking/LJR-2611-0051/cancel"
                       x-data @submit="if (!confirm('Batalkan pesanan LJR-2611-0051?')) $event.preventDefault()">
-                  <!-- @csrf -->
+                  {{-- @csrf --}}
                   <button class="btn btn--ghost btn--sm btn--block" type="submit">Batalkan</button>
                 </form>
               </div>
             </div>
           </div>
         </article>
-        <!-- /PARTIAL -->
+        {{-- /PARTIAL --}}
 
-        <!-- PARTIAL: partials/booking-ticket.html (varian ringkas: .ticket--compact) -->
+        {{-- PARTIAL: partials/booking-ticket.html (varian ringkas: .ticket--compact) --}}
         <article class="ticket ticket--compact" aria-labelledby="code-LJR-2611-0042">
           <div class="ticket__body">
             <div class="ticket__main">
@@ -307,9 +307,9 @@
             </div>
           </div>
         </article>
-        <!-- /PARTIAL -->
+        {{-- /PARTIAL --}}
 
-        <!-- PARTIAL: partials/booking-ticket.html (varian ringkas: .ticket--compact) -->
+        {{-- PARTIAL: partials/booking-ticket.html (varian ringkas: .ticket--compact) --}}
         <article class="ticket ticket--compact" aria-labelledby="code-LJR-2611-0038">
           <div class="ticket__body">
             <div class="ticket__main">
@@ -351,9 +351,9 @@
             </div>
           </div>
         </article>
-        <!-- /PARTIAL -->
+        {{-- /PARTIAL --}}
 
-        <!-- PARTIAL: partials/booking-ticket.html (varian ringkas: .ticket--compact) -->
+        {{-- PARTIAL: partials/booking-ticket.html (varian ringkas: .ticket--compact) --}}
         <article class="ticket ticket--compact" aria-labelledby="code-LJR-2611-0029">
           <div class="ticket__body">
             <div class="ticket__main">
@@ -394,9 +394,9 @@
             </div>
           </div>
         </article>
-        <!-- /PARTIAL -->
+        {{-- /PARTIAL --}}
 
-        <!-- PARTIAL: partials/booking-ticket.html (varian ringkas: .ticket--compact) -->
+        {{-- PARTIAL: partials/booking-ticket.html (varian ringkas: .ticket--compact) --}}
         <article class="ticket ticket--compact" aria-labelledby="code-LJR-2610-0117">
           <div class="ticket__body">
             <div class="ticket__main">
@@ -436,9 +436,9 @@
             </div>
           </div>
         </article>
-        <!-- /PARTIAL -->
+        {{-- /PARTIAL --}}
 
-        <!-- PARTIAL: partials/booking-ticket.html (varian ringkas: .ticket--compact) -->
+        {{-- PARTIAL: partials/booking-ticket.html (varian ringkas: .ticket--compact) --}}
         <article class="ticket ticket--compact" aria-labelledby="code-LJR-2609-0093">
           <div class="ticket__body">
             <div class="ticket__main">
@@ -479,34 +479,34 @@
             </div>
           </div>
         </article>
-        <!-- /PARTIAL -->
-        <!-- @empty -->
-        <!-- Tampil kalau tidak ada pesanan (hapus atribut hidden lewat @empty) -->
+        {{-- /PARTIAL --}}
+        {{-- @empty --}}
+        {{-- Tampil kalau tidak ada pesanan (hapus atribut hidden lewat @empty) --}}
         <div class="empty-state" hidden>
           <svg class="icon empty-state__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14 7v12" stroke-dasharray="2 2"/></svg>
           <h3 class="empty-state__title">Belum ada pesanan</h3>
           <p>Pesanan yang Anda buat akan muncul di sini lengkap dengan tiket dan statusnya.</p>
           <a class="btn btn--primary" href="katalog.html">Cari kendaraan</a>
         </div>
-        <!-- @endforelse -->
+        {{-- @endforelse --}}
 
-        <!-- Laravel: {{ $bookings->withQueryString()->links('partials.pagination') }} (10 per halaman) -->
+        {{-- Laravel: {{ $bookings->withQueryString()->links('partials.pagination') }} (10 per halaman) --}}
       </section>
     </div>
   </main>
 
-  <!-- PARTIAL: partials/footer.html -->
+  {{-- PARTIAL: partials/footer.html --}}
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <div class="site-footer__brand">
-        <!-- DATA: config('app.name') -->
+        {{-- DATA: config('app.name') --}}
         <span class="plate"><span class="plate__number">Lajur</span><span class="plate__expiry">SEWA · JBI</span></span>
         <p>Sewa mobil dan motor harian di Kota Jambi. Lepas kunci atau dengan sopir.</p>
       </div>
 
       <section class="site-footer__group" aria-labelledby="footer-kontak">
         <h2 class="site-footer__title" id="footer-kontak">Kontak</h2>
-        <!-- DATA: config('lajur.address'), config('lajur.phone'), config('lajur.email') -->
+        {{-- DATA: config('lajur.address'), config('lajur.phone'), config('lajur.email') --}}
         <address class="site-footer__list">
           <span>Jl. Kapten Pattimura No. 12, Telanaipura, Kota Jambi 36124</span>
           <a href="https://wa.me/6281274001234">WhatsApp <span class="num">0812-7400-1234</span></a>
@@ -533,11 +533,11 @@
     </div>
 
     <div class="container site-footer__bottom">
-      <!-- DATA: date('Y'), config('app.name') -->
+      {{-- DATA: date('Y'), config('app.name') --}}
       <p class="num">© 2026 Lajur</p>
       <p>Harga dapat berubah saat musim libur. Harga final tampil di halaman pembayaran.</p>
     </div>
   </footer>
-  <!-- /PARTIAL -->
+  {{-- /PARTIAL --}}
 </body>
 </html>

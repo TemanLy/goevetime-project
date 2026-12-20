@@ -21,11 +21,11 @@
 <body>
   <a class="skip-link" href="#konten">Langsung ke konten</a>
 
-  <!-- PARTIAL: partials/header.html -->
+  {{-- PARTIAL: partials/header.html --}}
   <header class="site-header" x-data="{ open: false }" @keydown.escape="open = false">
     <div class="container site-header__inner">
       <a class="site-header__brand" href="index.html">
-        <!-- DATA: config('app.name') -->
+        {{-- DATA: config('app.name') --}}
         <span class="plate"><span class="plate__number">Lajur</span><span class="plate__expiry">SEWA · JBI</span></span>
         <span class="visually-hidden">: beranda</span>
       </a>
@@ -45,24 +45,24 @@
           <li><a class="site-nav__link" href="index.html#syarat">Syarat</a></li>
           <li><a class="site-nav__link" href="pesanan.html">Pesanan saya</a></li>
         </ul>
-        <!-- @guest -->
+        {{-- @guest --}}
         <div class="site-nav__actions">
           <a class="btn btn--ghost btn--sm" href="login.html">Masuk</a>
           <a class="btn btn--secondary btn--sm" href="register.html">Daftar</a>
         </div>
-        <!-- @endguest -->
+        {{-- @endguest --}}
       </nav>
     </div>
   </header>
-  <!-- /PARTIAL -->
+  {{-- /PARTIAL --}}
 
-  <!-- Laravel: GET /reset-password/{token} -> route('password.reset') -->
+  {{-- Laravel: GET /reset-password/{token} -> route('password.reset') --}}
   <main id="konten" class="auth">
     <div class="container auth__inner">
 
-      <!-- ================================================================ -->
-      <!-- FORM PASSWORD BARU                                               -->
-      <!-- ================================================================ -->
+      {{-- ================================================================ --}}
+      {{-- FORM PASSWORD BARU                                               --}}
+      {{-- ================================================================ --}}
       <section class="auth__card" aria-labelledby="auth-title">
         <header class="auth__head">
           <p class="eyebrow">Akun penyewa</p>
@@ -77,25 +77,25 @@
           <div class="notice__body">
             <p class="notice__title">Link reset sudah tidak berlaku</p>
             <p>Link hanya berlaku <span class="num">60 menit</span> dan sekali pakai. Minta link baru, lalu buka dari email terbaru.</p>
-            <!-- Laravel: route('password.request') -->
+            {{-- Laravel: route('password.request') --}}
             <p><a href="lupa-password.html">Minta link baru</a></p>
           </div>
         </div>
-        <!-- @enderror -->
+        {{-- @enderror --}}
 
         <!-- Laravel: action="{{ route('password.store') }}"
              Berhasil -> redirect ke login dengan session('status') "Password berhasil diganti." -->
         <form class="auth__form" method="POST" action="/reset-password">
-          <!-- @csrf -->
-          <!-- DATA: $request->route('token') -->
+          {{-- @csrf --}}
+          {{-- DATA: $request->route('token') --}}
           <input type="hidden" name="token" value="contoh-token-dari-link">
 
           <div class="field">
             <label class="field__label" for="email">Email <span class="field__required" aria-hidden="true">*</span></label>
-            <!-- DATA: value = old('email', $request->email) — terisi dari link -->
+            {{-- DATA: value = old('email', $request->email) — terisi dari link --}}
             <input class="field__input" type="email" id="email" name="email"
                    autocomplete="username" value="rizky.p@contoh.com" required>
-            <!-- @error('email') -->
+            {{-- @error('email') --}}
             <p class="field__error" id="email-error" hidden>Email tidak cocok dengan link reset.</p>
           </div>
 
@@ -105,7 +105,7 @@
               <input class="field__input" type="password" id="password" name="password"
                      autocomplete="new-password" minlength="8" aria-describedby="password-hint"
                      required autofocus :type="show ? 'text' : 'password'">
-              <!-- Tombol lihat password hanya muncul kalau JS jalan -->
+              {{-- Tombol lihat password hanya muncul kalau JS jalan --}}
               <button class="field__reveal" type="button" hidden :hidden="false"
                       :aria-pressed="show.toString()" aria-controls="password" @click="show = !show">
                 <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.5"/></svg>
@@ -114,7 +114,7 @@
               </button>
             </div>
             <p class="field__hint" id="password-hint">Minimal <span class="num">8</span> karakter, campur huruf dan angka.</p>
-            <!-- @error('password') -->
+            {{-- @error('password') --}}
             <p class="field__error" id="password-error" hidden>Password minimal 8 karakter.</p>
           </div>
 
@@ -123,7 +123,7 @@
             <div class="field__group">
               <input class="field__input" type="password" id="password_confirmation" name="password_confirmation"
                      autocomplete="new-password" minlength="8" required :type="show ? 'text' : 'password'">
-              <!-- Tombol lihat password hanya muncul kalau JS jalan -->
+              {{-- Tombol lihat password hanya muncul kalau JS jalan --}}
               <button class="field__reveal" type="button" hidden :hidden="false"
                       :aria-pressed="show.toString()" aria-controls="password_confirmation" @click="show = !show">
                 <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.5"/></svg>
@@ -131,7 +131,7 @@
                 <span class="visually-hidden">password</span>
               </button>
             </div>
-            <!-- @error('password_confirmation') — Laravel: aturan 'confirmed' di field password -->
+            {{-- @error('password_confirmation') — Laravel: aturan 'confirmed' di field password --}}
             <p class="field__error" id="password_confirmation-error" hidden>Password tidak sama.</p>
           </div>
 
@@ -139,9 +139,9 @@
         </form>
       </section>
 
-      <!-- ================================================================ -->
-      <!-- PANEL SAMPING                                                    -->
-      <!-- ================================================================ -->
+      {{-- ================================================================ --}}
+      {{-- PANEL SAMPING                                                    --}}
+      {{-- ================================================================ --}}
       <aside class="auth__aside" aria-labelledby="aside-title">
         <h2 class="auth__aside-title" id="aside-title">Password yang aman</h2>
         <ul class="auth__benefits" role="list">
@@ -163,18 +163,18 @@
     </div>
   </main>
 
-  <!-- PARTIAL: partials/footer.html -->
+  {{-- PARTIAL: partials/footer.html --}}
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <div class="site-footer__brand">
-        <!-- DATA: config('app.name') -->
+        {{-- DATA: config('app.name') --}}
         <span class="plate"><span class="plate__number">Lajur</span><span class="plate__expiry">SEWA · JBI</span></span>
         <p>Sewa mobil dan motor harian di Kota Jambi. Lepas kunci atau dengan sopir.</p>
       </div>
 
       <section class="site-footer__group" aria-labelledby="footer-kontak">
         <h2 class="site-footer__title" id="footer-kontak">Kontak</h2>
-        <!-- DATA: config('lajur.address'), config('lajur.phone'), config('lajur.email') -->
+        {{-- DATA: config('lajur.address'), config('lajur.phone'), config('lajur.email') --}}
         <address class="site-footer__list">
           <span>Jl. Kapten Pattimura No. 12, Telanaipura, Kota Jambi 36124</span>
           <a href="https://wa.me/6281274001234">WhatsApp <span class="num">0812-7400-1234</span></a>
@@ -201,11 +201,11 @@
     </div>
 
     <div class="container site-footer__bottom">
-      <!-- DATA: date('Y'), config('app.name') -->
+      {{-- DATA: date('Y'), config('app.name') --}}
       <p class="num">© 2026 Lajur</p>
       <p>Harga dapat berubah saat musim libur. Harga final tampil di halaman pembayaran.</p>
     </div>
   </footer>
-  <!-- /PARTIAL -->
+  {{-- /PARTIAL --}}
 </body>
 </html>

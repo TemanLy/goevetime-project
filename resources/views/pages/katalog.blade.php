@@ -21,11 +21,11 @@
 <body>
   <a class="skip-link" href="#konten">Langsung ke konten</a>
 
-  <!-- PARTIAL: partials/header.html -->
+  {{-- PARTIAL: partials/header.html --}}
   <header class="site-header" x-data="{ open: false }" @keydown.escape="open = false">
     <div class="container site-header__inner">
       <a class="site-header__brand" href="index.html">
-        <!-- DATA: config('app.name') -->
+        {{-- DATA: config('app.name') --}}
         <span class="plate"><span class="plate__number">Lajur</span><span class="plate__expiry">SEWA · JBI</span></span>
         <span class="visually-hidden">: beranda</span>
       </a>
@@ -45,23 +45,23 @@
           <li><a class="site-nav__link" href="index.html#syarat">Syarat</a></li>
           <li><a class="site-nav__link" href="pesanan.html">Pesanan saya</a></li>
         </ul>
-        <!-- @guest -->
+        {{-- @guest --}}
         <div class="site-nav__actions">
           <a class="btn btn--ghost btn--sm" href="login.html">Masuk</a>
           <a class="btn btn--secondary btn--sm" href="register.html">Daftar</a>
         </div>
-        <!-- @endguest -->
+        {{-- @endguest --}}
       </nav>
     </div>
   </header>
-  <!-- /PARTIAL -->
+  {{-- /PARTIAL --}}
 
   <main id="konten">
     <header class="page-head">
       <div class="container page-head__inner">
         <p class="page-head__eyebrow eyebrow">Katalog · langkah 1 dari 4</p>
         <h1 class="page-head__title">Kendaraan tersedia</h1>
-        <!-- DATA: request('pickup_date'), request('return_date'), durasi, $location->name -->
+        {{-- DATA: request('pickup_date'), request('return_date'), durasi, $location->name --}}
         <p class="page-head__lead">
           Untuk <span class="num">30 Nov – 03 Des 2026</span> (<span class="num">3 hari</span>),
           ambil di Kantor Lajur, Telanaipura.
@@ -71,17 +71,17 @@
 
     <div class="container catalog" x-data="{ filterOpen: false }">
 
-      <!-- ================================================================ -->
-      <!-- FILTER: satu form GET; sort di toolbar ikut form ini lewat form= -->
-      <!-- Laravel: action="{{ route('vehicles.index') }}", value dari request() -->
-      <!-- ================================================================ -->
-      <!-- Mobile: buka/tutup panel filter. Tanpa JS tombol tersembunyi & panel selalu tampil -->
+      {{-- ================================================================ --}}
+      {{-- FILTER: satu form GET; sort di toolbar ikut form ini lewat form= --}}
+      {{-- Laravel: action="{{ route('vehicles.index') }}", value dari request() --}}
+      {{-- ================================================================ --}}
+      {{-- Mobile: buka/tutup panel filter. Tanpa JS tombol tersembunyi & panel selalu tampil --}}
       <button class="btn btn--secondary btn--sm catalog__filter-toggle" type="button"
               aria-controls="catalog-filters" :aria-expanded="filterOpen.toString()"
               @click="filterOpen = !filterOpen" hidden :hidden="false">
         <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
         Filter
-        <!-- DATA: jumlah filter aktif -->
+        {{-- DATA: jumlah filter aktif --}}
         <span class="catalog__filter-count num">1</span>
       </button>
 
@@ -99,32 +99,32 @@
               <label class="field__label" for="pickup_location">Lokasi ambil</label>
               <div class="field__select">
                 <select class="field__input" id="pickup_location" name="pickup_location" required>
-                  <!-- LOOP: $locations as $location -->
-                  <!-- DATA: $location->slug, $location->name; selected kalau = request('pickup_location') -->
+                  {{-- LOOP: $locations as $location --}}
+                  {{-- DATA: $location->slug, $location->name; selected kalau = request('pickup_location') --}}
                   <option value="kantor-telanaipura" selected>Kantor Lajur, Telanaipura</option>
                   <option value="bandara-sultan-thaha">Bandara Sultan Thaha</option>
                   <option value="terminal-alam-barajo">Terminal Alam Barajo</option>
-                  <!-- /LOOP -->
+                  {{-- /LOOP --}}
                 </select>
               </div>
-              <!-- @error('pickup_location') -->
+              {{-- @error('pickup_location') --}}
               <p class="field__error" id="pickup_location-error" hidden>Pilih lokasi pengambilan.</p>
             </div>
             <div class="filters__pair filters__pair--dates" x-data="{ pickup: '2026-11-30' }">
               <div class="field">
                 <label class="field__label" for="pickup_date">Ambil</label>
-                <!-- DATA: min = now()->toDateString(), value = request('pickup_date') -->
+                {{-- DATA: min = now()->toDateString(), value = request('pickup_date') --}}
                 <input class="field__input" type="date" id="pickup_date" name="pickup_date"
                        min="2026-11-29" value="2026-11-30" x-model="pickup" required>
-                <!-- @error('pickup_date') -->
+                {{-- @error('pickup_date') --}}
                 <p class="field__error" id="pickup_date-error" hidden>Tanggal ambil tidak boleh sebelum hari ini.</p>
               </div>
               <div class="field">
                 <label class="field__label" for="return_date">Kembali</label>
-                <!-- DATA: value = request('return_date') -->
+                {{-- DATA: value = request('return_date') --}}
                 <input class="field__input" type="date" id="return_date" name="return_date"
                        min="2026-11-30" value="2026-12-03" :min="pickup" required>
-                <!-- @error('return_date') -->
+                {{-- @error('return_date') --}}
                 <p class="field__error" id="return_date-error" hidden>Tanggal kembali harus setelah tanggal ambil.</p>
               </div>
             </div>
@@ -132,7 +132,7 @@
 
           <fieldset class="filters__group">
             <legend class="filters__legend">Jenis</legend>
-            <!-- DATA: checked sesuai request('vehicle_type'); kosong = semua -->
+            {{-- DATA: checked sesuai request('vehicle_type'); kosong = semua --}}
             <div class="segmented segmented--block">
               <input class="segmented__input visually-hidden" type="radio" id="filter-type-all" name="vehicle_type" value="" checked>
               <label class="segmented__option" for="filter-type-all">Semua</label>
@@ -145,7 +145,7 @@
 
           <fieldset class="filters__group">
             <legend class="filters__legend">Transmisi</legend>
-            <!-- DATA: checked kalau ada di request('transmission', []) -->
+            {{-- DATA: checked kalau ada di request('transmission', []) --}}
             <label class="check">
               <input class="check__input" type="checkbox" name="transmission[]" value="manual">
               <span class="check__text">Manual</span>
@@ -163,15 +163,15 @@
                 <label class="field__label" for="min_price">Min. (Rp)</label>
                 <input class="field__input" type="number" id="min_price" name="min_price"
                        inputmode="numeric" min="0" step="5000" placeholder="0">
-                <!-- @error('min_price') -->
+                {{-- @error('min_price') --}}
                 <p class="field__error" id="min_price-error" hidden>Harga minimum tidak valid.</p>
               </div>
               <div class="field">
                 <label class="field__label" for="max_price">Maks. (Rp)</label>
-                <!-- DATA: value = request('max_price') -->
+                {{-- DATA: value = request('max_price') --}}
                 <input class="field__input" type="number" id="max_price" name="max_price"
                        inputmode="numeric" min="0" step="5000" value="600000">
-                <!-- @error('max_price') -->
+                {{-- @error('max_price') --}}
                 <p class="field__error" id="max_price-error" hidden>Harga maksimum harus lebih besar dari minimum.</p>
               </div>
             </div>
@@ -179,7 +179,7 @@
 
           <fieldset class="filters__group">
             <legend class="filters__legend">Kapasitas</legend>
-            <!-- Nilai = kapasitas minimum (where capacity >= nilai) -->
+            {{-- Nilai = kapasitas minimum (where capacity >= nilai) --}}
             <label class="check">
               <input class="check__input" type="radio" name="capacity" value="" checked>
               <span class="check__text">Semua ukuran</span>
@@ -200,14 +200,14 @@
         </form>
       </aside>
 
-      <!-- ================================================================ -->
-      <!-- HASIL                                                            -->
-      <!-- ================================================================ -->
+      {{-- ================================================================ --}}
+      {{-- HASIL                                                            --}}
+      {{-- ================================================================ --}}
       <section class="catalog__results" aria-labelledby="results-title">
         <h2 class="visually-hidden" id="results-title">Hasil pencarian</h2>
 
         <div class="catalog__toolbar">
-          <!-- DATA: $vehicles->firstItem(), $vehicles->lastItem(), $vehicles->total() -->
+          {{-- DATA: $vehicles->firstItem(), $vehicles->lastItem(), $vehicles->total() --}}
           <p class="catalog__count" aria-live="polite">
             Menampilkan <span class="num">1–9</span> dari <span class="num">24</span> kendaraan
           </p>
@@ -216,7 +216,7 @@
             <div class="catalog__sort">
               <label class="field__label" for="sort">Urutkan</label>
               <div class="field__select">
-                <!-- Tanpa JS: pilih lalu tekan "Terapkan filter". Dengan Alpine: langsung terkirim -->
+                {{-- Tanpa JS: pilih lalu tekan "Terapkan filter". Dengan Alpine: langsung terkirim --}}
                 <select class="field__input" id="sort" name="sort" form="catalog-filter"
                         @change="$el.form.requestSubmit()">
                   <option value="recommended" selected>Rekomendasi</option>
@@ -229,72 +229,72 @@
           </div>
         </div>
 
-        <!-- Filter aktif: tiap chip adalah link ke URL tanpa parameter tersebut -->
-        <!-- Laravel: request()->fullUrlWithoutQuery('max_price') -->
+        {{-- Filter aktif: tiap chip adalah link ke URL tanpa parameter tersebut --}}
+        {{-- Laravel: request()->fullUrlWithoutQuery('max_price') --}}
         <ul class="chip-list" role="list" aria-label="Filter aktif">
-          <!-- LOOP: $activeFilters as $filter -->
+          {{-- LOOP: $activeFilters as $filter --}}
           <li>
             <a class="chip" href="katalog.html?pickup_location=kantor-telanaipura&amp;pickup_date=2026-11-30&amp;return_date=2026-12-03">
-              <!-- DATA: $filter->label -->
+              {{-- DATA: $filter->label --}}
               Maks. <span class="num">Rp 600.000</span>/hari
               <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
               <span class="visually-hidden">(hapus filter)</span>
             </a>
           </li>
-          <!-- /LOOP -->
+          {{-- /LOOP --}}
           <li><a class="chip chip--plain" href="katalog.html">Hapus semua</a></li>
         </ul>
 
         <div class="vehicle-grid">
-          <!-- @forelse ($vehicles as $vehicle) -->
-          <!-- PARTIAL: partials/vehicle-card.html -->
+          {{-- @forelse ($vehicles as $vehicle) --}}
+          {{-- PARTIAL: partials/vehicle-card.html --}}
           <article class="card vehicle-card">
             <div class="card__media">
-                <!-- DATA: $vehicle->image_url, $vehicle->name -->
+                {{-- DATA: $vehicle->image_url, $vehicle->name --}}
               <img class="vehicle-card__image" src="assets/img/placeholder-mobil.svg" alt="Toyota Avanza 2022" width="320" height="200" loading="lazy">
-                <!-- DATA: $vehicle->status -->
+                {{-- DATA: $vehicle->status --}}
               <span class="badge badge--available vehicle-card__status">Tersedia</span>
             </div>
             <div class="card__body">
-                <!-- DATA: $vehicle->type, $vehicle->category -->
+                {{-- DATA: $vehicle->type, $vehicle->category --}}
               <p class="eyebrow">Mobil · MPV</p>
               <h3 class="card__title vehicle-card__name">
-                <!-- DATA: route('vehicles.show', $vehicle) + tanggal dari request(), $vehicle->name -->
+                {{-- DATA: route('vehicles.show', $vehicle) + tanggal dari request(), $vehicle->name --}}
                 <a href="detail.html">Toyota Avanza 2022</a>
               </h3>
               <ul class="vehicle-card__specs" role="list">
                 <li class="vehicle-card__spec">
                   <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="1.5"/><circle cx="12" cy="5" r="1.5"/><circle cx="18" cy="5" r="1.5"/><circle cx="6" cy="19" r="1.5"/><circle cx="12" cy="19" r="1.5"/><path d="M6 6.5v11M12 6.5v11M18 6.5V12H6"/></svg>
                   <span class="visually-hidden">Transmisi:</span>
-                    <!-- DATA: $vehicle->transmission -->
+                    {{-- DATA: $vehicle->transmission --}}
                   Manual
                 </li>
                 <li class="vehicle-card__spec">
                   <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5M18 13.5c1.8.8 3 2.8 3 5.5"/></svg>
                   <span class="visually-hidden">Kapasitas:</span>
-                    <!-- DATA: $vehicle->capacity -->
+                    {{-- DATA: $vehicle->capacity --}}
                   7 kursi
                 </li>
                 <li class="vehicle-card__spec">
                   <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3 20h13M5 10h9M14 8l3 2v7a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg>
                   <span class="visually-hidden">Bahan bakar:</span>
-                    <!-- DATA: $vehicle->fuel_type -->
+                    {{-- DATA: $vehicle->fuel_type --}}
                   Bensin
                 </li>
               </ul>
             </div>
             <div class="card__footer">
               <p class="vehicle-card__price">
-                <!-- DATA: $vehicle->price_per_day (format Rupiah) -->
+                {{-- DATA: $vehicle->price_per_day (format Rupiah) --}}
                 <span class="vehicle-card__amount num">Rp 350.000</span>
                 <span class="vehicle-card__unit">/hari</span>
               </p>
               <a class="btn btn--primary btn--sm" href="detail.html">Sewa</a>
             </div>
           </article>
-          <!-- /PARTIAL -->
+          {{-- /PARTIAL --}}
 
-          <!-- PARTIAL: partials/vehicle-card.html -->
+          {{-- PARTIAL: partials/vehicle-card.html --}}
           <article class="card vehicle-card">
             <div class="card__media">
               <img class="vehicle-card__image" src="assets/img/placeholder-mobil.svg" alt="Honda Brio 2023" width="320" height="200" loading="lazy">
@@ -331,9 +331,9 @@
               <a class="btn btn--primary btn--sm" href="detail.html">Sewa</a>
             </div>
           </article>
-          <!-- /PARTIAL -->
+          {{-- /PARTIAL --}}
 
-          <!-- PARTIAL: partials/vehicle-card.html -->
+          {{-- PARTIAL: partials/vehicle-card.html --}}
           <article class="card vehicle-card">
             <div class="card__media">
               <img class="vehicle-card__image" src="assets/img/placeholder-mobil.svg" alt="Mitsubishi Xpander 2023" width="320" height="200" loading="lazy">
@@ -370,9 +370,9 @@
               <a class="btn btn--primary btn--sm" href="detail.html">Sewa</a>
             </div>
           </article>
-          <!-- /PARTIAL -->
+          {{-- /PARTIAL --}}
 
-          <!-- PARTIAL: partials/vehicle-card.html -->
+          {{-- PARTIAL: partials/vehicle-card.html --}}
           <article class="card vehicle-card">
             <div class="card__media">
               <img class="vehicle-card__image" src="assets/img/placeholder-mobil.svg" alt="Toyota Innova Reborn 2021" width="320" height="200" loading="lazy">
@@ -409,9 +409,9 @@
               <a class="btn btn--primary btn--sm" href="detail.html">Sewa</a>
             </div>
           </article>
-          <!-- /PARTIAL -->
+          {{-- /PARTIAL --}}
 
-          <!-- PARTIAL: partials/vehicle-card.html -->
+          {{-- PARTIAL: partials/vehicle-card.html --}}
           <article class="card vehicle-card">
             <div class="card__media">
               <img class="vehicle-card__image" src="assets/img/placeholder-mobil.svg" alt="Daihatsu Sigra 2022" width="320" height="200" loading="lazy">
@@ -448,9 +448,9 @@
               <a class="btn btn--primary btn--sm" href="detail.html">Sewa</a>
             </div>
           </article>
-          <!-- /PARTIAL -->
+          {{-- /PARTIAL --}}
 
-          <!-- PARTIAL: partials/vehicle-card.html -->
+          {{-- PARTIAL: partials/vehicle-card.html --}}
           <article class="card vehicle-card">
             <div class="card__media">
               <img class="vehicle-card__image" src="assets/img/placeholder-motor.svg" alt="Honda Beat 2023" width="320" height="200" loading="lazy">
@@ -487,9 +487,9 @@
               <a class="btn btn--primary btn--sm" href="detail.html">Sewa</a>
             </div>
           </article>
-          <!-- /PARTIAL -->
+          {{-- /PARTIAL --}}
 
-          <!-- PARTIAL: partials/vehicle-card.html -->
+          {{-- PARTIAL: partials/vehicle-card.html --}}
           <article class="card vehicle-card">
             <div class="card__media">
               <img class="vehicle-card__image" src="assets/img/placeholder-motor.svg" alt="Yamaha NMAX 2023" width="320" height="200" loading="lazy">
@@ -526,9 +526,9 @@
               <a class="btn btn--primary btn--sm" href="detail.html">Sewa</a>
             </div>
           </article>
-          <!-- /PARTIAL -->
+          {{-- /PARTIAL --}}
 
-          <!-- PARTIAL: partials/vehicle-card.html -->
+          {{-- PARTIAL: partials/vehicle-card.html --}}
           <article class="card vehicle-card">
             <div class="card__media">
               <img class="vehicle-card__image" src="assets/img/placeholder-motor.svg" alt="Honda Vario 160 2024" width="320" height="200" loading="lazy">
@@ -565,9 +565,9 @@
               <a class="btn btn--primary btn--sm" href="detail.html">Sewa</a>
             </div>
           </article>
-          <!-- /PARTIAL -->
+          {{-- /PARTIAL --}}
 
-          <!-- PARTIAL: partials/vehicle-card.html -->
+          {{-- PARTIAL: partials/vehicle-card.html --}}
           <article class="card vehicle-card">
             <div class="card__media">
               <img class="vehicle-card__image" src="assets/img/placeholder-motor.svg" alt="Honda Scoopy 2024" width="320" height="200" loading="lazy">
@@ -604,38 +604,38 @@
               <a class="btn btn--primary btn--sm" href="detail.html">Sewa</a>
             </div>
           </article>
-          <!-- /PARTIAL -->
-          <!-- @empty -->
+          {{-- /PARTIAL --}}
+          {{-- @empty --}}
         </div>
 
-        <!-- Tampil kalau $vehicles kosong (hapus atribut hidden lewat @empty) -->
+        {{-- Tampil kalau $vehicles kosong (hapus atribut hidden lewat @empty) --}}
         <div class="empty-state" hidden>
           <svg class="icon empty-state__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M8.5 11h5"/></svg>
           <h3 class="empty-state__title">Tidak ada kendaraan yang cocok</h3>
           <p>Semua unit dengan filter ini sudah dipesan pada <span class="num">30 Nov – 03 Des 2026</span>. Coba geser tanggal atau longgarkan filter.</p>
           <a class="btn btn--secondary" href="katalog.html">Reset filter</a>
         </div>
-        <!-- @endforelse -->
+        {{-- @endforelse --}}
 
-        <!-- PARTIAL: partials/pagination.html -->
-        <!-- Laravel: {{ $vehicles->withQueryString()->links('partials.pagination') }} -->
+        {{-- PARTIAL: partials/pagination.html --}}
+        {{-- Laravel: {{ $vehicles->withQueryString()->links('partials.pagination') }} --}}
         <nav class="pagination" aria-label="Halaman hasil">
           <ul class="pagination__list" role="list">
-            <!-- @if ($paginator->onFirstPage()) -->
+            {{-- @if ($paginator->onFirstPage()) --}}
             <li>
               <span class="pagination__link pagination__link--step" aria-disabled="true">
                 <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
                 <span class="pagination__label">Sebelumnya</span>
               </span>
             </li>
-            <!-- @endif -->
-            <!-- LOOP: $elements as $page => $url -->
+            {{-- @endif --}}
+            {{-- LOOP: $elements as $page => $url --}}
             <li><a class="pagination__link num" href="katalog.html?page=1" aria-current="page"><span class="visually-hidden">Halaman </span>1</a></li>
             <li><a class="pagination__link num" href="katalog.html?page=2"><span class="visually-hidden">Halaman </span>2</a></li>
             <li><a class="pagination__link num" href="katalog.html?page=3"><span class="visually-hidden">Halaman </span>3</a></li>
-            <!-- /LOOP -->
+            {{-- /LOOP --}}
             <li>
-              <!-- DATA: $paginator->nextPageUrl() -->
+              {{-- DATA: $paginator->nextPageUrl() --}}
               <a class="pagination__link pagination__link--step" href="katalog.html?page=2" rel="next">
                 <span class="pagination__label">Berikutnya</span>
                 <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -643,23 +643,23 @@
             </li>
           </ul>
         </nav>
-        <!-- /PARTIAL -->
+        {{-- /PARTIAL --}}
       </section>
     </div>
   </main>
 
-  <!-- PARTIAL: partials/footer.html -->
+  {{-- PARTIAL: partials/footer.html --}}
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <div class="site-footer__brand">
-        <!-- DATA: config('app.name') -->
+        {{-- DATA: config('app.name') --}}
         <span class="plate"><span class="plate__number">Lajur</span><span class="plate__expiry">SEWA · JBI</span></span>
         <p>Sewa mobil dan motor harian di Kota Jambi. Lepas kunci atau dengan sopir.</p>
       </div>
 
       <section class="site-footer__group" aria-labelledby="footer-kontak">
         <h2 class="site-footer__title" id="footer-kontak">Kontak</h2>
-        <!-- DATA: config('lajur.address'), config('lajur.phone'), config('lajur.email') -->
+        {{-- DATA: config('lajur.address'), config('lajur.phone'), config('lajur.email') --}}
         <address class="site-footer__list">
           <span>Jl. Kapten Pattimura No. 12, Telanaipura, Kota Jambi 36124</span>
           <a href="https://wa.me/6281274001234">WhatsApp <span class="num">0812-7400-1234</span></a>
@@ -686,11 +686,11 @@
     </div>
 
     <div class="container site-footer__bottom">
-      <!-- DATA: date('Y'), config('app.name') -->
+      {{-- DATA: date('Y'), config('app.name') --}}
       <p class="num">© 2026 Lajur</p>
       <p>Harga dapat berubah saat musim libur. Harga final tampil di halaman pembayaran.</p>
     </div>
   </footer>
-  <!-- /PARTIAL -->
+  {{-- /PARTIAL --}}
 </body>
 </html>

@@ -167,7 +167,7 @@
 
                 <article class="card category-card">
                     <div class="card__media category-card__media">
-                        <img class="category-card__image" src="{{ asset('assets/img//placeholder-motor.svg') }}"
+                        <img class="category-card__image" src="{{ asset('assets/img/placeholder-motor.svg') }}"
                             alt="Ilustrasi motor" width="320" height="200" loading="lazy">
                     </div>
                     <div class="card__body">
@@ -219,7 +219,7 @@
                 <article class="card vehicle-card">
                     <div class="card__media">
                         {{-- DATA: $vehicle->image_url, $vehicle->name --}}
-                        <img class="vehicle-card__image" src="{{ asset('assets/img//placeholder-mobil.svg') }}"
+                        <img class="vehicle-card__image" src="{{ asset('assets/img/placeholder-mobil.svg') }}"
                             alt="Toyota Avanza 2022" width="320" height="200" loading="lazy">
                         {{-- DATA: $vehicle->status --}}
                         <span class="badge badge--available vehicle-card__status">Tersedia</span>
@@ -281,7 +281,7 @@
                 <article class="card vehicle-card">
                     <div class="card__media">
                         <img class="vehicle-card__image"
-                            src="{{ asset('assets/img//placeholder-mobil.svg" alt="Honda Brio 2023') }}" width="320"
+                            src="{{ asset('assets/img/placeholder-mobil.svg') }}" alt="Honda Brio 2023" width="320"
                             height="200" loading="lazy">
                         <span class="badge badge--available vehicle-card__status">Tersedia</span>
                     </div>
@@ -334,7 +334,7 @@
                 {{-- PARTIAL: partials/vehicle-card.html (keadaan: sedang disewa) --}}
                 <article class="card vehicle-card vehicle-card--unavailable">
                     <div class="card__media">
-                        <img class="vehicle-card__image" src="{{ asset('assets/img//placeholder-mobil.svg') }}"
+                        <img class="vehicle-card__image" src="{{ asset('assets/img/placeholder-mobil.svg') }}"
                             alt="Toyota Innova Reborn 2021" width="320" height="200" loading="lazy">
                         <span class="badge badge--rented vehicle-card__status">Disewa</span>
                     </div>
@@ -389,7 +389,7 @@
                 <article class="card vehicle-card">
                     <div class="card__media">
                         <img class="vehicle-card__image"
-                            src="{{ asset('assets/img//placeholder-motor.svg" alt="Honda Beat 2023') }}" width="320"
+                            src="{{ asset('assets/img/placeholder-motor.svg')}}" alt="Honda Beat 2023" width="320"
                             height="200" loading="lazy">
                         <span class="badge badge--available vehicle-card__status">Tersedia</span>
                     </div>
@@ -442,7 +442,7 @@
                 {{-- PARTIAL: partials/vehicle-card.html --}}
                 <article class="card vehicle-card">
                     <div class="card__media">
-                        <img class="vehicle-card__image" src="{{ asset('assets/img//placeholder-motor.svg') }}"
+                        <img class="vehicle-card__image" src="{{ asset('assets/img/placeholder-motor.svg') }}"
                             alt="Yamaha NMAX 2023" width="320" height="200" loading="lazy">
                         <span class="badge badge--available vehicle-card__status">Tersedia</span>
                     </div>
@@ -495,7 +495,7 @@
                 {{-- PARTIAL: partials/vehicle-card.html --}}
                 <article class="card vehicle-card">
                     <div class="card__media">
-                        <img class="vehicle-card__image" src="{{ asset('assets/img//placeholder-motor.svg') }}"
+                        <img class="vehicle-card__image" src="{{ asset('assets/img/placeholder-motor.svg') }}"
                             alt="Honda Vario 160 2024" width="320" height="200" loading="lazy">
                         <span class="badge badge--available vehicle-card__status">Tersedia</span>
                     </div>

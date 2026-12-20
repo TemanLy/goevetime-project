@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- DATA: $booking->code -->
+  {{-- DATA: $booking->code --}}
   <title>Pesanan LJR-2611-0042 diterima · Lajur</title>
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <meta name="description" content="Tiket booking dan langkah berikutnya untuk pesanan sewa kendaraan di Lajur.">
@@ -22,11 +22,11 @@
 <body>
   <a class="skip-link" href="#konten">Langsung ke konten</a>
 
-  <!-- PARTIAL: partials/header.html -->
+  {{-- PARTIAL: partials/header.html --}}
   <header class="site-header" x-data="{ open: false }" @keydown.escape="open = false">
     <div class="container site-header__inner">
       <a class="site-header__brand" href="index.html">
-        <!-- DATA: config('app.name') -->
+        {{-- DATA: config('app.name') --}}
         <span class="plate"><span class="plate__number">Lajur</span><span class="plate__expiry">SEWA · JBI</span></span>
         <span class="visually-hidden">: beranda</span>
       </a>
@@ -46,25 +46,25 @@
           <li><a class="site-nav__link" href="index.html#syarat">Syarat</a></li>
           <li><a class="site-nav__link" href="pesanan.html">Pesanan saya</a></li>
         </ul>
-        <!-- @auth (versi login; lihat partials/header.html untuk @guest) -->
+        {{-- @auth (versi login; lihat partials/header.html untuk @guest) --}}
         <div class="site-nav__actions">
-          <!-- Laravel: route('profile.edit') -->
+          {{-- Laravel: route('profile.edit') --}}
           <a class="site-nav__user" href="akun.html">
             <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>
-            <!-- DATA: auth()->user()->name -->
+            {{-- DATA: auth()->user()->name --}}
             Rizky Pratama
           </a>
-          <!-- Laravel: action="{{ route('logout') }}" -->
+          {{-- Laravel: action="{{ route('logout') }}" --}}
           <form method="POST" action="/logout">
-            <!-- @csrf -->
+            {{-- @csrf --}}
             <button class="btn btn--ghost btn--sm" type="submit">Keluar</button>
           </form>
         </div>
-        <!-- @endauth -->
+        {{-- @endauth --}}
       </nav>
     </div>
   </header>
-  <!-- /PARTIAL -->
+  {{-- /PARTIAL --}}
 
   <main id="konten">
     <header class="page-head">
@@ -91,26 +91,26 @@
           </li>
         </ol>
         <h1 class="page-head__title">Pesanan diterima</h1>
-        <!-- DATA: $booking->customer_name -->
+        {{-- DATA: $booking->customer_name --}}
         <p class="page-head__lead">Terima kasih, Rizky. Simpan kode booking di bawah. Kode ini ditunjukkan saat serah terima kendaraan.</p>
       </div>
     </header>
 
     <div class="container confirm">
 
-      <!-- ================================================================ -->
-      <!-- STATUS: pilih salah satu notice sesuai $booking->status           -->
-      <!-- ================================================================ -->
-      <!-- @if ($booking->payment_status === 'waiting_verification') -->
+      {{-- ================================================================ --}}
+      {{-- STATUS: pilih salah satu notice sesuai $booking->status           --}}
+      {{-- ================================================================ --}}
+      {{-- @if ($booking->payment_status === 'waiting_verification') --}}
       <div class="notice notice--ok confirm__notice" role="status">
         <svg class="icon notice__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
         <div class="notice__body">
           <p class="notice__title">Bukti bayar sudah kami terima</p>
-          <!-- DATA: $booking->phone (disamarkan), $booking->email -->
+          {{-- DATA: $booking->phone (disamarkan), $booking->email --}}
           <p>Petugas memverifikasi dalam <span class="num">15 menit</span> di jam operasional. Setelah itu status berubah menjadi <strong>Dibayar</strong> dan tiket dikirim ke WhatsApp <span class="num">0812-xxxx-5678</span> dan email <span class="num">rizky.p@contoh.com</span>.</p>
         </div>
       </div>
-      <!-- @else (status paid) -->
+      {{-- @else (status paid) --}}
       <div class="notice notice--ok confirm__notice" role="status" hidden>
         <svg class="icon notice__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
         <div class="notice__body">
@@ -118,25 +118,25 @@
           <p>Kendaraan sudah dipesan atas nama Anda. Sampai jumpa saat serah terima.</p>
         </div>
       </div>
-      <!-- @endif -->
+      {{-- @endif --}}
 
-      <!-- ================================================================ -->
-      <!-- TIKET                                                            -->
-      <!-- ================================================================ -->
+      {{-- ================================================================ --}}
+      {{-- TIKET                                                            --}}
+      {{-- ================================================================ --}}
       <section class="confirm__ticket" aria-labelledby="ticket-title">
         <h2 class="visually-hidden" id="ticket-title">Tiket booking</h2>
-        <!-- PARTIAL: partials/booking-ticket.html -->
+        {{-- PARTIAL: partials/booking-ticket.html --}}
         <article class="ticket" aria-labelledby="ticket-code">
           <div class="ticket__body">
             <div class="ticket__main">
               <header class="ticket__header">
                 <p class="eyebrow">Tiket sewa · Lajur</p>
-                <!-- DATA: $booking->status (class: badge--pending / --paid / --active / --done / --cancelled) -->
+                {{-- DATA: $booking->status (class: badge--pending / --paid / --active / --done / --cancelled) --}}
                 <span class="badge badge--pending">Menunggu verifikasi</span>
               </header>
-              <!-- DATA: $booking->vehicle->name -->
+              {{-- DATA: $booking->vehicle->name --}}
               <h3 class="ticket__vehicle">Toyota Avanza 2022</h3>
-              <!-- DATA: $booking->vehicle->plate_number, $booking->vehicle->plate_expiry -->
+              {{-- DATA: $booking->vehicle->plate_number, $booking->vehicle->plate_expiry --}}
               <span class="plate">
                 <span class="plate__number">BH 1234 AB</span>
                 <span class="plate__expiry">09.27</span>
@@ -144,22 +144,22 @@
               <dl class="ticket__details">
                 <div class="ticket__item">
                   <dt class="eyebrow">Ambil</dt>
-                  <!-- DATA: $booking->pickup_date -->
+                  {{-- DATA: $booking->pickup_date --}}
                   <dd class="ticket__value num">Sen, 30 Nov 2026 · 09.00</dd>
                 </div>
                 <div class="ticket__item">
                   <dt class="eyebrow">Kembali</dt>
-                  <!-- DATA: $booking->return_date -->
+                  {{-- DATA: $booking->return_date --}}
                   <dd class="ticket__value num">Kam, 3 Des 2026 · 09.00</dd>
                 </div>
                 <div class="ticket__item">
                   <dt class="eyebrow">Lokasi</dt>
-                  <!-- DATA: $booking->pickup_location -->
+                  {{-- DATA: $booking->pickup_location --}}
                   <dd class="ticket__value">Kantor Lajur, Telanaipura</dd>
                 </div>
                 <div class="ticket__item">
                   <dt class="eyebrow">Durasi</dt>
-                  <!-- DATA: $booking->duration_days -->
+                  {{-- DATA: $booking->duration_days --}}
                   <dd class="ticket__value num">3 hari</dd>
                 </div>
               </dl>
@@ -168,36 +168,36 @@
             <div class="ticket__stub">
               <div class="ticket__stub-group">
                 <p class="eyebrow">Kode booking</p>
-                <!-- DATA: $booking->code -->
+                {{-- DATA: $booking->code --}}
                 <p class="ticket__code num" id="ticket-code">LJR-2611-0042</p>
               </div>
               <div class="ticket__stub-group">
                 <p class="eyebrow">Total dibayar</p>
-                <!-- DATA: $booking->total_price (format Rupiah) -->
+                {{-- DATA: $booking->total_price (format Rupiah) --}}
                 <p class="ticket__total num">Rp 1.050.042</p>
               </div>
               <div class="ticket__barcode" aria-hidden="true"></div>
             </div>
           </div>
         </article>
-        <!-- /PARTIAL -->
+        {{-- /PARTIAL --}}
 
         <div class="confirm__actions">
-          <!-- Tombol cetak hanya muncul kalau JS jalan -->
+          {{-- Tombol cetak hanya muncul kalau JS jalan --}}
           <button class="btn btn--primary" type="button" hidden :hidden="false" x-data @click="window.print()">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v6H7z"/></svg>
             Cetak tiket
           </button>
-          <!-- DATA: route('bookings.index') -->
+          {{-- DATA: route('bookings.index') --}}
           <a class="btn btn--secondary" href="pesanan.html">Lihat pesanan saya</a>
           <a class="btn btn--ghost" href="index.html">Kembali ke beranda</a>
         </div>
       </section>
 
-      <!-- ================================================================ -->
-      <!-- LANGKAH BERIKUTNYA                                               -->
-      <!-- Laravel: status tiap langkah dari $booking (created_at, paid_at, dst.) -->
-      <!-- ================================================================ -->
+      {{-- ================================================================ --}}
+      {{-- LANGKAH BERIKUTNYA                                               --}}
+      {{-- Laravel: status tiap langkah dari $booking (created_at, paid_at, dst.) --}}
+      {{-- ================================================================ --}}
       <section class="confirm__next" aria-labelledby="next-title">
         <h2 class="confirm__title" id="next-title">Langkah berikutnya</h2>
 
@@ -207,7 +207,7 @@
               <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>
             </span>
             <div class="timeline__body">
-              <!-- DATA: $booking->created_at -->
+              {{-- DATA: $booking->created_at --}}
               <p class="timeline__meta num">Min, 29 Nov 2026 · 14.20</p>
               <h3 class="timeline__title">Pesanan dibuat <span class="visually-hidden">(selesai)</span></h3>
             </div>
@@ -217,7 +217,7 @@
               <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>
             </span>
             <div class="timeline__body">
-              <!-- DATA: $booking->payment->submitted_at, $booking->payment->method -->
+              {{-- DATA: $booking->payment->submitted_at, $booking->payment->method --}}
               <p class="timeline__meta num">Min, 29 Nov 2026 · 14.31</p>
               <h3 class="timeline__title">Bukti bayar dikirim <span class="visually-hidden">(selesai)</span></h3>
               <p class="timeline__text">Transfer BCA sebesar <span class="num">Rp 1.050.042</span>.</p>
@@ -249,7 +249,7 @@
           <li class="timeline__item">
             <span class="timeline__marker" aria-hidden="true"></span>
             <div class="timeline__body">
-              <!-- DATA: $booking->pickup_date, $booking->pickup_time, lokasi -->
+              {{-- DATA: $booking->pickup_date, $booking->pickup_time, lokasi --}}
               <p class="timeline__meta num">Sen, 30 Nov 2026 · 09.00</p>
               <h3 class="timeline__title">Serah terima kendaraan</h3>
               <p class="timeline__text">Di Kantor Lajur, Telanaipura. Kendaraan dicek bersama petugas dan difoto sebelum dibawa.</p>
@@ -258,15 +258,15 @@
         </ol>
       </section>
 
-      <!-- ================================================================ -->
-      <!-- ASIDE: yang perlu dibawa & bantuan                               -->
-      <!-- ================================================================ -->
+      {{-- ================================================================ --}}
+      {{-- ASIDE: yang perlu dibawa & bantuan                               --}}
+      {{-- ================================================================ --}}
       <aside class="confirm__aside">
         <article class="card">
           <div class="card__body">
             <p class="eyebrow">Saat serah terima</p>
             <h2 class="card__title">Yang perlu dibawa</h2>
-            <!-- DATA: daftar menyesuaikan $booking->with_driver dan jenis kendaraan -->
+            {{-- DATA: daftar menyesuaikan $booking->with_driver dan jenis kendaraan --}}
             <ul class="bring-list" role="list">
               <li class="bring-list__item">
                 <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.6-2 3-2s2.5.5 3 2M14 10h4M14 13h3"/></svg>
@@ -291,7 +291,7 @@
         <article class="card">
           <div class="card__body">
             <p class="eyebrow">Lokasi ambil</p>
-            <!-- DATA: $booking->location->name, address, map_url -->
+            {{-- DATA: $booking->location->name, address, map_url --}}
             <h2 class="card__title">Kantor Lajur, Telanaipura</h2>
             <address class="confirm__address">
               Jl. Kapten Pattimura No. 12, Telanaipura, Kota Jambi 36124<br>
@@ -312,18 +312,18 @@
     </div>
   </main>
 
-  <!-- PARTIAL: partials/footer.html -->
+  {{-- PARTIAL: partials/footer.html --}}
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <div class="site-footer__brand">
-        <!-- DATA: config('app.name') -->
+        {{-- DATA: config('app.name') --}}
         <span class="plate"><span class="plate__number">Lajur</span><span class="plate__expiry">SEWA · JBI</span></span>
         <p>Sewa mobil dan motor harian di Kota Jambi. Lepas kunci atau dengan sopir.</p>
       </div>
 
       <section class="site-footer__group" aria-labelledby="footer-kontak">
         <h2 class="site-footer__title" id="footer-kontak">Kontak</h2>
-        <!-- DATA: config('lajur.address'), config('lajur.phone'), config('lajur.email') -->
+        {{-- DATA: config('lajur.address'), config('lajur.phone'), config('lajur.email') --}}
         <address class="site-footer__list">
           <span>Jl. Kapten Pattimura No. 12, Telanaipura, Kota Jambi 36124</span>
           <a href="https://wa.me/6281274001234">WhatsApp <span class="num">0812-7400-1234</span></a>
@@ -350,11 +350,11 @@
     </div>
 
     <div class="container site-footer__bottom">
-      <!-- DATA: date('Y'), config('app.name') -->
+      {{-- DATA: date('Y'), config('app.name') --}}
       <p class="num">© 2026 Lajur</p>
       <p>Harga dapat berubah saat musim libur. Harga final tampil di halaman pembayaran.</p>
     </div>
   </footer>
-  <!-- /PARTIAL -->
+  {{-- /PARTIAL --}}
 </body>
 </html>

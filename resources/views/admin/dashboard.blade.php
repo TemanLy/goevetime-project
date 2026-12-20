@@ -21,11 +21,11 @@
 <body class="admin">
   <a class="skip-link" href="#konten">Langsung ke konten</a>
 
-  <!-- PARTIAL: partials/admin-sidebar.html -->
+  {{-- PARTIAL: partials/admin-sidebar.html --}}
   <header class="admin-bar" x-data="{ open: false }" @keydown.escape="open = false">
     <div class="admin-bar__top">
       <a class="admin-bar__brand" href="dashboard.html">
-        <!-- DATA: config('app.name') -->
+        {{-- DATA: config('app.name') --}}
         <span class="plate"><span class="plate__number">Lajur</span><span class="plate__expiry">ADMIN</span></span>
         <span class="visually-hidden">: ringkasan admin</span>
       </a>
@@ -55,7 +55,7 @@
           <a class="admin-nav__link" href="pesanan.html">
             <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14 7v12" stroke-dasharray="2 2"/></svg>
             Pesanan
-            <!-- DATA: $pendingVerificationCount -->
+            {{-- DATA: $pendingVerificationCount --}}
             <span class="admin-nav__count num">3</span>
             <span class="visually-hidden">perlu verifikasi</span>
           </a>
@@ -68,29 +68,29 @@
           Lihat situs
         </a>
         <p class="admin-nav__user">
-          <!-- DATA: auth()->user()->name, auth()->user()->role -->
+          {{-- DATA: auth()->user()->name, auth()->user()->role --}}
           <span class="admin-nav__name">Yuni Kartika</span>
           <span class="admin-nav__role">Petugas</span>
         </p>
-        <!-- Laravel: action="{{ route('logout') }}" -->
+        {{-- Laravel: action="{{ route('logout') }}" --}}
         <form method="POST" action="/logout">
-          <!-- @csrf -->
+          {{-- @csrf --}}
           <button class="btn btn--secondary btn--sm btn--block admin-nav__logout" type="submit">Keluar</button>
         </form>
       </div>
     </nav>
   </header>
-  <!-- /PARTIAL -->
+  {{-- /PARTIAL --}}
 
   <main class="admin-main" id="konten">
     <header class="admin-head">
       <div class="admin-head__text">
-        <!-- DATA: now()->translatedFormat('l, j F Y') -->
+        {{-- DATA: now()->translatedFormat('l, j F Y') --}}
         <p class="eyebrow num">Minggu, 29 November 2026</p>
         <h1 class="admin-head__title">Ringkasan</h1>
       </div>
       <div class="admin-head__actions">
-        <!-- Laravel: route('admin.vehicles.create') -->
+        {{-- Laravel: route('admin.vehicles.create') --}}
         <a class="btn btn--primary btn--sm" href="kendaraan.html#form-kendaraan">
           <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           Tambah kendaraan
@@ -98,18 +98,18 @@
       </div>
     </header>
 
-    <!-- ================================================================== -->
-    <!-- KPI: angka utama hari ini                                          -->
-    <!-- ================================================================== -->
+    {{-- ================================================================== --}}
+    {{-- KPI: angka utama hari ini                                          --}}
+    {{-- ================================================================== --}}
     <section aria-labelledby="kpi-title">
       <h2 class="visually-hidden" id="kpi-title">Angka utama</h2>
       <ul class="stat-row" role="list">
         <li class="stat stat--action">
           <p class="stat__label">Perlu verifikasi pembayaran</p>
-          <!-- DATA: $stats->pending_verification -->
+          {{-- DATA: $stats->pending_verification --}}
           <p class="stat__value num">3</p>
           <p class="stat__meta">Terlama menunggu <span class="num">24 menit</span></p>
-          <!-- Laravel: route('admin.bookings.index', ['payment_status' => 'waiting_verification']) -->
+          {{-- Laravel: route('admin.bookings.index', ['payment_status' => 'waiting_verification']) --}}
           <a class="stat__link" href="pesanan.html?payment_status=waiting_verification">
             Verifikasi sekarang
             <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -117,21 +117,21 @@
         </li>
         <li class="stat">
           <p class="stat__label">Jadwal 24 jam ke depan</p>
-          <!-- DATA: $stats->handovers_next_24h -->
+          {{-- DATA: $stats->handovers_next_24h --}}
           <p class="stat__value num">6</p>
           <p class="stat__meta"><span class="num">3</span> ambil · <span class="num">3</span> kembali</p>
         </li>
         <li class="stat">
           <p class="stat__label">Unit tersedia</p>
-          <!-- DATA: $stats->available_units, $stats->total_units -->
+          {{-- DATA: $stats->available_units, $stats->total_units --}}
           <p class="stat__value num">39 <span class="stat__of">/ 52</span></p>
           <p class="stat__meta"><span class="num">11</span> disewa · <span class="num">2</span> servis</p>
         </li>
         <li class="stat">
           <p class="stat__label">Pendapatan November</p>
-          <!-- DATA: $stats->revenue_this_month (ringkas: 48,4 jt; lengkap di meta) -->
+          {{-- DATA: $stats->revenue_this_month (ringkas: 48,4 jt; lengkap di meta) --}}
           <p class="stat__value num">Rp 48,4 jt</p>
-          <!-- DATA: perubahan vs bulan lalu; naik = baik -> --up, turun -> --down -->
+          {{-- DATA: perubahan vs bulan lalu; naik = baik -> --up, turun -> --down --}}
           <p class="stat__delta stat__delta--up">
             <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
             <span><span class="num">+12%</span> dari Oktober</span>
@@ -141,16 +141,16 @@
       </ul>
     </section>
 
-    <!-- ================================================================== -->
-    <!-- PESANAN TERBARU                                                    -->
-    <!-- ================================================================== -->
+    {{-- ================================================================== --}}
+    {{-- PESANAN TERBARU                                                    --}}
+    {{-- ================================================================== --}}
     <section class="admin-panel" aria-labelledby="recent-title">
       <header class="admin-panel__head">
         <h2 class="admin-panel__title" id="recent-title">Pesanan terbaru</h2>
         <a class="admin-panel__link" href="pesanan.html">Semua pesanan</a>
       </header>
 
-      <!-- Tabel bisa digeser ke samping di layar sempit -->
+      {{-- Tabel bisa digeser ke samping di layar sempit --}}
       <div class="table-wrap" tabindex="0" role="region" aria-labelledby="recent-title">
         <table class="table">
           <thead>
@@ -165,21 +165,21 @@
             </tr>
           </thead>
           <tbody>
-            <!-- LOOP: $recentBookings as $booking -->
+            {{-- LOOP: $recentBookings as $booking --}}
             <tr>
-              <!-- DATA: $booking->code -->
+              {{-- DATA: $booking->code --}}
               <td class="table__code num">LJR-2611-0053</td>
-              <!-- DATA: $booking->customer_name, $booking->phone -->
+              {{-- DATA: $booking->customer_name, $booking->phone --}}
               <td>Dewi Lestari<span class="table__sub num">0813-6602-4471</span></td>
-              <!-- DATA: $booking->vehicle->name -->
+              {{-- DATA: $booking->vehicle->name --}}
               <td>Honda Brio 2023</td>
-              <!-- DATA: $booking->pickup_date, $booking->return_date -->
+              {{-- DATA: $booking->pickup_date, $booking->return_date --}}
               <td class="num">1–2 Des</td>
-              <!-- DATA: $booking->total_with_unique_code -->
+              {{-- DATA: $booking->total_with_unique_code --}}
               <td class="table__num num">Rp 300.053</td>
-              <!-- DATA: $booking->status / payment_status -->
+              {{-- DATA: $booking->status / payment_status --}}
               <td><span class="badge badge--pending">Menunggu bayar</span></td>
-              <!-- DATA: route('admin.bookings.show', $booking) -->
+              {{-- DATA: route('admin.bookings.show', $booking) --}}
               <td class="table__action"><a href="pesanan-detail.html">Lihat<span class="visually-hidden"> LJR-2611-0053</span></a></td>
             </tr>
             <tr class="table__row--attention">
@@ -227,35 +227,35 @@
               <td><span class="badge badge--active">Berjalan</span></td>
               <td class="table__action"><a href="pesanan-detail.html">Lihat<span class="visually-hidden"> LJR-2611-0038</span></a></td>
             </tr>
-            <!-- /LOOP -->
+            {{-- /LOOP --}}
           </tbody>
         </table>
       </div>
     </section>
 
     <div class="dash-grid">
-      <!-- ================================================================ -->
-      <!-- JADWAL 24 JAM                                                    -->
-      <!-- ================================================================ -->
+      {{-- ================================================================ --}}
+      {{-- JADWAL 24 JAM                                                    --}}
+      {{-- ================================================================ --}}
       <section class="admin-panel" aria-labelledby="agenda-title">
         <header class="admin-panel__head">
           <h2 class="admin-panel__title" id="agenda-title">Jadwal 24 jam ke depan</h2>
         </header>
 
         <ol class="agenda" role="list">
-          <!-- LOOP: $handovers as $handover (urut waktu) -->
+          {{-- LOOP: $handovers as $handover (urut waktu) --}}
           <li class="agenda__item">
-            <!-- DATA: $handover->time, $handover->date -->
+            {{-- DATA: $handover->time, $handover->date --}}
             <p class="agenda__time num">15.00<span class="agenda__day">Hari ini</span></p>
             <div class="agenda__body">
-              <!-- DATA: $handover->type: pickup = Ambil, return = Kembali -->
+              {{-- DATA: $handover->type: pickup = Ambil, return = Kembali --}}
               <p class="agenda__type agenda__type--return">
                 <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
                 Kembali
               </p>
-              <!-- DATA: $handover->booking->vehicle->name, plate_number -->
+              {{-- DATA: $handover->booking->vehicle->name, plate_number --}}
               <p class="agenda__vehicle">Honda Brio 2023 <span class="num">BH 1688 CE</span></p>
-              <!-- DATA: $handover->booking->code, location -->
+              {{-- DATA: $handover->booking->code, location --}}
               <p class="agenda__meta"><span class="num">LJR-2611-0035</span> · Kantor Lajur, Telanaipura</p>
             </div>
           </li>
@@ -314,16 +314,16 @@
               <p class="agenda__meta"><span class="num">LJR-2611-0052</span> · Bandara Sultan Thaha · <strong>belum diverifikasi</strong></p>
             </div>
           </li>
-          <!-- /LOOP -->
+          {{-- /LOOP --}}
         </ol>
       </section>
 
-      <!-- ================================================================ -->
-      <!-- STATUS ARMADA: thin segmented bar per jenis + satu legenda       -->
-      <!-- Angka di samping bar = tampilan tabel/teks; bar tanpa teks.      -->
-      <!-- Lebar bagian lewat atribut SVG (persen), bukan inline style.     -->
-      <!-- Urutan tetap: tersedia -> disewa -> servis (warna ikut status)   -->
-      <!-- ================================================================ -->
+      {{-- ================================================================ --}}
+      {{-- STATUS ARMADA: thin segmented bar per jenis + satu legenda       --}}
+      {{-- Angka di samping bar = tampilan tabel/teks; bar tanpa teks.      --}}
+      {{-- Lebar bagian lewat atribut SVG (persen), bukan inline style.     --}}
+      {{-- Urutan tetap: tersedia -> disewa -> servis (warna ikut status)   --}}
+      {{-- ================================================================ --}}
       <section class="admin-panel" aria-labelledby="fleet-title">
         <header class="admin-panel__head">
           <h2 class="admin-panel__title" id="fleet-title">Status armada</h2>
@@ -337,16 +337,16 @@
         </ul>
 
         <dl class="fleet">
-          <!-- LOOP: $fleetByType as $type -->
+          {{-- LOOP: $fleetByType as $type --}}
           <div class="fleet__row">
             <dt class="fleet__name">Mobil</dt>
             <dd class="fleet__figure">
-              <!-- DATA: $type->available, $type->total -->
+              {{-- DATA: $type->available, $type->total --}}
               <span class="num">12</span> / <span class="num">18</span> tersedia
               <span class="fleet__detail"><span class="num">5</span> disewa · <span class="num">1</span> servis</span>
             </dd>
             <dd class="fleet__bar">
-              <!-- DATA: x & width = persentase tiap status dari $type->total -->
+              {{-- DATA: x & width = persentase tiap status dari $type->total --}}
               <svg class="segbar" width="100%" height="8" role="img"
                    aria-label="Mobil: 12 tersedia, 5 disewa, 1 servis dari 18 unit">
                 <rect class="segbar__part segbar__part--available" x="0%" y="0" width="66.667%" height="8" rx="4"/>
@@ -370,10 +370,10 @@
               </svg>
             </dd>
           </div>
-          <!-- /LOOP -->
+          {{-- /LOOP --}}
         </dl>
 
-        <!-- DATA: kendaraan berstatus servis -->
+        {{-- DATA: kendaraan berstatus servis --}}
         <p class="admin-panel__foot">
           Servis: Toyota Innova Reborn <span class="num">BH 1777 AC</span> (ganti kampas rem, siap <span class="num">1 Des</span>) dan Honda Beat <span class="num">BH 2045 ZJ</span> (ganti oli).
           <a href="kendaraan.html?status=service">Kelola</a>

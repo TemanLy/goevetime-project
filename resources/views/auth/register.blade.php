@@ -21,11 +21,11 @@
 <body>
   <a class="skip-link" href="#konten">Langsung ke konten</a>
 
-  <!-- PARTIAL: partials/header.html -->
+  {{-- PARTIAL: partials/header.html --}}
   <header class="site-header" x-data="{ open: false }" @keydown.escape="open = false">
     <div class="container site-header__inner">
       <a class="site-header__brand" href="index.html">
-        <!-- DATA: config('app.name') -->
+        {{-- DATA: config('app.name') --}}
         <span class="plate"><span class="plate__number">Lajur</span><span class="plate__expiry">SEWA · JBI</span></span>
         <span class="visually-hidden">: beranda</span>
       </a>
@@ -45,23 +45,23 @@
           <li><a class="site-nav__link" href="index.html#syarat">Syarat</a></li>
           <li><a class="site-nav__link" href="pesanan.html">Pesanan saya</a></li>
         </ul>
-        <!-- @guest -->
+        {{-- @guest --}}
         <div class="site-nav__actions">
           <a class="btn btn--ghost btn--sm" href="login.html">Masuk</a>
           <a class="btn btn--secondary btn--sm" href="register.html" aria-current="page">Daftar</a>
         </div>
-        <!-- @endguest -->
+        {{-- @endguest --}}
       </nav>
     </div>
   </header>
-  <!-- /PARTIAL -->
+  {{-- /PARTIAL --}}
 
   <main id="konten" class="auth">
     <div class="container auth__inner">
 
-      <!-- ================================================================ -->
-      <!-- FORM DAFTAR                                                      -->
-      <!-- ================================================================ -->
+      {{-- ================================================================ --}}
+      {{-- FORM DAFTAR                                                      --}}
+      {{-- ================================================================ --}}
       <section class="auth__card" aria-labelledby="auth-title">
         <header class="auth__head">
           <p class="eyebrow">Akun penyewa</p>
@@ -69,15 +69,15 @@
           <p class="auth__lead">Cukup sekali. KTP dan SIM tetap diunggah saat booking, bukan sekarang.</p>
         </header>
 
-        <!-- Laravel: action="{{ route('register') }}", value dari old() -->
+        {{-- Laravel: action="{{ route('register') }}", value dari old() --}}
         <form class="auth__form" method="POST" action="/register">
-          <!-- @csrf -->
+          {{-- @csrf --}}
 
           <div class="field">
             <label class="field__label" for="name">Nama lengkap <span class="field__required" aria-hidden="true">*</span></label>
             <input class="field__input" type="text" id="name" name="name"
                    autocomplete="name" placeholder="Sesuai KTP" required autofocus>
-            <!-- @error('name') -->
+            {{-- @error('name') --}}
             <p class="field__error" id="name-error" hidden>Nama lengkap wajib diisi.</p>
           </div>
 
@@ -87,7 +87,7 @@
                    autocomplete="tel" inputmode="tel" placeholder="0812xxxxxxxx"
                    aria-describedby="phone-hint" required>
             <p class="field__hint" id="phone-hint">Tiket dan pengingat jadwal dikirim ke nomor ini.</p>
-            <!-- @error('phone') -->
+            {{-- @error('phone') --}}
             <p class="field__error" id="phone-error" hidden>Nomor HP harus diawali 08 dan berisi 10–13 digit.</p>
           </div>
 
@@ -95,7 +95,7 @@
             <label class="field__label" for="email">Email <span class="field__required" aria-hidden="true">*</span></label>
             <input class="field__input" type="email" id="email" name="email"
                    autocomplete="email" placeholder="nama@contoh.com" required>
-            <!-- @error('email') -->
+            {{-- @error('email') --}}
             <p class="field__error" id="email-error" hidden>Email sudah terdaftar. Coba masuk.</p>
           </div>
 
@@ -113,7 +113,7 @@
               </button>
             </div>
             <p class="field__hint" id="password-hint">Minimal <span class="num">8</span> karakter, campur huruf dan angka.</p>
-            <!-- @error('password') -->
+            {{-- @error('password') --}}
             <p class="field__error" id="password-error" hidden>Password minimal 8 karakter.</p>
           </div>
 
@@ -129,7 +129,7 @@
                 <span class="visually-hidden">password</span>
               </button>
             </div>
-            <!-- @error('password_confirmation') — Laravel: aturan 'confirmed' di field password -->
+            {{-- @error('password_confirmation') — Laravel: aturan 'confirmed' di field password --}}
             <p class="field__error" id="password_confirmation-error" hidden>Password tidak sama.</p>
           </div>
 
@@ -140,7 +140,7 @@
                 <span>Saya setuju dengan <a href="index.html#syarat">syarat sewa</a> dan data saya dipakai untuk keperluan pemesanan.</span>
               </span>
             </label>
-            <!-- @error('agree_terms') -->
+            {{-- @error('agree_terms') --}}
             <p class="field__error" id="agree_terms-error" hidden>Centang persetujuan untuk mendaftar.</p>
           </div>
 
@@ -148,13 +148,13 @@
         </form>
       </section>
 
-      <!-- ================================================================ -->
-      <!-- PANEL SAMPING                                                    -->
-      <!-- ================================================================ -->
+      {{-- ================================================================ --}}
+      {{-- PANEL SAMPING                                                    --}}
+      {{-- ================================================================ --}}
       <aside class="auth__aside" aria-labelledby="aside-title">
         <h2 class="auth__aside-title" id="aside-title">Sudah punya akun?</h2>
         <p>Masuk untuk melihat pesanan dan tiket Anda.</p>
-        <!-- Laravel: route('login') -->
+        {{-- Laravel: route('login') --}}
         <a class="btn btn--primary btn--block" href="login.html">Masuk</a>
 
         <h2 class="auth__aside-title auth__aside-title--sub">Data Anda dipakai untuk</h2>
@@ -177,18 +177,18 @@
     </div>
   </main>
 
-  <!-- PARTIAL: partials/footer.html -->
+  {{-- PARTIAL: partials/footer.html --}}
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <div class="site-footer__brand">
-        <!-- DATA: config('app.name') -->
+        {{-- DATA: config('app.name') --}}
         <span class="plate"><span class="plate__number">Lajur</span><span class="plate__expiry">SEWA · JBI</span></span>
         <p>Sewa mobil dan motor harian di Kota Jambi. Lepas kunci atau dengan sopir.</p>
       </div>
 
       <section class="site-footer__group" aria-labelledby="footer-kontak">
         <h2 class="site-footer__title" id="footer-kontak">Kontak</h2>
-        <!-- DATA: config('lajur.address'), config('lajur.phone'), config('lajur.email') -->
+        {{-- DATA: config('lajur.address'), config('lajur.phone'), config('lajur.email') --}}
         <address class="site-footer__list">
           <span>Jl. Kapten Pattimura No. 12, Telanaipura, Kota Jambi 36124</span>
           <a href="https://wa.me/6281274001234">WhatsApp <span class="num">0812-7400-1234</span></a>
@@ -215,11 +215,11 @@
     </div>
 
     <div class="container site-footer__bottom">
-      <!-- DATA: date('Y'), config('app.name') -->
+      {{-- DATA: date('Y'), config('app.name') --}}
       <p class="num">© 2026 Lajur</p>
       <p>Harga dapat berubah saat musim libur. Harga final tampil di halaman pembayaran.</p>
     </div>
   </footer>
-  <!-- /PARTIAL -->
+  {{-- /PARTIAL --}}
 </body>
 </html>

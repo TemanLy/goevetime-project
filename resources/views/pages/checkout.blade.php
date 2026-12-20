@@ -21,11 +21,11 @@
 <body>
   <a class="skip-link" href="#konten">Langsung ke konten</a>
 
-  <!-- PARTIAL: partials/header.html -->
+  {{-- PARTIAL: partials/header.html --}}
   <header class="site-header" x-data="{ open: false }" @keydown.escape="open = false">
     <div class="container site-header__inner">
       <a class="site-header__brand" href="index.html">
-        <!-- DATA: config('app.name') -->
+        {{-- DATA: config('app.name') --}}
         <span class="plate"><span class="plate__number">Lajur</span><span class="plate__expiry">SEWA · JBI</span></span>
         <span class="visually-hidden">: beranda</span>
       </a>
@@ -45,25 +45,25 @@
           <li><a class="site-nav__link" href="index.html#syarat">Syarat</a></li>
           <li><a class="site-nav__link" href="pesanan.html">Pesanan saya</a></li>
         </ul>
-        <!-- @auth (versi login; lihat partials/header.html untuk @guest) -->
+        {{-- @auth (versi login; lihat partials/header.html untuk @guest) --}}
         <div class="site-nav__actions">
-          <!-- Laravel: route('profile.edit') -->
+          {{-- Laravel: route('profile.edit') --}}
           <a class="site-nav__user" href="akun.html">
             <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>
-            <!-- DATA: auth()->user()->name -->
+            {{-- DATA: auth()->user()->name --}}
             Rizky Pratama
           </a>
-          <!-- Laravel: action="{{ route('logout') }}" -->
+          {{-- Laravel: action="{{ route('logout') }}" --}}
           <form method="POST" action="/logout">
-            <!-- @csrf -->
+            {{-- @csrf --}}
             <button class="btn btn--ghost btn--sm" type="submit">Keluar</button>
           </form>
         </div>
-        <!-- @endauth -->
+        {{-- @endauth --}}
       </nav>
     </div>
   </header>
-  <!-- /PARTIAL -->
+  {{-- /PARTIAL --}}
 
   <main id="konten">
     <header class="page-head">
@@ -91,15 +91,15 @@
         <h1 class="page-head__title">Pembayaran</h1>
         <div class="page-head__meta">
           <p class="page-head__eyebrow eyebrow">Kode booking</p>
-          <!-- DATA: $booking->code -->
+          {{-- DATA: $booking->code --}}
           <p class="checkout__code num">LJR-2611-0042</p>
-          <!-- DATA: $booking->status -->
+          {{-- DATA: $booking->status --}}
           <span class="badge badge--pending">Menunggu bayar</span>
         </div>
       </div>
     </header>
 
-    <!-- Laravel: x-data="{ method: @js(old('payment_method', 'bank_transfer')), provider: @js(old('payment_provider', '')), copied: '' }" -->
+    {{-- Laravel: x-data="{ method: @js(old('payment_method', 'bank_transfer')), provider: @js(old('payment_provider', '')), copied: '' }" --}}
     <div class="container checkout" x-data="{ method: 'bank_transfer', provider: '', copied: '' }">
 
       <div class="checkout__main">
@@ -107,7 +107,7 @@
              checkout lagi setelah bukti ditolak. Batas bayar TIDAK diperpanjang.
              Bukti baru menggantikan yang lama (riwayat tetap disimpan server),
              lalu payment_status kembali ke waiting_verification. -->
-        <!-- DATA: label $booking->payment->rejection_reason, $booking->payment->rejection_note -->
+        {{-- DATA: label $booking->payment->rejection_reason, $booking->payment->rejection_note --}}
         <div class="notice notice--warn" role="alert" hidden>
           <svg class="icon notice__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5M12 16v.01"/></svg>
           <div class="notice__body">
@@ -116,9 +116,9 @@
             <p>Unggah ulang bukti yang jelas di bawah. Kalau sudah transfer, tidak perlu transfer lagi; cukup kirim ulang buktinya.</p>
           </div>
         </div>
-        <!-- @endif -->
+        {{-- @endif --}}
 
-        <!-- DATA: $booking->payment_deadline -->
+        {{-- DATA: $booking->payment_deadline --}}
         <div class="notice notice--pending" role="status">
           <svg class="icon notice__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>
           <div class="notice__body">
@@ -127,14 +127,14 @@
           </div>
         </div>
 
-        <!-- ================================================================ -->
-        <!-- FORM PEMBAYARAN                                                  -->
-        <!-- Laravel: action="{{ route('bookings.payment.store', $booking) }}" -->
-        <!-- ================================================================ -->
+        {{-- ================================================================ --}}
+        {{-- FORM PEMBAYARAN                                                  --}}
+        {{-- Laravel: action="{{ route('bookings.payment.store', $booking) }}" --}}
+        {{-- ================================================================ --}}
         <form class="checkout__form" id="payment-form" method="POST" action="/booking/LJR-2611-0042/payment" enctype="multipart/form-data">
-          <!-- @csrf -->
+          {{-- @csrf --}}
 
-          <!-- ---- 01 Metode bayar ------------------------------------------- -->
+          {{-- ---- 01 Metode bayar ------------------------------------------- --}}
           <section class="form-section" aria-labelledby="sec-metode">
             <header class="form-section__head">
               <span class="form-section__num num" aria-hidden="true">01</span>
@@ -176,19 +176,19 @@
                   </span>
                 </label>
               </div>
-              <!-- @error('payment_method') -->
+              {{-- @error('payment_method') --}}
               <p class="field__error" id="payment_method-error" hidden>Pilih metode bayar.</p>
             </fieldset>
 
-            <!-- Instruksi per metode. Tanpa JS ketiganya tampil; dengan Alpine hanya yang dipilih -->
-            <!-- Jumlah transfer = total + kode unik supaya mudah dicocokkan petugas -->
+            {{-- Instruksi per metode. Tanpa JS ketiganya tampil; dengan Alpine hanya yang dipilih --}}
+            {{-- Jumlah transfer = total + kode unik supaya mudah dicocokkan petugas --}}
             <div class="pay-info" x-show="method === 'bank_transfer'">
               <h3 class="pay-info__title">Transfer bank</h3>
               <p>Transfer <strong>tepat</strong> sesuai jumlah di bawah. Tiga digit terakhir adalah kode unik pesanan Anda.</p>
-              <!-- DATA: $booking->total_with_unique_code -->
+              {{-- DATA: $booking->total_with_unique_code --}}
               <p class="pay-info__amount num">Rp 1.050.<mark class="pay-info__unique">042</mark></p>
               <ul class="pay-info__accounts" role="list">
-                <!-- LOOP: config('lajur.bank_accounts') as $account -->
+                {{-- LOOP: config('lajur.bank_accounts') as $account --}}
                 <li class="pay-info__account">
                   <div>
                     <p class="eyebrow">BCA</p>
@@ -225,13 +225,13 @@
                     <span class="visually-hidden">nomor rekening BRI</span>
                   </button>
                 </li>
-                <!-- /LOOP -->
+                {{-- /LOOP --}}
               </ul>
             </div>
 
             <div class="pay-info pay-info--qris" x-show="method === 'qris'">
               <h3 class="pay-info__title">QRIS</h3>
-              <!-- DATA: $booking->qris_image_url -->
+              {{-- DATA: $booking->qris_image_url --}}
               <img class="pay-info__qr" src="assets/img/placeholder-qris.svg" alt="Kode QRIS untuk membayar pesanan LJR-2611-0042" width="200" height="200">
               <ol class="pay-info__steps">
                 <li>Buka aplikasi m-banking atau e-wallet, pilih <strong>Bayar / Scan QR</strong>.</li>
@@ -247,7 +247,7 @@
                 <li class="pay-info__account">
                   <div>
                     <p class="eyebrow">GoPay · OVO · DANA</p>
-                    <!-- DATA: config('lajur.ewallet_number') -->
+                    {{-- DATA: config('lajur.ewallet_number') --}}
                     <p class="pay-info__number num">0812 7400 1234</p>
                     <p class="pay-info__holder">a.n. Lajur Sewa Jambi</p>
                   </div>
@@ -261,7 +261,7 @@
             </div>
           </section>
 
-          <!-- ---- 02 Bukti bayar -------------------------------------------- -->
+          {{-- ---- 02 Bukti bayar -------------------------------------------- --}}
           <section class="form-section" aria-labelledby="sec-bukti">
             <header class="form-section__head">
               <span class="form-section__num num" aria-hidden="true">02</span>
@@ -284,15 +284,15 @@
                   <select class="field__input" id="payment_provider" name="payment_provider"
                           aria-describedby="payment_provider-hint" x-model="provider"
                           :required="method !== 'qris'" :disabled="method === 'qris'">
-                    <!-- DATA: selected kalau = old('payment_provider') -->
+                    {{-- DATA: selected kalau = old('payment_provider') --}}
                     <option value="" selected disabled>Pilih salah satu</option>
-                    <!-- LOOP: config('lajur.bank_accounts') as $account -->
+                    {{-- LOOP: config('lajur.bank_accounts') as $account --}}
                     <optgroup label="Transfer bank" :disabled="method !== 'bank_transfer'">
                       <option value="bca">BCA · 055 123 4567</option>
                       <option value="mandiri">Mandiri · 110 001 234 5678</option>
                       <option value="bri">BRI · 0345 01 000123 30 1</option>
                     </optgroup>
-                    <!-- /LOOP -->
+                    {{-- /LOOP --}}
                     <optgroup label="E-wallet" :disabled="method !== 'ewallet'">
                       <option value="gopay">GoPay</option>
                       <option value="ovo">OVO</option>
@@ -301,7 +301,7 @@
                   </select>
                 </div>
                 <p class="field__hint" id="payment_provider-hint">Supaya petugas langsung mencocokkan ke mutasi yang benar. Tidak perlu diisi untuk QRIS.</p>
-                <!-- @error('payment_provider') -->
+                {{-- @error('payment_provider') --}}
                 <p class="field__error" id="payment_provider-error" hidden>Pilih rekening tujuan atau e-wallet yang dipakai.</p>
               </div>
 
@@ -310,7 +310,7 @@
                 <input class="field__input" type="text" id="payer_name" name="payer_name"
                        autocomplete="name" aria-describedby="payer_name-hint" required>
                 <p class="field__hint" id="payer_name-hint">Nama pemilik rekening atau akun e-wallet yang dipakai membayar.</p>
-                <!-- @error('payer_name') -->
+                {{-- @error('payer_name') --}}
                 <p class="field__error" id="payer_name-error" hidden>Nama pengirim wajib diisi.</p>
               </div>
 
@@ -319,20 +319,20 @@
                 <input class="field__input field__input--file" type="file" id="payment_proof" name="payment_proof"
                        accept="image/jpeg,image/png,application/pdf" aria-describedby="payment_proof-hint" required>
                 <p class="field__hint" id="payment_proof-hint">Tangkapan layar atau PDF, maks. <span class="num">2 MB</span>.</p>
-                <!-- @error('payment_proof') -->
+                {{-- @error('payment_proof') --}}
                 <p class="field__error" id="payment_proof-error" hidden>Bukti bayar wajib diunggah.</p>
               </div>
             </div>
           </section>
 
-          <!-- ---- 03 Syarat & ketentuan ------------------------------------- -->
+          {{-- ---- 03 Syarat & ketentuan ------------------------------------- --}}
           <section class="form-section" aria-labelledby="sec-syarat">
             <header class="form-section__head">
               <span class="form-section__num num" aria-hidden="true">03</span>
               <h2 class="form-section__title" id="sec-syarat">Syarat &amp; ketentuan</h2>
             </header>
 
-            <!-- tabindex supaya kotak bergulir bisa di-scroll dengan keyboard -->
+            {{-- tabindex supaya kotak bergulir bisa di-scroll dengan keyboard --}}
             <div class="terms-box" tabindex="0" role="region" aria-labelledby="sec-syarat">
               <ol class="terms-box__list">
                 <li><strong>Konfirmasi.</strong> Pesanan berstatus <em>Dibayar</em> setelah petugas mencocokkan bukti bayar. Kode booking dan tiket dikirim lewat WhatsApp dan email.</li>
@@ -352,26 +352,26 @@
                   <span>Saya setuju dengan syarat &amp; ketentuan pembayaran, pembatalan, dan pengembalian dana di atas.</span>
                 </span>
               </label>
-              <!-- @error('agree_terms') -->
+              {{-- @error('agree_terms') --}}
               <p class="field__error" id="agree_terms-error" hidden>Centang persetujuan untuk melanjutkan.</p>
             </div>
           </section>
         </form>
       </div>
 
-      <!-- ================================================================ -->
-      <!-- RINGKASAN: angka final dari server, bukan perkiraan              -->
-      <!-- ================================================================ -->
+      {{-- ================================================================ --}}
+      {{-- RINGKASAN: angka final dari server, bukan perkiraan              --}}
+      {{-- ================================================================ --}}
       <aside class="checkout__summary">
         <section class="summary" aria-labelledby="summary-title">
           <h2 class="summary__title" id="summary-title">Rincian biaya</h2>
 
           <div class="summary__vehicle">
-            <!-- DATA: $booking->vehicle->image_url -->
+            {{-- DATA: $booking->vehicle->image_url --}}
             <img class="summary__thumb" src="assets/img/placeholder-mobil.svg" alt="" width="160" height="100">
             <div>
               <p class="eyebrow">Mobil · MPV</p>
-              <!-- DATA: $booking->vehicle->name, $booking->vehicle->plate_number -->
+              {{-- DATA: $booking->vehicle->name, $booking->vehicle->plate_number --}}
               <h3 class="summary__name">Toyota Avanza 2022</h3>
               <p class="summary__plate num">BH 1234 AB</p>
             </div>
@@ -380,55 +380,55 @@
           <dl class="summary__list">
             <div class="summary__row">
               <dt>Ambil</dt>
-              <!-- DATA: $booking->pickup_date, $booking->pickup_time -->
+              {{-- DATA: $booking->pickup_date, $booking->pickup_time --}}
               <dd class="num">Sen, 30 Nov 2026 · 09.00</dd>
             </div>
             <div class="summary__row">
               <dt>Kembali</dt>
-              <!-- DATA: $booking->return_date -->
+              {{-- DATA: $booking->return_date --}}
               <dd class="num">Kam, 3 Des 2026 · 09.00</dd>
             </div>
             <div class="summary__row">
               <dt>Serah terima</dt>
-              <!-- DATA: $booking->delivery_option === 'delivery' ? 'Diantar ke alamat' : $booking->location->name -->
+              {{-- DATA: $booking->delivery_option === 'delivery' ? 'Diantar ke alamat' : $booking->location->name --}}
               <dd>Kantor Lajur, Telanaipura</dd>
             </div>
             <div class="summary__row">
               <dt>Penyewa</dt>
-              <!-- DATA: $booking->customer_name -->
+              {{-- DATA: $booking->customer_name --}}
               <dd>Rizky Pratama</dd>
             </div>
           </dl>
 
           <dl class="summary__list summary__list--costs">
             <div class="summary__row">
-              <!-- DATA: $booking->price_per_day, $booking->duration_days -->
+              {{-- DATA: $booking->price_per_day, $booking->duration_days --}}
               <dt>Sewa <span class="num">Rp 350.000</span> × <span class="num">3</span></dt>
               <dd>Rp 1.050.000</dd>
             </div>
             <div class="summary__row">
               <dt>Sopir</dt>
-              <!-- DATA: $booking->driver_fee -->
+              {{-- DATA: $booking->driver_fee --}}
               <dd>—</dd>
             </div>
             <div class="summary__row">
               <dt>Antar ke alamat</dt>
-              <!-- DATA: $booking->delivery_fee -->
+              {{-- DATA: $booking->delivery_fee --}}
               <dd>—</dd>
             </div>
             <div class="summary__row">
               <dt>Kode unik</dt>
-              <!-- DATA: $booking->unique_code -->
+              {{-- DATA: $booking->unique_code --}}
               <dd>Rp 42</dd>
             </div>
             <div class="summary__row summary__row--total">
               <dt>Total bayar</dt>
-              <!-- DATA: $booking->total_with_unique_code (format Rupiah) -->
+              {{-- DATA: $booking->total_with_unique_code (format Rupiah) --}}
               <dd>Rp 1.050.042</dd>
             </div>
           </dl>
 
-          <!-- DATA: tampil kalau !$booking->with_driver -->
+          {{-- DATA: tampil kalau !$booking->with_driver --}}
           <p class="summary__note">
             Deposit <span class="num">Rp 500.000</span> tidak termasuk di sini. Dibayar tunai saat ambil kendaraan dan dikembalikan setelah kendaraan kembali.
           </p>
@@ -436,7 +436,7 @@
           <button class="btn btn--primary btn--lg btn--block" type="submit" form="payment-form">
             Kirim bukti bayar
           </button>
-          <!-- DATA: route('bookings.index') -->
+          {{-- DATA: route('bookings.index') --}}
           <a class="btn btn--ghost btn--block" href="pesanan.html">Bayar nanti</a>
           <p class="summary__hint">Pesanan tetap tersimpan di Pesanan saya sampai batas waktu bayar.</p>
         </section>
@@ -444,18 +444,18 @@
     </div>
   </main>
 
-  <!-- PARTIAL: partials/footer.html -->
+  {{-- PARTIAL: partials/footer.html --}}
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <div class="site-footer__brand">
-        <!-- DATA: config('app.name') -->
+        {{-- DATA: config('app.name') --}}
         <span class="plate"><span class="plate__number">Lajur</span><span class="plate__expiry">SEWA · JBI</span></span>
         <p>Sewa mobil dan motor harian di Kota Jambi. Lepas kunci atau dengan sopir.</p>
       </div>
 
       <section class="site-footer__group" aria-labelledby="footer-kontak">
         <h2 class="site-footer__title" id="footer-kontak">Kontak</h2>
-        <!-- DATA: config('lajur.address'), config('lajur.phone'), config('lajur.email') -->
+        {{-- DATA: config('lajur.address'), config('lajur.phone'), config('lajur.email') --}}
         <address class="site-footer__list">
           <span>Jl. Kapten Pattimura No. 12, Telanaipura, Kota Jambi 36124</span>
           <a href="https://wa.me/6281274001234">WhatsApp <span class="num">0812-7400-1234</span></a>
@@ -482,11 +482,11 @@
     </div>
 
     <div class="container site-footer__bottom">
-      <!-- DATA: date('Y'), config('app.name') -->
+      {{-- DATA: date('Y'), config('app.name') --}}
       <p class="num">© 2026 Lajur</p>
       <p>Harga dapat berubah saat musim libur. Harga final tampil di halaman pembayaran.</p>
     </div>
   </footer>
-  <!-- /PARTIAL -->
+  {{-- /PARTIAL --}}
 </body>
 </html>
