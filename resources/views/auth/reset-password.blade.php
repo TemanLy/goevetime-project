@@ -12,38 +12,37 @@
             <p class="auth__lead">Setelah disimpan, masuk dengan password baru ini.</p>
         </header>
 
-        {{-- @error('email') — token kedaluwarsa / tidak valid (passwords.token)
+        @error('email'){{-- — token kedaluwarsa / tidak valid (passwords.token)
              atau email tidak cocok dengan link --}}
-        <div class="notice notice--warn" role="alert" hidden>
+        <div class="notice notice--warn" role="alert" >
             <svg class="icon notice__icon" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="8" />
                 <path d="M12 8v4.5M12 16v.01" />
             </svg>
             <div class="notice__body">
-                <p class="notice__title">Link reset sudah tidak berlaku</p>
+                <p class="notice__title">{{ $message }}</p>
                 <p>Link hanya berlaku <span class="num">60 menit</span> dan sekali pakai. Minta link baru, lalu buka dari
                     email terbaru.</p>
                 {{-- Laravel: route('password.request') --}}
                 <p><a href="{{ route('password.request') }}">Minta link baru</a></p>
             </div>
         </div>
-        {{-- @enderror --}}
+        @enderror
 
-        {{-- Laravel: action="{{ route('password.store') }}"
-             Berhasil -> redirect ke login dengan session('status') "Password berhasil diganti." --}}
-        <form class="auth__form" method="POST" action="/reset-password">
+        <form class="auth__form" method="POST" action="{{ {{-- route('password.store') --}}url('/reset-password') }}">
             @csrf
             {{-- DATA: $request->route('token') --}}
-            <input type="hidden" name="token" value="contoh-token-dari-link">
+            <input type="hidden" name="token" value="{{ $token }}">
 
             <div class="field">
                 <label class="field__label" for="email">Email <span class="field__required"
                         aria-hidden="true">*</span></label>
                 {{-- DATA: value = old('email', $request->email) — terisi dari link --}}
                 <input class="field__input" type="email" id="email" name="email" autocomplete="username"
-                    value="rizky.p@contoh.com" required>
-                {{-- @error('email') --}}
-                <p class="field__error" id="email-error" hidden>Email tidak cocok dengan link reset.</p>
+                    value="{{ old('email', request('email')) }}" required>
+                @error('email')
+                <p class="field__error" id="email-error"> {{ $message }}</p>
+                @enderror
             </div>
 
             <div class="field" x-data="{ show: false }">
@@ -66,8 +65,9 @@
                 </div>
                 <p class="field__hint" id="password-hint">Minimal <span class="num">8</span> karakter, campur huruf dan
                     angka.</p>
-                {{-- @error('password') --}}
-                <p class="field__error" id="password-error" hidden>Password minimal 8 karakter.</p>
+                @error('password')
+                <p class="field__error" id="password-error">{{ $message }}</p>
+                @enderror
             </div>
 
             <div class="field" x-data="{ show: false }">
@@ -87,8 +87,9 @@
                         <span class="visually-hidden">password</span>
                     </button>
                 </div>
-                {{-- @error('password_confirmation') — Laravel: aturan 'confirmed' di field password --}}
-                <p class="field__error" id="password_confirmation-error" hidden>Password tidak sama.</p>
+                @error('password_confirmation'){{-- —Laravel:aturan'confirmed'difieldpassword --}}
+                <p class="field__error" id="password_confirmation-error"> {{ $message }}</p>
+                @enderror
             </div>
 
             <button class="btn btn--primary btn--lg btn--block" type="submit">Simpan password baru</button>

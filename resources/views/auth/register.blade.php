@@ -13,35 +13,40 @@
         </header>
 
         {{-- Laravel: action="{{ route('register') }}", value dari old() --}}
-        <form class="auth__form" method="POST" action="/register">
+        <form class="auth__form" method="POST" action="{{ route('register') }}">
             @csrf   
 
             <div class="field">
                 <label class="field__label" for="name">Nama lengkap <span class="field__required"
                         aria-hidden="true">*</span></label>
                 <input class="field__input" type="text" id="name" name="name" autocomplete="name"
-                    placeholder="Sesuai KTP" required autofocus>
-                {{-- @error('name') --}}
-                <p class="field__error" id="name-error" hidden>Nama lengkap wajib diisi.</p>
+                    placeholder="Sesuai KTP" value="{{ old('name') }}" required autofocus>
+                @error('name')
+                <p class="field__error" id="name-error">{{ $message }}</p>
+                @enderror
             </div>
 
             <div class="field">
                 <label class="field__label" for="phone">Nomor HP / WhatsApp <span class="field__required"
                         aria-hidden="true">*</span></label>
-                <input class="field__input" type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel"
+                <input class="field__input" type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" value="{{ old('phone') }}"
                     placeholder="0812xxxxxxxx" aria-describedby="phone-hint" required>
                 <p class="field__hint" id="phone-hint">Tiket dan pengingat jadwal dikirim ke nomor ini.</p>
-                {{-- @error('phone') --}}
-                <p class="field__error" id="phone-error" hidden>Nomor HP harus diawali 08 dan berisi 10–13 digit.</p>
+                
+                @error('phone')
+                    <p class="field__error" id="phone-error"> {{ $message }}</p>
+                @enderror
             </div>
 
             <div class="field">
                 <label class="field__label" for="email">Email <span class="field__required"
                         aria-hidden="true">*</span></label>
-                <input class="field__input" type="email" id="email" name="email" autocomplete="email"
+                <input class="field__input" type="email" id="email" name="email" autocomplete="email" value="{{ old('email') }}"
                     placeholder="nama@contoh.com" required>
-                {{-- @error('email') --}}
-                <p class="field__error" id="email-error" hidden>Email sudah terdaftar. Coba masuk.</p>
+                @error('email')
+                    <p class="field__error" id="email-error"> {{ $message }}</p>
+                @enderror
+                
             </div>
 
             <div class="field" x-data="{ show: false }">
@@ -62,8 +67,9 @@
                 </div>
                 <p class="field__hint" id="password-hint">Minimal <span class="num">8</span> karakter, campur huruf dan
                     angka.</p>
-                {{-- @error('password') --}}
-                <p class="field__error" id="password-error" hidden>Password minimal 8 karakter.</p>
+                @error('password')
+                <p class="field__error" id="password-error"> {{ $message }}</p>
+                @enderror
             </div>
 
             <div class="field" x-data="{ show: false }">
@@ -82,20 +88,22 @@
                         <span class="visually-hidden">password</span>
                     </button>
                 </div>
-                {{-- @error('password_confirmation') — Laravel: aturan 'confirmed' di field password --}}
-                <p class="field__error" id="password_confirmation-error" hidden>Password tidak sama.</p>
+                @error('password_confirmation'){{-- —Laravel:aturan'confirmed'difieldpassword --}}
+                <p class="field__error" id="password_confirmation-error"> {{ $message }}</p>
+                @enderror
             </div>
 
             <div class="field">
                 <label class="check">
-                    <input class="check__input" type="checkbox" name="agree_terms" value="1" required>
+                    <input class="check__input" type="checkbox" name="agree_terms" value="1" @checked(old('agree_terms')) required>
                     <span class="check__text">
                         <span>Saya setuju dengan <a href="{{ route('home') }}#syarat">syarat sewa</a> dan data saya dipakai untuk
                             keperluan pemesanan.</span>
                     </span>
                 </label>
-                {{-- @error('agree_terms') --}}
-                <p class="field__error" id="agree_terms-error" hidden>Centang persetujuan untuk mendaftar.</p>
+                @error('agree_terms')
+                <p class="field__error" id="agree_terms-error"> {{ $message }}</p>
+                @enderror
             </div>
 
             <button class="btn btn--primary btn--lg btn--block" type="submit">Buat akun</button>

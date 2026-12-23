@@ -12,37 +12,32 @@
             <p class="auth__lead">Masukkan email akun Anda. Kami kirim link untuk membuat password baru.</p>
         </header>
 
-        {{-- @if (session('status'))
-                 Pesan SAMA untuk email terdaftar maupun tidak, supaya tidak bisa dipakai
-                 mengecek email siapa yang punya akun. Laravel bawaan membedakan keduanya
-                 (passwords.user); di controller, kembalikan status ini untuk
-                 Password::RESET_LINK_SENT dan Password::INVALID_USER. --}}
-        <div class="notice notice--ok" role="status" hidden>
+        @if (session('status'))
+
+        <div class="notice notice--ok" role="status" >
             <svg class="icon notice__icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12l5 5 9-10" />
             </svg>
             <div class="notice__body">
                 <p class="notice__title">Cek email Anda</p>
                 {{-- DATA: session('status') --}}
-                <p>Kalau email itu terdaftar, link untuk membuat password baru sudah kami kirim. Link berlaku <span
-                        class="num">60 menit</span>. Cek juga folder spam.</p>
+                <p>{{ session('status') }}</p>
             </div>
         </div>
-        {{-- @endif --}}
+        @endif
 
         {{-- Laravel: action="{{ route('password.email') }}" --}}
-        <form class="auth__form" method="POST" action="/forgot-password">
+        <form class="auth__form" method="POST" action="{{--{{ route('password.email') }}" --}}{{ route('password.request') }}">
             @csrf
 
             <div class="field">
                 <label class="field__label" for="email">Email <span class="field__required"
                         aria-hidden="true">*</span></label>
-                {{-- DATA: value = old('email') --}}
                 <input class="field__input" type="email" id="email" name="email" autocomplete="email"
-                    placeholder="nama@contoh.com" required autofocus>
-                {{-- @error('email') — format salah, atau terlalu sering (passwords.throttled) --}}
-                <p class="field__error" id="email-error" hidden>Tunggu <span class="num">60</span> detik sebelum meminta
-                    link lagi.</p>
+                    placeholder="nama@contoh.com" value="{{ old('email') }}" required autofocus>
+                @error('email') {{-- —formatsalah,atauterlalusering(passwords.throttled) --}}
+                <p class="field__error" id="email-error"> {{ $message }}</p>
+                @enderror
             </div>
 
             <button class="btn btn--primary btn--lg btn--block" type="submit">Kirim link reset</button>
@@ -85,7 +80,7 @@
         </ul>
         {{-- DATA: config('lajur.whatsapp') --}}
         <a class="btn btn--primary btn--block"
-            href="https://wa.me/6281274001234?text=Halo%20Lajur%2C%20saya%20tidak%20bisa%20masuk%20ke%20akun"
+            href="https://wa.me/6281274001234?text=Halo%20Goevetime%2C%20saya%20tidak%20bisa%20masuk%20ke%20akun"
             target="_blank" rel="noopener">WhatsApp <span class="num">0812-7400-1234</span><span class="visually-hidden">
                 (tab baru)</span></a>
         <p class="auth__aside-note">Jam operasional: Senin–Sabtu <span class="num">07.00–21.00</span>, Minggu &amp; libur

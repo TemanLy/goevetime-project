@@ -12,10 +12,10 @@
             <p class="auth__lead">Lihat pesanan, buka tiket, dan lanjutkan pembayaran yang tertunda.</p>
         </header>
 
-        {{-- @if (str_contains(session('url.intended', ''), '/booking'))
-             Tamu menekan "Lanjut isi data" di detail -> middleware auth -> ke sini.
+        @if (str_contains(session('url.intended', ''), '/booking'))
+             {{--Tamu menekan "Lanjut isi data" di detail -> middleware auth -> ke sini.
              Setelah masuk, redirect()->intended() mengembalikan ke form booking. --}}
-        <div class="notice notice--pending" role="status" hidden>
+        <div class="notice notice--pending" role="status">
             <svg class="icon notice__icon" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="8" />
                 <path d="M12 11v5M12 8v.01" />
@@ -26,46 +26,48 @@
                         href="{{ route('register') }}">Daftar</a> dulu.</p>
             </div>
         </div>
-        {{-- @endif --}}
+        @endif
 
-        {{-- @if (session('status')) — mis. setelah daftar atau reset password --}}
-        <div class="notice notice--ok" role="status" hidden>
+        @if (session('status')) {{--— mis. setelah daftar atau reset password--}}
+        <div class="notice notice--ok" role="status" >
             <svg class="icon notice__icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12l5 5 9-10" />
             </svg>
             <div class="notice__body">
                 {{-- DATA: session('status'), mis. "Akun berhasil dibuat. Silakan masuk." --}}
-                <p>Password berhasil diganti. Silakan masuk dengan password baru.</p>
+                <p>{{ session('status') }}</p>
             </div>
         </div>
-        {{-- @endif --}}
+        @endif
 
-        {{-- @error('email') — gagal masuk (Laravel menaruh pesan auth di key email) --}}
-        <div class="notice notice--warn" role="alert" hidden>
+        @error('email'){{-- —gagalmasuk(Laravelmenaruhpesanauthdikeyemail) --}}
+        <div class="notice notice--warn" role="alert" >
             <svg class="icon notice__icon" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="8" />
                 <path d="M12 8v4.5M12 16v.01" />
             </svg>
             <div class="notice__body">
-                <p class="notice__title">Email atau password salah</p>
+                <p class="notice__title"> {{$message}}</p>
                 {{-- Laravel: route('password.request') --}}
                 <p>Periksa lagi, atau gunakan <a href="{{ route('password.request') }}">lupa password</a>.</p>
             </div>
         </div>
-        {{-- @enderror --}}
+        @enderror
 
         {{-- Laravel: action="{{ route('login') }}" --}}
-        <form class="auth__form" method="POST" action="/login">
+        <form class="auth__form" method="POST" action="{{ route('login') }}">
             @csrf
             {{-- Satu login untuk semua: setelah berhasil, role `admin` -> /admin,
                role `customer` -> redirect()->intended('/') (mis. kembali ke /booking) --}}
 
             <div class="field">
                 <label class="field__label" for="email">Email</label>
-                {{-- DATA: value = old('email') --}}
+                
                 <input class="field__input" type="email" id="email" name="email" autocomplete="username"
-                    placeholder="nama@contoh.com" required autofocus>
-                <p class="field__error" id="email-error" hidden>Email wajib diisi.</p>
+                    placeholder="nama@contoh.com" value = "{{ old('email') }}" required autofocus>
+                @error('email')
+                    <p class="field__error" id="email-error">{{ $message }}</p>
+                @enderror
             </div>
 
             <div class="field" x-data="{ show: false }">
@@ -88,11 +90,13 @@
                         <span class="visually-hidden">password</span>
                     </button>
                 </div>
-                <p class="field__error" id="password-error" hidden>Password wajib diisi.</p>
+                @error('password')
+                    <p class="field__error" id="password-error">{{ $message }}</p>
+                @enderror
             </div>
 
             <label class="check">
-                <input class="check__input" type="checkbox" name="remember" value="1">
+                <input class="check__input" type="checkbox" name="remember" value="1" @checked(old('remember'))>
                 <span class="check__text">Ingat saya di perangkat ini</span>
             </label>
 
