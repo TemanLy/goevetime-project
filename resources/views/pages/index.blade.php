@@ -23,7 +23,7 @@
 
             {{-- Pencarian memakai GET supaya hasilnya bisa dibagikan lewat URL --}}
             {{-- Laravel: action="{{ route('vehicles.index') }}", value dari request() / old() --}}
-            <form class="search-panel" method="GET" action="{{ url('/katalog') }}" x-data="{ pickup: '2026-11-30', ret: '2026-12-03', get days() { const d = (new Date(this.ret) - new Date(this.pickup)) / 86400000; return d > 0 ? d : 0 } }">
+            <form class="search-panel" method="GET" action="{{ ('/katalog') }}" x-data="{ pickup: '2026-11-30', ret: '2026-12-03', get days() { const d = (new Date(this.ret) - new Date(this.pickup)) / 86400000; return d > 0 ? d : 0 } }">
                 <div class="search-panel__head">
                     <h2 class="search-panel__title">Cari kendaraan</h2>
                     <p class="eyebrow">Langkah 1 dari 4</p>

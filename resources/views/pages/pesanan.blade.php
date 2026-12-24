@@ -268,7 +268,7 @@
                 </div>
             @endforelse
 
-            {{ $bookings->withQueryString()->links('partials.pagination') }}
+            {{ $bookings->withQueryString()->links('vendor.pagination.pagination') }}
         </section>
     </div>
 @endsection

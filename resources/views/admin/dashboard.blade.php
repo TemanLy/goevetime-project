@@ -1,88 +1,11 @@
-<!doctype html>
-<html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ringkasan · Admin Lajur</title>
-  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
-  <meta name="robots" content="noindex">
+@extends('layouts.admin')
+@section('title', 'Ringkasan')
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+@push('styles')
+  @vite('resources/css/pages/admin-dashboard.css')
+@endpush
 
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/components.css">
-  <link rel="stylesheet" href="../css/pages/admin-dashboard.css">
-
-  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
-</head>
-<body class="admin">
-  <a class="skip-link" href="#konten">Langsung ke konten</a>
-
-  {{-- PARTIAL: partials/admin-sidebar.html --}}
-  <header class="admin-bar" x-data="{ open: false }" @keydown.escape="open = false">
-    <div class="admin-bar__top">
-      <a class="admin-bar__brand" href="dashboard.html">
-        {{-- DATA: config('app.name') --}}
-        <span class="plate"><span class="plate__number">Lajur</span><span class="plate__expiry">ADMIN</span></span>
-        <span class="visually-hidden">: ringkasan admin</span>
-      </a>
-      <button class="btn btn--secondary btn--sm admin-bar__toggle" type="button"
-              aria-controls="admin-nav" :aria-expanded="open.toString()"
-              @click="open = !open" hidden :hidden="false">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        Menu
-      </button>
-    </div>
-
-    <nav class="admin-nav" id="admin-nav" aria-label="Navigasi admin" :data-menu="open ? 'open' : 'closed'">
-      <ul class="admin-nav__list" role="list">
-        <li>
-          <a class="admin-nav__link" href="dashboard.html" aria-current="page">
-            <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg>
-            Ringkasan
-          </a>
-        </li>
-        <li>
-          <a class="admin-nav__link" href="kendaraan.html">
-            <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-3.5l2-4.5h10l3 4.5h2.5a.5.5 0 0 1 .5.5V16M3 16h2M9 16h6M19 16h2"/><circle cx="7" cy="16.5" r="1.75"/><circle cx="17" cy="16.5" r="1.75"/></svg>
-            Kendaraan
-          </a>
-        </li>
-        <li>
-          <a class="admin-nav__link" href="pesanan.html">
-            <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14 7v12" stroke-dasharray="2 2"/></svg>
-            Pesanan
-            {{-- DATA: $pendingVerificationCount --}}
-            <span class="admin-nav__count num">3</span>
-            <span class="visually-hidden">perlu verifikasi</span>
-          </a>
-        </li>
-      </ul>
-
-      <div class="admin-nav__foot">
-        <a class="admin-nav__site" href="../index.html">
-          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></svg>
-          Lihat situs
-        </a>
-        <p class="admin-nav__user">
-          {{-- DATA: auth()->user()->name, auth()->user()->role --}}
-          <span class="admin-nav__name">Yuni Kartika</span>
-          <span class="admin-nav__role">Petugas</span>
-        </p>
-        {{-- Laravel: action="{{ route('logout') }}" --}}
-        <form method="POST" action="/logout">
-          {{-- @csrf --}}
-          <button class="btn btn--secondary btn--sm btn--block admin-nav__logout" type="submit">Keluar</button>
-        </form>
-      </div>
-    </nav>
-  </header>
-  {{-- /PARTIAL --}}
-
-  <main class="admin-main" id="konten">
+@section('content')
     <header class="admin-head">
       <div class="admin-head__text">
         {{-- DATA: now()->translatedFormat('l, j F Y') --}}
@@ -91,12 +14,13 @@
       </div>
       <div class="admin-head__actions">
         {{-- Laravel: route('admin.vehicles.create') --}}
-        <a class="btn btn--primary btn--sm" href="kendaraan.html#form-kendaraan">
+        <a class="btn btn--primary btn--sm" href="{{ url('/admin/vehicles') }}#form-kendaraan">
           <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           Tambah kendaraan
         </a>
       </div>
     </header>
+    <x-flash />
 
     {{-- ================================================================== --}}
     {{-- KPI: angka utama hari ini                                          --}}
@@ -110,7 +34,7 @@
           <p class="stat__value num">3</p>
           <p class="stat__meta">Terlama menunggu <span class="num">24 menit</span></p>
           {{-- Laravel: route('admin.bookings.index', ['payment_status' => 'waiting_verification']) --}}
-          <a class="stat__link" href="pesanan.html?payment_status=waiting_verification">
+          <a class="stat__link" href="{{ url('/admin/bookings') }}?payment_status=waiting_verification">
             Verifikasi sekarang
             <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
@@ -147,7 +71,7 @@
     <section class="admin-panel" aria-labelledby="recent-title">
       <header class="admin-panel__head">
         <h2 class="admin-panel__title" id="recent-title">Pesanan terbaru</h2>
-        <a class="admin-panel__link" href="pesanan.html">Semua pesanan</a>
+        <a class="admin-panel__link" href="{{ url('/admin/bookings') }}">Semua pesanan</a>
       </header>
 
       {{-- Tabel bisa digeser ke samping di layar sempit --}}
@@ -180,7 +104,7 @@
               {{-- DATA: $booking->status / payment_status --}}
               <td><span class="badge badge--pending">Menunggu bayar</span></td>
               {{-- DATA: route('admin.bookings.show', $booking) --}}
-              <td class="table__action"><a href="pesanan-detail.html">Lihat<span class="visually-hidden"> LJR-2611-0053</span></a></td>
+              <td class="table__action"><a href="{{ url('/admin/bookings/LJR-2611-0047') }}">Lihat<span class="visually-hidden"> LJR-2611-0053</span></a></td>
             </tr>
             <tr class="table__row--attention">
               <td class="table__code num">LJR-2611-0052</td>
@@ -189,7 +113,7 @@
               <td class="num">30 Nov–1 Des</td>
               <td class="table__num num">Rp 125.052</td>
               <td><span class="badge badge--pending">Menunggu verifikasi</span></td>
-              <td class="table__action"><a class="btn btn--primary btn--sm" href="pesanan.html#LJR-2611-0052">Verifikasi<span class="visually-hidden"> LJR-2611-0052</span></a></td>
+              <td class="table__action"><a class="btn btn--primary btn--sm" href="{{ url('/admin/bookings') }}#LJR-2611-0052">Verifikasi<span class="visually-hidden"> LJR-2611-0052</span></a></td>
             </tr>
             <tr>
               <td class="table__code num">LJR-2611-0051</td>
@@ -198,7 +122,7 @@
               <td class="num">5–7 Des</td>
               <td class="table__num num">Rp 150.051</td>
               <td><span class="badge badge--pending">Menunggu bayar</span></td>
-              <td class="table__action"><a href="pesanan-detail.html">Lihat<span class="visually-hidden"> LJR-2611-0051</span></a></td>
+              <td class="table__action"><a href="{{ url('/admin/bookings/LJR-2611-0047') }}">Lihat<span class="visually-hidden"> LJR-2611-0051</span></a></td>
             </tr>
             <tr class="table__row--attention">
               <td class="table__code num">LJR-2611-0050</td>
@@ -207,7 +131,7 @@
               <td class="num">30 Nov–2 Des</td>
               <td class="table__num num">Rp 800.050</td>
               <td><span class="badge badge--pending">Menunggu verifikasi</span></td>
-              <td class="table__action"><a class="btn btn--primary btn--sm" href="pesanan.html#LJR-2611-0050">Verifikasi<span class="visually-hidden"> LJR-2611-0050</span></a></td>
+              <td class="table__action"><a class="btn btn--primary btn--sm" href="{{ url('/admin/bookings') }}#LJR-2611-0050">Verifikasi<span class="visually-hidden"> LJR-2611-0050</span></a></td>
             </tr>
             <tr class="table__row--attention">
               <td class="table__code num">LJR-2611-0042</td>
@@ -216,7 +140,7 @@
               <td class="num">30 Nov–3 Des</td>
               <td class="table__num num">Rp 1.050.042</td>
               <td><span class="badge badge--pending">Menunggu verifikasi</span></td>
-              <td class="table__action"><a class="btn btn--primary btn--sm" href="pesanan.html#LJR-2611-0042">Verifikasi<span class="visually-hidden"> LJR-2611-0042</span></a></td>
+              <td class="table__action"><a class="btn btn--primary btn--sm" href="{{ url('/admin/bookings') }}#LJR-2611-0042">Verifikasi<span class="visually-hidden"> LJR-2611-0042</span></a></td>
             </tr>
             <tr>
               <td class="table__code num">LJR-2611-0038</td>
@@ -225,7 +149,7 @@
               <td class="num">27–30 Nov</td>
               <td class="table__num num">Rp 300.038</td>
               <td><span class="badge badge--active">Berjalan</span></td>
-              <td class="table__action"><a href="pesanan-detail.html">Lihat<span class="visually-hidden"> LJR-2611-0038</span></a></td>
+              <td class="table__action"><a href="{{ url('/admin/bookings/LJR-2611-0047') }}">Lihat<span class="visually-hidden"> LJR-2611-0038</span></a></td>
             </tr>
             {{-- /LOOP --}}
           </tbody>
@@ -376,10 +300,8 @@
         {{-- DATA: kendaraan berstatus servis --}}
         <p class="admin-panel__foot">
           Servis: Toyota Innova Reborn <span class="num">BH 1777 AC</span> (ganti kampas rem, siap <span class="num">1 Des</span>) dan Honda Beat <span class="num">BH 2045 ZJ</span> (ganti oli).
-          <a href="kendaraan.html?status=service">Kelola</a>
+          <a href="{{ url('/admin/vehicles') }}?status=service">Kelola</a>
         </p>
       </section>
     </div>
-  </main>
-</body>
-</html>
+@endsection

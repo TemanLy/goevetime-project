@@ -1,7 +1,7 @@
 @extends('layouts.frontend')
 
 @section('title', 'Akun Saya')
-@section('description', 'Ubah data diri dan password akun Lajur Anda.')
+@section('description', 'Ubah data diri dan password akun Goevetime Anda.')
 
 @push('styles')
     @vite('resources/css/pages/akun.css')
@@ -224,7 +224,7 @@
                     saat booking.</p>
                 <p class="summary__note">
                     Ingin menghapus akun? Hubungi petugas lewat
-                    <a href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Halo Lajur, saya ingin menghapus akun') }}"
+                    <a href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Halo Goevetime, saya ingin menghapus akun') }}"
                         target="_blank" rel="noopener">
                         WhatsApp<span class="visually-hidden"> (tab baru)</span>
                     </a>.

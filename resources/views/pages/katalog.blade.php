@@ -296,7 +296,7 @@
                 </div>
             @endif
 
-            {{ $vehicles->withQueryString()->links('partials.pagination') }}
+            {{ $vehicles->withQueryString()->links('vendor.pagination.pagination') }}
         </section>
     </div>
 @endsection
