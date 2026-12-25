@@ -5,6 +5,16 @@
     {{-- ================================================================ --}}
     {{-- FORM MASUK                                                       --}}
     {{-- ================================================================ --}}
+    @if (session('success'))
+    <div x-data="{ open: true }" x-show="open">
+        <div style="position:fixed; inset:0; z-index:999; background:rgba(0,0,0,.5); display:flex; align-items:center; justify-content:center; padding:16px;">
+            <div role="alertdialog" style="background:#fff; color:#222; border-radius:12px; padding:24px; max-width:320px; text-align:center;">
+                <p>{{ session('success') }}</p>
+                <button type="button" class="btn btn--primary" @click="open = false">OK</button>
+            </div>
+        </div>
+    </div>
+@endif
     <section class="auth__card" aria-labelledby="auth-title">
         <header class="auth__head">
             <p class="eyebrow">Akun penyewa</p>

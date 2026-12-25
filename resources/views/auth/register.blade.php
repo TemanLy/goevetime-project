@@ -15,6 +15,13 @@
         {{-- Laravel: action="{{ route('register') }}", value dari old() --}}
         <form class="auth__form" method="POST" action="{{ route('register') }}">
             @csrf   
+                @if ($errors->any())
+        <p class="field__error" role="alert">
+            Ada beberapa kesalahan dalam formulir. Silakan periksa kembali dan coba lagi.
+        </p>
+    @endif
+
+    
 
             <div class="field">
                 <label class="field__label" for="name">Nama lengkap <span class="field__required"
