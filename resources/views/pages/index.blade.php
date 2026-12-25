@@ -1,7 +1,9 @@
 @extends('layouts.frontend')
 
 @section('title', 'Sewa Mobil & Motor di Jambi')
-@section('description', 'Sewa mobil dan motor harian di Kota Jambi. Cek unit yang tersedia, pilih tanggal, lalu bayar lewat transfer bank, QRIS, atau e-wallet.')
+@section('description',
+    'Sewa mobil dan motor harian di Kota Jambi. Cek unit yang tersedia, pilih tanggal, lalu bayar
+    lewat transfer bank, QRIS, atau e-wallet.')
 
     @push('styles')
         @vite('resources/css/pages/index.css')
@@ -23,7 +25,7 @@
 
             {{-- Pencarian memakai GET supaya hasilnya bisa dibagikan lewat URL --}}
             {{-- Laravel: action="{{ route('vehicles.index') }}", value dari request() / old() --}}
-            <form class="search-panel" method="GET" action="{{ ('/katalog') }}" x-data="{ pickup: '2026-11-30', ret: '2026-12-03', get days() { const d = (new Date(this.ret) - new Date(this.pickup)) / 86400000; return d > 0 ? d : 0 } }">
+            <form class="search-panel" method="GET" action="{{ '/katalog' }}" x-data="{ pickup: '2026-11-30', ret: '2026-12-03', get days() { const d = (new Date(this.ret) - new Date(this.pickup)) / 86400000; return d > 0 ? d : 0 } }">
                 <div class="search-panel__head">
                     <h2 class="search-panel__title">Cari kendaraan</h2>
                     <p class="eyebrow">Langkah 1 dari 4</p>
@@ -138,7 +140,7 @@
                 <article class="card category-card">
                     <div class="card__media category-card__media">
                         {{-- DATA: $category->image_url, $category->name --}}
-                        <img class="category-card__image" src="{{ asset('assets/img/placeholder-mobil.svg') }}"
+                        <img class="category-card__image" src="{{ asset('assets/img/kumpulan-mobil.jpeg') }}"
                             alt="Ilustrasi mobil" width="320" height="200" loading="lazy">
                     </div>
                     <div class="card__body">
@@ -167,7 +169,7 @@
 
                 <article class="card category-card">
                     <div class="card__media category-card__media">
-                        <img class="category-card__image" src="{{ asset('assets/img/placeholder-motor.svg') }}"
+                        <img class="category-card__image" src="{{ asset('assets/img/kumpulan-motor.jpeg') }}"
                             alt="Ilustrasi motor" width="320" height="200" loading="lazy">
                     </div>
                     <div class="card__body">
@@ -219,7 +221,7 @@
                 <article class="card vehicle-card">
                     <div class="card__media">
                         {{-- DATA: $vehicle->image_url, $vehicle->name --}}
-                        <img class="vehicle-card__image" src="{{ asset('assets/img/placeholder-mobil.svg') }}"
+                        <img class="vehicle-card__image" src="{{ asset('assets/img/toyota-avanza-2022.jpeg') }}"
                             alt="Toyota Avanza 2022" width="320" height="200" loading="lazy">
                         {{-- DATA: $vehicle->status --}}
                         <span class="badge badge--available vehicle-card__status">Tersedia</span>
@@ -280,9 +282,8 @@
                 {{-- PARTIAL: partials/vehicle-card.html --}}
                 <article class="card vehicle-card">
                     <div class="card__media">
-                        <img class="vehicle-card__image"
-                            src="{{ asset('assets/img/placeholder-mobil.svg') }}" alt="Honda Brio 2023" width="320"
-                            height="200" loading="lazy">
+                        <img class="vehicle-card__image" src="{{ asset('assets/img/honda-brio.jpeg') }}"
+                            alt="Honda Brio 2023" width="320" height="200" loading="lazy">
                         <span class="badge badge--available vehicle-card__status">Tersedia</span>
                     </div>
                     <div class="card__body">
@@ -334,7 +335,7 @@
                 {{-- PARTIAL: partials/vehicle-card.html (keadaan: sedang disewa) --}}
                 <article class="card vehicle-card vehicle-card--unavailable">
                     <div class="card__media">
-                        <img class="vehicle-card__image" src="{{ asset('assets/img/placeholder-mobil.svg') }}"
+                        <img class="vehicle-card__image" src="{{ asset('assets/img/innova-reborn.jpeg') }}"
                             alt="Toyota Innova Reborn 2021" width="320" height="200" loading="lazy">
                         <span class="badge badge--rented vehicle-card__status">Disewa</span>
                     </div>
@@ -388,9 +389,8 @@
                 {{-- PARTIAL: partials/vehicle-card.html --}}
                 <article class="card vehicle-card">
                     <div class="card__media">
-                        <img class="vehicle-card__image"
-                            src="{{ asset('assets/img/placeholder-motor.svg')}}" alt="Honda Beat 2023" width="320"
-                            height="200" loading="lazy">
+                        <img class="vehicle-card__image" src="{{ asset('assets/img/honda-beat.jpeg') }}"
+                            alt="Honda Beat 2023" width="320" height="200" loading="lazy">
                         <span class="badge badge--available vehicle-card__status">Tersedia</span>
                     </div>
                     <div class="card__body">
@@ -442,7 +442,7 @@
                 {{-- PARTIAL: partials/vehicle-card.html --}}
                 <article class="card vehicle-card">
                     <div class="card__media">
-                        <img class="vehicle-card__image" src="{{ asset('assets/img/placeholder-motor.svg') }}"
+                        <img class="vehicle-card__image" src="{{ asset('assets/img/yamaha-nmax.jpeg') }}"
                             alt="Yamaha NMAX 2023" width="320" height="200" loading="lazy">
                         <span class="badge badge--available vehicle-card__status">Tersedia</span>
                     </div>
@@ -495,7 +495,7 @@
                 {{-- PARTIAL: partials/vehicle-card.html --}}
                 <article class="card vehicle-card">
                     <div class="card__media">
-                        <img class="vehicle-card__image" src="{{ asset('assets/img/placeholder-motor.svg') }}"
+                        <img class="vehicle-card__image" src="{{ asset('assets/img/honda-vario.jpeg') }}"
                             alt="Honda Vario 160 2024" width="320" height="200" loading="lazy">
                         <span class="badge badge--available vehicle-card__status">Tersedia</span>
                     </div>

@@ -112,7 +112,7 @@
                         <td>
                             <div class="unit">
                                 {{-- DATA: $vehicle->image_url (alt kosong: nama sudah tertulis di sebelahnya) --}}
-                                <img class="unit__image" src="{{ asset('assets/img/placeholder-mobil.svg') }}"
+                                <img class="unit__image" src="{{ asset('assets/img/toyota-avanza-2022.svg') }}"
                                     alt="" width="64" height="40" loading="lazy">
                                 <div>
                                     {{-- DATA: $vehicle->name --}}
@@ -158,8 +158,8 @@
                     <tr>
                         <td>
                             <div class="unit">
-                                <img class="unit__image" src="{{ asset('assets/img/placeholder-mobil.svg') }}"
-                                    alt="" width="64" height="40" loading="lazy">
+                                <img class="unit__image" src="{{ asset('assets/img/honda-brio.jpeg') }}" alt=""
+                                    width="64" height="40" loading="lazy">
                                 <div>
                                     <p class="unit__name">Honda Brio 2023</p>
                                     <span class="table__sub">Mobil · City car</span>
@@ -228,7 +228,7 @@
                     <tr>
                         <td>
                             <div class="unit">
-                                <img class="unit__image" src="{{ asset('assets/img/placeholder-mobil.svg') }}"
+                                <img class="unit__image" src="{{ asset('assets/img/innova-reborn.jpeg') }}"
                                     alt="" width="64" height="40" loading="lazy">
                                 <div>
                                     <p class="unit__name">Toyota Innova Reborn 2021</p>
@@ -299,8 +299,8 @@
                     <tr>
                         <td>
                             <div class="unit">
-                                <img class="unit__image" src="{{ asset('assets/img/placeholder-motor.svg') }}"
-                                    alt="" width="64" height="40" loading="lazy">
+                                <img class="unit__image" src="{{ asset('assets/img/honda-beat.jpeg') }}" alt=""
+                                    width="64" height="40" loading="lazy">
                                 <div>
                                     <p class="unit__name">Honda Beat 2023</p>
                                     <span class="table__sub">Motor · Skuter matic</span>
@@ -334,8 +334,8 @@
                     <tr>
                         <td>
                             <div class="unit">
-                                <img class="unit__image" src="{{ asset('assets/img/placeholder-motor.svg') }}"
-                                    alt="" width="64" height="40" loading="lazy">
+                                <img class="unit__image" src="{{ asset('assets/img/honda-beat.jpeg') }}" alt=""
+                                    width="64" height="40" loading="lazy">
                                 <div>
                                     <p class="unit__name">Honda Beat 2023</p>
                                     <span class="table__sub">Motor · Skuter matic</span>
@@ -369,8 +369,8 @@
                     <tr>
                         <td>
                             <div class="unit">
-                                <img class="unit__image" src="{{ asset('assets/img/placeholder-motor.svg') }}"
-                                    alt="" width="64" height="40" loading="lazy">
+                                <img class="unit__image" src="{{ asset('assets/img/yamaha-nmax.jpeg') }}" alt=""
+                                    width="64" height="40" loading="lazy">
                                 <div>
                                     <p class="unit__name">Yamaha NMAX 2023</p>
                                     <span class="table__sub">Motor · Skuter matic</span>
@@ -402,8 +402,8 @@
                     <tr>
                         <td>
                             <div class="unit">
-                                <img class="unit__image" src="{{ asset('assets/img/placeholder-motor.svg') }}"
-                                    alt="" width="64" height="40" loading="lazy">
+                                <img class="unit__image" src="{{ asset('assets/img/yamaha-nmax.jpeg') }}" alt=""
+                                    width="64" height="40" loading="lazy">
                                 <div>
                                     <p class="unit__name">Yamaha NMAX 2023</p>
                                     <span class="table__sub">Motor · Skuter matic</span>
@@ -437,8 +437,8 @@
                     <tr>
                         <td>
                             <div class="unit">
-                                <img class="unit__image" src="{{ asset('assets/img/placeholder-motor.svg') }}"
-                                    alt="" width="64" height="40" loading="lazy">
+                                <img class="unit__image" src="{{ asset('assets/img/honda-vario.jpeg') }}" alt=""
+                                    width="64" height="40" loading="lazy">
                                 <div>
                                     <p class="unit__name">Honda Vario 160 2024</p>
                                     <span class="table__sub">Motor · Skuter matic</span>

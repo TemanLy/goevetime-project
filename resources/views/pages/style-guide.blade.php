@@ -28,7 +28,7 @@
                 'name' => 'Toyota Avanza 2022',
                 'type' => 'Mobil',
                 'category' => 'MPV',
-                'image_url' => 'assets/img/placeholder-mobil.svg',
+                'image_url' => 'assets/img/toyota-avanza-2022.jpeg',
                 'status' => 'available',
                 'transmission' => 'Manual',
                 'capacity' => '7 kursi',
@@ -40,7 +40,7 @@
                 'name' => 'Honda Beat',
                 'type' => 'Motor',
                 'category' => 'Matic',
-                'image_url' => 'assets/img/placeholder-motor.svg',
+                'image_url' => 'assets/img/honda-beat.jpeg',
                 'status' => 'rented',
                 'transmission' => 'Matic',
                 'capacity' => '2 orang',
@@ -110,7 +110,8 @@
                     <h2 id="warna-title">Warna</h2>
                     <p class="sg-section__lead">Semua warna ada di <code>css/tokens.css</code>. Kuning
                         <code>--signal</code> dipakai sebagai latar atau aksen, tidak pernah sebagai warna teks di atas
-                        kertas.</p>
+                        kertas.
+                    </p>
                 </header>
 
                 <div class="sg-block">
@@ -382,7 +383,8 @@
                     <h2 id="form-title">Form</h2>
                     <p class="sg-section__lead">Setiap input punya <code>&lt;label&gt;</code> dan tempat error
                         <code>.field__error</code>. Atribut <code>name</code> memakai snake_case, sama dengan nama kolom
-                        database.</p>
+                        database.
+                    </p>
                 </header>
 
                 <div class="sg-block">
@@ -554,7 +556,8 @@
                     <h2 id="kartu-title">Kartu &amp; tiket</h2>
                     <p class="sg-section__lead">Kartu memakai garis tepi 1px, tanpa bayangan.
                         <code>.vehicle-card</code> dipasang bersama <code>.card</code>, jadi tidak perlu menulis style
-                        baru.</p>
+                        baru.
+                    </p>
                 </header>
 
                 <div class="sg-grid sg-grid--3">
@@ -763,12 +766,14 @@
                     <h2 id="pemberitahuan-title">Pemberitahuan</h2>
                     <p class="sg-section__lead"><code>.notice</code> untuk pesan di dalam halaman,
                         <code>.ticket__note</code> untuk pesan status di tiket ringkas. Warna selalu dibarengi ikon dan
-                        judul yang jelas.</p>
+                        judul yang jelas.
+                    </p>
                 </header>
 
                 <div class="sg-block">
                     <h3 class="sg-block__title">Notice: <code>.notice--pending</code>, <code>--ok</code>,
-                        <code>--warn</code></h3>
+                        <code>--warn</code>
+                    </h3>
                     <div class="sg-grid">
                         <div class="notice notice--pending">
                             <svg class="icon notice__icon" viewBox="0 0 24 24" aria-hidden="true">
