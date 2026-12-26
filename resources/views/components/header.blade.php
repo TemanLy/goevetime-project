@@ -51,7 +51,7 @@
             <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>
             {{ auth()->user()->name }}
           </a>
-          <form method="POST" action="{{ url('/logout') }}">
+          <form method="POST" action="{{ route('logout') }}" onsubmit="return confirm('Yakin ingin keluar?')">
             @csrf
             <button class="btn btn--ghost btn--sm" type="submit">Keluar</button>
           </form>

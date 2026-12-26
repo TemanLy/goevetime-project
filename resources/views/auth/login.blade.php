@@ -5,14 +5,17 @@
     {{-- ================================================================ --}}
     {{-- FORM MASUK                                                       --}}
     {{-- ================================================================ --}}
-    @if (session('success'))
-    <div x-data="{ open: true }" x-show="open">
-        <div style="position:fixed; inset:0; z-index:999; background:rgba(0,0,0,.5); display:flex; align-items:center; justify-content:center; padding:16px;">
-            <div role="alertdialog" style="background:#fff; color:#222; border-radius:12px; padding:24px; max-width:320px; text-align:center;">
-                <p>{{ session('success') }}</p>
-                <button type="button" class="btn btn--primary" @click="open = false">OK</button>
-            </div>
-        </div>
+   @if (session('success'))
+    <div x-data="{ open: true }"
+         x-init="setTimeout(() => open = false, 4000)"
+         x-show="open"
+         x-transition
+         role="status"
+         style="position:fixed; bottom:20px; right:20px; z-index:999; max-width:300px;
+                background:#fff; color:#222; border-left:5px solid #2e7d32;
+                border-radius:8px; padding:12px 16px;
+                box-shadow:0 4px 12px rgba(0,0,0,.2);">
+        {{ session('success') }}
     </div>
 @endif
     <section class="auth__card" aria-labelledby="auth-title">
@@ -75,9 +78,6 @@
                 
                 <input class="field__input" type="email" id="email" name="email" autocomplete="username"
                     placeholder="nama@contoh.com" value = "{{ old('email') }}" required autofocus>
-                @error('email')
-                    <p class="field__error" id="email-error">{{ $message }}</p>
-                @enderror
             </div>
 
             <div class="field" x-data="{ show: false }">

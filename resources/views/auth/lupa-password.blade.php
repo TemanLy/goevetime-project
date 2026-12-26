@@ -19,7 +19,7 @@
                 <path d="M5 12l5 5 9-10" />
             </svg>
             <div class="notice__body">
-                <p class="notice__title">Cek email Anda</p>
+                <p class="notice__title">Permintaan Telah di Terima</p>
                 {{-- DATA: session('status') --}}
                 <p>{{ session('status') }}</p>
             </div>
