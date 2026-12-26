@@ -20,11 +20,18 @@ class PasswordResetController extends Controller
             'email.email' => 'Format email tidak valid.',
         ]);
 
-        Password::sendResetLink($request->only('email'));
+        $status = Password::sendResetLink($request->only('email'));
+
+        if ($status === Password::RESET_THROTTLED) {
+            return back()
+                ->withErrors(['email' => 'Tunggu 60 detik sebelum meminta link lagi.'])
+                ->onlyInput('email');
+        }
 
         // Pesan selalu sama, supaya orang lain tidak bisa menebak email yang terdaftar
         return back()->with('status', ' Tautan reset password sudah dikirim. Silakan cek email Anda.');
     }
+
     // Dari halaman "Buat password baru": simpan password
     public function update(Request $request): RedirectResponse
     {
@@ -60,6 +67,6 @@ class PasswordResetController extends Controller
                 ->onlyInput('email');
         }
 
-        return redirect()->route('login')->with('success', 'Password berhasil diubah. Silakan masuk.');
+        return redirect()->route('login')->with('status', 'Password berhasil diubah. Silakan masuk.');
     }
 }

@@ -16,7 +16,7 @@ class RegisterController extends Controller
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
-            'phone' => ['required', 'regex:/^08[0-9]{7,12}$/', 'unique:users,phone'],
+            'phone' => ['required', 'regex:/^08[0-9]{8,11}$/', 'unique:users,phone'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
             'agree_terms' => ['accepted'],],[
@@ -37,8 +37,7 @@ class RegisterController extends Controller
             'password' => $data['password'], 
         ]);
 
-        return redirect()->route('login')->with('success', 'Akun berhasil terdaftar. Silakan masuk.');
+        return redirect()->route('login')->with('status', 'Akun berhasil terdaftar. Silakan masuk.');
 
-        return redirect()->route('home');
     }
 }

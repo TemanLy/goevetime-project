@@ -31,7 +31,7 @@ return new class extends Migration
             $table->string('id_card_image');
             $table->string('driver_license_image')->nullable();
             $table->text('notes')->nullable();
-            $table->timestamp('terms_accepted_at');
+            $table->timestamp('terms_accepted_at')->useCurrent();
 
             // Salinan harga
             $table->unsignedInteger('price_per_day');

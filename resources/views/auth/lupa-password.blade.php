@@ -19,15 +19,14 @@
                 <path d="M5 12l5 5 9-10" />
             </svg>
             <div class="notice__body">
-                <p class="notice__title">Permintaan Telah di Terima</p>
+                <p class="notice__title">Permintaan telah diterima</p>
                 {{-- DATA: session('status') --}}
                 <p>{{ session('status') }}</p>
             </div>
         </div>
         @endif
 
-        {{-- Laravel: action="{{ route('password.email') }}" --}}
-        <form class="auth__form" method="POST" action="{{--{{ route('password.email') }}" --}}{{ route('password.request') }}">
+        <form class="auth__form" method="POST" action="{{ route('password.email') }}">
             @csrf
 
             <div class="field">

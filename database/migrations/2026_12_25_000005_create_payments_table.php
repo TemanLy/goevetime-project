@@ -18,8 +18,8 @@ return new class extends Migration
             $table->string('proof_path');
             $table->string('proof_mime', 50);
             $table->unsignedInteger('proof_size');
-            $table->timestamp('submitted_at');
-            $table->enum('status', ['waiting_verification', 'verified', 'rejected']);
+            $table->timestamp('submitted_at')->useCurrent();
+            $table->enum('status', ['waiting_verification', 'verified', 'rejected'])->default('waiting_verification');
             $table->foreignId('verified_by')->nullable()->constrained('users');
             $table->timestamp('verified_at')->nullable();
             $table->enum('rejection_reason', ['amount_mismatch', 'not_received', 'unreadable', 'other'])->nullable();

@@ -29,7 +29,7 @@
         </div>
         @enderror
         {{-- Nanti diganti: route('password.store') --}}
-        <form class="auth__form" method="POST" action="{{ url('/reset-password') }}">
+        <form class="auth__form" method="POST" action="{{ route('password.store') }}">
             @csrf
             {{-- DATA: $request->route('token') --}}
             <input type="hidden" name="token" value="{{ $token }}">

@@ -2,22 +2,6 @@
 @section('title', 'Masuk')
 @section('description', 'Masuk ke akun Goevetime untuk melihat pesanan, tiket, dan status pembayaran.')
 @section('content')
-    {{-- ================================================================ --}}
-    {{-- FORM MASUK                                                       --}}
-    {{-- ================================================================ --}}
-   @if (session('success'))
-    <div x-data="{ open: true }"
-         x-init="setTimeout(() => open = false, 4000)"
-         x-show="open"
-         x-transition
-         role="status"
-         style="position:fixed; bottom:20px; right:20px; z-index:999; max-width:300px;
-                background:#fff; color:#222; border-left:5px solid #2e7d32;
-                border-radius:8px; padding:12px 16px;
-                box-shadow:0 4px 12px rgba(0,0,0,.2);">
-        {{ session('success') }}
-    </div>
-@endif
     <section class="auth__card" aria-labelledby="auth-title">
         <header class="auth__head">
             <p class="eyebrow">Akun penyewa</p>
