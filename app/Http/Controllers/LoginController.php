@@ -27,7 +27,11 @@ class LoginController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('home'));
+        $defaultUrl = $request->user()->isAdmin()
+            ? route('admin.dashboard')
+            : route('home');
+
+        return redirect()->intended($defaultUrl);
     }
 
     public function destroy(Request $request): RedirectResponse

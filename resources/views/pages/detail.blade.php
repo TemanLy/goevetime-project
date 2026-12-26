@@ -1,6 +1,6 @@
 @extends('layouts.frontend')
 
-@section('title', 'Toyota Avanza 2022')
+@section('title', $vehicle->name)
 @section('description', 'Sewa ' . $vehicle->name . ' di Jambi: ' . strtolower($vehicle->transmission) . ', ' .
     $vehicle->capacity . ' kursi, ' . strtolower($vehicle->fuel_type) . '. Rp ' . number_format($vehicle->price_per_day, 0,
     ',', '.') . ' per hari.')
