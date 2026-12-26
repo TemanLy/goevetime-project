@@ -13,7 +13,7 @@
         $totalBookings = $bookingStats['total'] ?? $user->bookings()->count();
         $activeBookings = $bookingStats['active'] ?? $user->bookings()->where('status', 'active')->count();
         $pendingBookings = $bookingStats['pending'] ?? $user->bookings()->where('status', 'pending')->count();
-        $waNumber = preg_replace('/\D/', '', config('lajur.whatsapp', '6281274001234'));
+        $waNumber = preg_replace('/\D/', '', config('goevetime.whatsapp', '6281274001234'));
     @endphp
 
     <header class="page-head">

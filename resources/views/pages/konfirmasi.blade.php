@@ -1,7 +1,7 @@
 @extends('layouts.frontend')
 
 @section('title', 'Pesanan ' . $booking->code . ' diterima')
-@section('description', 'Tiket booking dan langkah berikutnya untuk pesanan sewa kendaraan di Lajur.')
+@section('description', 'Tiket booking dan langkah berikutnya untuk pesanan sewa kendaraan di Goevetime.')
 
 @push('styles')
     @vite('resources/css/pages/konfirmasi.css')
@@ -12,7 +12,7 @@
         $isWaiting = $booking->payment_status === 'waiting_verification';
         $isPaid = in_array($booking->status, ['paid', 'active', 'done'], true);
         $isHanded = in_array($booking->status, ['active', 'done'], true);
-        $waNumber = preg_replace('/\D/', '', config('lajur.whatsapp', '6281274001234'));
+        $waNumber = preg_replace('/\D/', '', config('goevetime.whatsapp', '6281274001234'));
         $maskedPhone = \Illuminate\Support\Str::mask($booking->phone ?? '', 'x', 4, -4);
         $totalPaid = $booking->total_with_unique_code ?? $booking->total_price;
 
@@ -98,7 +98,7 @@
                 <div class="ticket__body">
                     <div class="ticket__main">
                         <header class="ticket__header">
-                            <p class="eyebrow">Tiket sewa · {{ config('app.name', 'Lajur') }}</p>
+                            <p class="eyebrow">Tiket sewa · {{ config('app.name', 'Goevetime') }}</p>
                             <span class="badge {{ $badgeClass }}">{{ $badgeLabel }}</span>
                         </header>
                         <h3 class="ticket__vehicle">{{ $booking->vehicle->name }}</h3>
@@ -332,19 +332,19 @@
                     <p class="eyebrow">Lokasi ambil</p>
                     <h2 class="card__title">{{ $booking->location->name ?? $booking->pickup_location }}</h2>
                     <address class="confirm__address">
-                        {{ $booking->location->address ?? config('lajur.address') }}<br>
+                        {{ $booking->location->address ?? config('goevetime.address') }}<br>
                         Buka <span class="num">07.00–21.00</span> setiap hari
                     </address>
-                    @if ($booking->location?->map_url)
-                        <a href="{{ $booking->location->map_url }}" rel="noopener" target="_blank">
-                            Buka di Google Maps<span class="visually-hidden"> (tab baru)</span>
+                    @if ($booking->location?->maps_url)
+                        <a href="{{ $booking->location->maps_url }}" rel="noopener" target="_blank">
+                            Buka di Google maps<span class="visually-hidden"> (tab baru)</span>
                         </a>
                     @endif
                 </div>
                 <div class="card__footer confirm__help">
                     <p>Mau ubah jadwal atau batal? Gratis sampai <span class="num">H-1</span>.</p>
                     <a class="btn btn--secondary btn--sm"
-                        href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Halo Lajur, saya mau tanya pesanan ' . $booking->code) }}">
+                        href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Halo Goevetime, saya mau tanya pesanan ' . $booking->code) }}">
                         Chat WhatsApp
                     </a>
                 </div>

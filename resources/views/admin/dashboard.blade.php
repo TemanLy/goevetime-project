@@ -180,7 +180,7 @@
               {{-- DATA: $handover->booking->vehicle->name, plate_number --}}
               <p class="agenda__vehicle">Honda Brio 2023 <span class="num">BH 1688 CE</span></p>
               {{-- DATA: $handover->booking->code, location --}}
-              <p class="agenda__meta"><span class="num">LJR-2611-0035</span> · Kantor Lajur, Telanaipura</p>
+              <p class="agenda__meta"><span class="num">LJR-2611-0035</span> · Kantor Goevetime, Telanaipura</p>
             </div>
           </li>
           <li class="agenda__item">
@@ -191,7 +191,7 @@
                 Ambil
               </p>
               <p class="agenda__vehicle">Daihatsu Sigra 2022 <span class="num">BH 1502 AF</span></p>
-              <p class="agenda__meta"><span class="num">LJR-2611-0047</span> · Kantor Lajur, Telanaipura</p>
+              <p class="agenda__meta"><span class="num">LJR-2611-0047</span> · Kantor Goevetime, Telanaipura</p>
             </div>
           </li>
           <li class="agenda__item">
@@ -213,7 +213,7 @@
                 Ambil
               </p>
               <p class="agenda__vehicle">Toyota Avanza 2022 <span class="num">BH 1234 AB</span></p>
-              <p class="agenda__meta"><span class="num">LJR-2611-0042</span> · Kantor Lajur, Telanaipura · <strong>belum diverifikasi</strong></p>
+              <p class="agenda__meta"><span class="num">LJR-2611-0042</span> · Kantor Goevetime, Telanaipura · <strong>belum diverifikasi</strong></p>
             </div>
           </li>
           <li class="agenda__item">

@@ -1,7 +1,7 @@
 @extends('layouts.frontend')
 
 @section('title', 'Pembayaran')
-@section('description', 'Pilih metode pembayaran dan kirim bukti bayar untuk pesanan sewa kendaraan di Lajur.')
+@section('description', 'Pilih metode pembayaran dan kirim bukti bayar untuk pesanan sewa kendaraan di Goevetime.')
 
 @push('styles')
     @vite('resources/css/pages/checkout.css')
@@ -24,24 +24,24 @@
 
         $badgeLabel = $booking->payment_status === 'rejected' ? 'Pembayaran ditolak' : 'Menunggu bayar';
 
-        $bankAccounts = config('lajur.bank_accounts', [
-            ['code' => 'bca', 'bank' => 'BCA', 'number' => '055 123 4567', 'holder' => 'PT Lajur Sewa Nusantara'],
+        $bankAccounts = config('goevetime.bank_accounts', [
+            ['code' => 'bca', 'bank' => 'BCA', 'number' => '055 123 4567', 'holder' => 'PT Goevetime Sewa Nusantara'],
             [
                 'code' => 'mandiri',
                 'bank' => 'Mandiri',
                 'number' => '110 001 234 5678',
-                'holder' => 'PT Lajur Sewa Nusantara',
+                'holder' => 'PT Goevetime Sewa Nusantara',
             ],
             [
                 'code' => 'bri',
                 'bank' => 'BRI',
                 'number' => '0345 01 000123 30 1',
-                'holder' => 'PT Lajur Sewa Nusantara',
+                'holder' => 'PT Goevetime Sewa Nusantara',
             ],
         ]);
 
-        $ewalletNumber = config('lajur.ewallet_number', '0812 7400 1234');
-        $ewalletHolder = config('lajur.ewallet_holder', 'Lajur Sewa Jambi');
+        $ewalletNumber = config('goevetime.ewallet_number', '0812 7400 1234');
+        $ewalletHolder = config('goevetime.ewallet_holder', 'Goevetime Sewa Jambi');
         $ewalletClean = preg_replace('/\D/', '', $ewalletNumber);
 
         $fallbackImg =
@@ -222,7 +222,7 @@
                             alt="Kode QRIS untuk membayar pesanan {{ $booking->code }}" width="200" height="200">
                         <ol class="pay-info__steps">
                             <li>Buka aplikasi m-banking atau e-wallet, pilih <strong>Bayar / Scan QR</strong>.</li>
-                            <li>Pindai kode di samping. Nama merchant: <strong>Lajur Sewa Jambi</strong>.</li>
+                            <li>Pindai kode di samping. Nama merchant: <strong>Goevetime Sewa Jambi</strong>.</li>
                             <li>Masukkan jumlah <span class="num">Rp {{ $formattedTotal }}</span>, lalu simpan
                                 tangkapan layar bukti bayar.</li>
                         </ol>

@@ -1,7 +1,7 @@
 @extends('layouts.frontend')
 
 @section('title', 'Data Pemesanan')
-@section('description', 'Isi data penyewa, jadwal, dan unggah KTP serta SIM untuk memesan kendaraan di Lajur.')
+@section('description', 'Isi data penyewa, jadwal, dan unggah KTP serta SIM untuk memesan kendaraan di Goevetime.')
 
 @push('styles')
     @vite('resources/css/pages/booking.css')
@@ -17,8 +17,8 @@
 
         $deliveryOption = old('delivery_option', 'pickup');
         $withDriver = (bool) old('with_driver', false);
-        $driverFee = (int) config('lajur.driver_fee', 150000);
-        $deliveryFee = (int) config('lajur.delivery_fee', 50000);
+        $driverFee = (int) config('goevetime.driver_fee', 150000);
+        $deliveryFee = (int) config('goevetime.delivery_fee', 50000);
 
         $duration = max(1, \Carbon\Carbon::parse($pickupDate)->diffInDays(\Carbon\Carbon::parse($returnDate)));
         $rentCost = $vehicle->price_per_day * $duration;

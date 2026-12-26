@@ -77,7 +77,7 @@
                 <span>Petugas tidak pernah meminta password Anda</span>
             </li>
         </ul>
-        {{-- DATA: config('lajur.whatsapp') --}}
+        {{-- DATA: config('goevetime.whatsapp') --}}
         <a class="btn btn--primary btn--block"
             href="https://wa.me/6281274001234?text=Halo%20Goevetime%2C%20saya%20tidak%20bisa%20masuk%20ke%20akun"
             target="_blank" rel="noopener">WhatsApp <span class="num">0812-7400-1234</span><span class="visually-hidden">

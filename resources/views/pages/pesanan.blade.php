@@ -1,7 +1,7 @@
 @extends('layouts.frontend')
 
 @section('title', 'Pesanan Saya')
-@section('description', 'Riwayat dan status pesanan sewa kendaraan Anda di Lajur.')
+@section('description', 'Riwayat dan status pesanan sewa kendaraan Anda di Goevetime.')
 
 @push('styles')
     @vite('resources/css/pages/pesanan.css')
@@ -97,7 +97,7 @@
                     'unreadable' => 'bukti tidak terbaca',
                     'other' => 'lainnya',
                 ];
-                $waNumber = preg_replace('/\D/', '', config('lajur.whatsapp', '6281274001234'));
+                $waNumber = preg_replace('/\D/', '', config('goevetime.whatsapp', '6281274001234'));
             @endphp
 
             @forelse ($bookings as $booking)

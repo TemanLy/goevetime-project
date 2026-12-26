@@ -29,7 +29,7 @@ class PasswordResetController extends Controller
         }
 
         // Pesan selalu sama, supaya orang lain tidak bisa menebak email yang terdaftar
-        return back()->with('status', ' Tautan reset password sudah dikirim. Silakan cek email Anda.');
+        return back()->with('status', 'Tautan reset password sudah dikirim. Silakan cek email Anda.');
     }
 
     // Dari halaman "Buat password baru": simpan password

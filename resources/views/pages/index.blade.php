@@ -48,7 +48,7 @@
                             <select class="field__input" id="pickup_location" name="pickup_location" required>
                                 {{-- LOOP: $locations as $location --}}
                                 {{-- DATA: $location->slug, $location->name --}}
-                                <option value="kantor-telanaipura">Kantor Lajur, Telanaipura</option>
+                                <option value="kantor-telanaipura">Kantor Goevetime, Telanaipura</option>
                                 <option value="bandara-sultan-thaha">Bandara Sultan Thaha</option>
                                 <option value="terminal-alam-barajo">Terminal Alam Barajo</option>
                                 {{-- /LOOP --}}

@@ -8,7 +8,7 @@
   <div class="admin-bar__top">
     <a class="admin-bar__brand" href="{{ url('/admin') }}">
       <span class="plate">
-        <span class="plate__number">{{ config('app.name', 'Lajur') }}</span>
+        <span class="plate__number">{{ config('app.name', 'Goevetime') }}</span>
         <span class="plate__expiry">ADMIN</span>
       </span>
       <span class="visually-hidden">: ringkasan admin</span>

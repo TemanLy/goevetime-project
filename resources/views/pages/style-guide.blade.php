@@ -4,9 +4,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Style Guide — Lajur</title>
+    <title>Style Guide — Goevetime</title>
     <link rel="icon" href="{{ asset('assets/icons/favicon.svg') }}" type="image/svg+xml">
-    <meta name="description" content="Katalog design token dan komponen dasar template Lajur.">
+    <meta name="description" content="Katalog design token dan komponen dasar template Goevetime.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,13 +59,13 @@
             ],
             'pickup_date' => '2026-11-30 09:00',
             'return_date' => '2026-12-03 09:00',
-            'pickup_location' => 'Kantor Lajur, Telanaipura',
+            'pickup_location' => 'Kantor Goevetime, Telanaipura',
             'duration_days' => 3,
             'total_price' => 1050000,
         ];
 
         $locations = [
-            'kantor-telanaipura' => 'Kantor Lajur, Telanaipura',
+            'kantor-telanaipura' => 'Kantor Goevetime, Telanaipura',
             'bandara-sultan-thaha' => 'Bandara Sultan Thaha',
             'terminal-alam-barajo' => 'Terminal Alam Barajo',
         ];
@@ -75,7 +75,7 @@
 
     <header class="sg-header">
         <div class="container sg-header__inner">
-            <p class="sg-header__brand">Lajur</p>
+            <p class="sg-header__brand">Goevetime</p>
             <h1>Style guide</h1>
             <p class="sg-header__lead">Design token dan komponen dasar untuk template sewa mobil &amp; motor. Periksa
                 halaman ini dulu sebelum membuat halaman baru, lalu pakai ulang komponen yang sudah ada.</p>
@@ -240,7 +240,7 @@
                 <div class="type-specimen">
                     <p class="eyebrow">Teks · IBM Plex Sans 400/600 · <code>--font-body</code></p>
                     <p class="type-specimen__sample--body">Harga sudah termasuk asuransi dasar, dan untuk motor sudah
-                        termasuk dua helm. Ambil kendaraan di kantor Lajur, Telanaipura, atau minta diantar ke alamatmu
+                        termasuk dua helm. Ambil kendaraan di kantor Goevetime, Telanaipura, atau minta diantar ke alamatmu
                         dengan biaya tambahan <strong>Rp 50.000</strong>.</p>
                 </div>
                 <div class="type-specimen">
@@ -257,7 +257,7 @@
                         </div>
                         <div class="type-scale__item">
                             <p class="eyebrow">h2 / .h2 · 28 → 36px</p>
-                            <p class="h2">Cara sewa di Lajur</p>
+                            <p class="h2">Cara sewa di Goevetime</p>
                         </div>
                         <div class="type-scale__item">
                             <p class="eyebrow">h3 / .h3 · 22px</p>
@@ -669,7 +669,7 @@
                         <div class="ticket__body">
                             <div class="ticket__main">
                                 <header class="ticket__header">
-                                    <p class="eyebrow">Tiket sewa · Lajur</p>
+                                    <p class="eyebrow">Tiket sewa · Goevetime</p>
                                     <span class="badge badge--{{ $booking->status }}">{{ $statusLabel }}</span>
                                 </header>
                                 <h3 class="ticket__vehicle">{{ $booking->vehicle->name }}</h3>
@@ -871,7 +871,7 @@
 
     <footer class="sg-footer">
         <div class="container">
-            <p>Lajur · Style guide template.</p>
+            <p>Goevetime · Style guide template.</p>
         </div>
     </footer>
 </body>

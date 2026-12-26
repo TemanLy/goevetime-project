@@ -4,7 +4,7 @@
   <div class="container site-footer__inner">
     <div class="site-footer__brand">
       <span class="plate">
-        <span class="plate__number">{{ config('app.name', 'Lajur') }}</span>
+        <span class="plate__number">{{ config('app.name', 'Goevetime') }}</span>
         <span class="plate__expiry">SEWA · JBI</span>
       </span>
       <p>Sewa mobil dan motor harian di Kota Jambi. Lepas kunci atau dengan sopir.</p>
@@ -15,7 +15,7 @@
       <address class="site-footer__list">
         <span>Jl. Kapten Pattimura No. 12, Telanaipura, Kota Jambi 36124</span>
         <a href="https://wa.me/6281274001234">WhatsApp <span class="num">0812-7400-1234</span></a>
-        <a href="mailto:halo@lajur.example">halo@lajur.example</a>
+        <a href="mailto:halo@goevetime.example">halo@goevetime.example</a>
       </address>
     </section>
 
@@ -38,7 +38,7 @@
   </div>
 
   <div class="container site-footer__bottom">
-    <p class="num">© {{ date('Y') }} {{ config('app.name', 'Lajur') }}</p>
+    <p class="num">© {{ date('Y') }} {{ config('app.name', 'Goevetime') }}</p>
     <p>Harga dapat berubah saat musim libur. Harga final tampil di halaman pembayaran.</p>
   </div>
 </footer>

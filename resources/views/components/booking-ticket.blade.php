@@ -5,7 +5,7 @@
   <div class="ticket__body">
     <div class="ticket__main">
       <header class="ticket__header">
-        <p class="eyebrow">Tiket sewa · Lajur</p>
+        <p class="eyebrow">Tiket sewa · Goevetime</p>
         {{-- DATA: $booking->status (class: badge--pending / --paid / --active / --done / --cancelled) --}}
         <span class="badge badge--paid">Dibayar</span>
       </header>
@@ -30,7 +30,7 @@
         <div class="ticket__item">
           <dt class="eyebrow">Lokasi</dt>
           {{-- DATA: $booking->pickup_location --}}
-          <dd class="ticket__value">Kantor Lajur, Telanaipura</dd>
+          <dd class="ticket__value">Kantor Goevetime, Telanaipura</dd>
         </div>
         <div class="ticket__item">
           <dt class="eyebrow">Durasi</dt>

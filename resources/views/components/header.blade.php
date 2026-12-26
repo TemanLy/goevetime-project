@@ -6,7 +6,7 @@
   <div class="container site-header__inner">
     <a class="site-header__brand" href="{{ url('/') }}">
       <span class="plate">
-        <span class="plate__number">{{ config('app.name', 'Lajur') }}</span>
+        <span class="plate__number">{{ config('app.name', 'Goevetime') }}</span>
         <span class="plate__expiry">SEWA · JBI</span>
       </span>
       <span class="visually-hidden">: beranda</span>

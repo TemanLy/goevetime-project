@@ -28,7 +28,7 @@
         <div class="admin-head__actions">
             {{-- DATA: $booking->phone (format wa.me/62...) --}}
             <a class="btn btn--secondary btn--sm"
-                href="https://wa.me/6281366024471?text=Halo%20Kak%20Dewi%2C%20kami%20dari%20Lajur%20soal%20pesanan%20LJR-2611-0047"
+                href="https://wa.me/6281366024471?text=Halo%20Kak%20Dewi%2C%20kami%20dari%20Goevetime%20soal%20pesanan%20LJR-2611-0047"
                 target="_blank" rel="noopener">
                 <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.3z" />
@@ -89,7 +89,7 @@
                     <div class="order-facts__item">
                         <dt class="eyebrow">Serah terima</dt>
                         {{-- DATA: $booking->delivery_option: pickup = Ambil sendiri di $booking->location->name, delivery = Diantar --}}
-                        <dd>Ambil sendiri<span class="order-facts__sub">Kantor Lajur, Telanaipura</span></dd>
+                        <dd>Ambil sendiri<span class="order-facts__sub">Kantor Goevetime, Telanaipura</span></dd>
                     </div>
                     <div class="order-facts__item">
                         <dt class="eyebrow">Sopir</dt>
@@ -204,7 +204,7 @@
                     <h2 class="admin-panel__title" id="handover-title">Serah terima</h2>
                     {{-- DATA: $booking->pickup_date, pickup_time, location --}}
                     <p class="admin-panel__note">Dijadwalkan <span class="num">Min, 29 Nov · 17.00</span> di Kantor
-                        Lajur, Telanaipura</p>
+                        Goevetime, Telanaipura</p>
                 </header>
 
                 {{-- Laravel: action="{{ route('admin.bookings.status', $booking) }}"
@@ -352,7 +352,7 @@
                     <li class="timeline__item timeline__item--next">
                         <p class="timeline__time num">Min, 29 Nov · 17.00</p>
                         <p class="timeline__title">Serah terima <span class="timeline__tag">berikutnya</span></p>
-                        <p class="timeline__meta">Kantor Lajur, Telanaipura</p>
+                        <p class="timeline__meta">Kantor Goevetime, Telanaipura</p>
                     </li>
                     <li class="timeline__item">
                         <p class="timeline__time num">Sel, 1 Des · 17.00</p>
