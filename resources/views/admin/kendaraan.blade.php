@@ -112,7 +112,7 @@
                         <td>
                             <div class="unit">
                                 {{-- DATA: $vehicle->image_url (alt kosong: nama sudah tertulis di sebelahnya) --}}
-                                <img class="unit__image" src="{{ asset('assets/img/toyota-avanza-2022.svg') }}"
+                                <img class="unit__image" src="{{ asset('assets/img/toyota-avanza-2022.jpeg') }}"
                                     alt="" width="64" height="40" loading="lazy">
                                 <div>
                                     {{-- DATA: $vehicle->name --}}
