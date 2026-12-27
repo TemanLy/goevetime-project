@@ -9,7 +9,7 @@ use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index(): View
+        public function index(): View
     {
         $pendingVerificationCount = Booking::query()
             ->where('status', 'pending')
@@ -19,30 +19,50 @@ class DashboardController extends Controller
         $today = now()->toDateString();
         $tomorrow = now()->addDay()->toDateString();
 
-        $upcoming24hCount = Booking::query()
+        $upcomingBookings = Booking::query()
+            ->with(['vehicle', 'location'])
             ->whereIn('status', ['paid', 'active'])
             ->where(function ($q) use ($today, $tomorrow) {
                 $q->whereBetween('pickup_date', [$today, $tomorrow])
                     ->orWhereBetween('return_date', [$today, $tomorrow]);
             })
-            ->count();
+            ->orderBy('pickup_date')
+            ->orderBy('pickup_time')
+            ->take(6)
+            ->get();
 
-        $fleetRaw = Vehicle::query()
-            ->selectRaw('status, COUNT(*) as total')
-            ->groupBy('status')
-            ->pluck('total', 'status');
+        $upcoming24hCount = $upcomingBookings->count();
+
+        $allVehicles = Vehicle::query()->get(['type', 'status', 'name', 'plate_number', 'service_note']);
 
         $fleetCounts = [
-            'total' => $fleetRaw->sum(),
-            'available' => $fleetRaw['available'] ?? 0,
-            'rented' => $fleetRaw['rented'] ?? 0,
-            'service' => $fleetRaw['service'] ?? 0,
+            'total' => $allVehicles->count(),
+            'available' => $allVehicles->where('status', 'available')->count(),
+            'rented' => $allVehicles->where('status', 'rented')->count(),
+            'service' => $allVehicles->where('status', 'service')->count(),
         ];
 
-        $monthlyRevenue = (int) Booking::query()
+        $fleetByType = collect(['mobil' => 'Mobil', 'motor' => 'Motor'])->map(function ($label, $type) use ($allVehicles) {
+            $group = $allVehicles->where('type', $type);
+            $total = $group->count();
+
+            return [
+                'label' => $label,
+                'total' => $total,
+                'available' => $group->where('status', 'available')->count(),
+                'rented' => $group->where('status', 'rented')->count(),
+                'service' => $group->where('status', 'service')->count(),
+            ];
+        });
+
+        $serviceVehicles = $allVehicles->where('status', 'service')->values();
+
+        $monthlyQuery = Booking::query()
             ->whereIn('status', ['paid', 'active', 'done'])
-            ->whereBetween('created_at', [now()->startOfMonth(), now()->endOfMonth()])
-            ->sum('total_price');
+            ->whereBetween('created_at', [now()->startOfMonth(), now()->endOfMonth()]);
+
+        $monthlyRevenue = (int) (clone $monthlyQuery)->sum('total_price');
+        $monthlyOrderCount = (clone $monthlyQuery)->count();
 
         $recentBookings = Booking::query()
             ->with(['vehicle', 'user', 'payment'])
@@ -53,8 +73,12 @@ class DashboardController extends Controller
         return view('admin.dashboard', compact(
             'pendingVerificationCount',
             'upcoming24hCount',
+            'upcomingBookings',
             'fleetCounts',
+            'fleetByType',
+            'serviceVehicles',
             'monthlyRevenue',
+            'monthlyOrderCount',
             'recentBookings',
         ));
     }
