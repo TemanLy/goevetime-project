@@ -50,7 +50,17 @@ class VehicleController extends Controller
             ? Vehicle::with('images')->find($request->input('edit'))
             : null;
 
-        return view('admin.kendaraan', compact('vehicles', 'statusCounts', 'editingVehicle'));
+        $rawTypeCounts = Vehicle::query()
+            ->selectRaw('type, COUNT(*) as total')
+            ->groupBy('type')
+            ->pluck('total', 'type');
+
+        $typeCounts = [
+            'mobil' => $rawTypeCounts['mobil'] ?? 0,
+            'motor' => $rawTypeCounts['motor'] ?? 0,
+        ];
+
+        return view('admin.kendaraan', compact('vehicles', 'statusCounts', 'typeCounts', 'editingVehicle'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -164,7 +174,7 @@ class VehicleController extends Controller
         ]);
 
         unset($validated['images']);
-        $validated['is_published'] = $request->boolean('is_published', true);
+        $validated['is_published'] = $request->boolean('is_published');
         if ($validated['status'] !== 'service') {
             $validated['service_note'] = null;
         }

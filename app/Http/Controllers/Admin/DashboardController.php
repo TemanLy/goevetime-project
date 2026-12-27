@@ -9,7 +9,7 @@ use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-        public function index(): View
+    public function index(): View
     {
         $pendingVerificationCount = Booking::query()
             ->where('status', 'pending')

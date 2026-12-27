@@ -70,7 +70,12 @@ class BookingController extends Controller
 
         $bookings = $query->paginate(10);
 
-        return view('admin.pesanan', compact('pendingVerifications', 'bookings', 'statusCounts'));
+        $monthlyBookingCount = Booking::query()
+            ->whereYear('created_at', now()->year)
+            ->whereMonth('created_at', now()->month)
+            ->count();
+
+        return view('admin.pesanan', compact('pendingVerifications', 'bookings', 'statusCounts','monthlyBookingCount'));
     }
 
     public function show(Booking $booking): View
