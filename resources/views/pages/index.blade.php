@@ -25,7 +25,7 @@
 
             {{-- Pencarian memakai GET supaya hasilnya bisa dibagikan lewat URL --}}
             {{-- Laravel: action="{{ route('vehicles.index') }}", value dari request() / old() --}}
-            <form class="search-panel" method="GET" action="{{ '/katalog' }}" x-data="{ pickup: '2026-11-30', ret: '2026-12-03', get days() { const d = (new Date(this.ret) - new Date(this.pickup)) / 86400000; return d > 0 ? d : 0 } }">
+            <form class="search-panel" method="GET" action="{{ route('vehicles.index') }}" x-data="{ pickup: '{{ now()->toDateString() }}', ret: '{{ now()->addDays(3)->toDateString() }}', get days() { const d = (new Date(this.ret) - new Date(this.pickup)) / 86400000; return d > 0 ? d : 0 } }">
                 <div class="search-panel__head">
                     <h2 class="search-panel__title">Cari kendaraan</h2>
                     <p class="eyebrow">Langkah 1 dari 4</p>
@@ -46,12 +46,11 @@
                         <label class="field__label" for="pickup_location">Lokasi ambil</label>
                         <div class="field__select">
                             <select class="field__input" id="pickup_location" name="pickup_location" required>
-                                {{-- LOOP: $locations as $location --}}
-                                {{-- DATA: $location->slug, $location->name --}}
-                                <option value="kantor-telanaipura">Kantor Goevetime, Telanaipura</option>
-                                <option value="bandara-sultan-thaha">Bandara Sultan Thaha</option>
-                                <option value="terminal-alam-barajo">Terminal Alam Barajo</option>
-                                {{-- /LOOP --}}
+                                @foreach ($locations as $location)
+                                    <option value="{{ $location->slug }}" @selected(old('pickup_location') === $location->slug)>
+                                        {{ $location->name }}
+                                    </option>
+                                @endforeach
                             </select>
                         </div>
                         @error('pickup_location')
@@ -62,8 +61,8 @@
                     <div class="field">
                         <label class="field__label" for="pickup_date">Tanggal ambil</label>
                         {{-- DATA: min = now()->toDateString() --}}
-                        <input class="field__input" type="date" id="pickup_date" name="pickup_date" min="2026-11-29"
-                            value="2026-11-30" x-model="pickup" required>
+                        <input class="field__input" type="date" id="pickup_date" name="pickup_date"
+                            min="{{ now()->toDateString() }}" value="{{ now()->toDateString() }}" x-model="pickup" required>
                         @error('pickup_date')
                             <p class="field__error">{{ $message }}</p>
                         @enderror
@@ -71,8 +70,9 @@
 
                     <div class="field">
                         <label class="field__label" for="return_date">Tanggal kembali</label>
-                        <input class="field__input" type="date" id="return_date" name="return_date" min="2026-11-30"
-                            value="2026-12-03" x-model="ret" :min="pickup" required>
+                        <input class="field__input" type="date" id="return_date" name="return_date"
+                            min="{{ now()->toDateString() }}" value="{{ now()->addDays(3)->toDateString() }}"
+                            x-model="ret" :min="pickup" required>
                         @error('return_date')
                             <p class="field__error">{{ $message }}</p>
                         @enderror
@@ -106,12 +106,18 @@
                     <div class="board__item">
                         <dt>Mobil</dt>
                         {{-- DATA: $stats->cars_available --}}
-                        <dd class="board__value num">12</dd>
+                        <dd class="board__value num">
+                            <p class="eyebrow"><span class="num">{{ $categoryCounts['mobil'] ?? 0 }}</span> unit siap
+                            </p>
+                        </dd>
                     </div>
                     <div class="board__item">
                         <dt>Motor</dt>
                         {{-- DATA: $stats->motorcycles_available --}}
-                        <dd class="board__value num">27</dd>
+                        <dd class="board__value num">
+                            <p class="eyebrow"><span class="num">{{ $categoryCounts['motor'] ?? 0 }}</span> unit siap
+                            </p>
+                        </dd>
                     </div>
                     <div class="board__item">
                         <dt>Titik ambil</dt>
@@ -145,7 +151,7 @@
                     </div>
                     <div class="card__body">
                         {{-- DATA: $category->available_count --}}
-                        <p class="eyebrow"><span class="num">12</span> unit siap</p>
+                        <p class="eyebrow"><span class="num">{{ $categoryCounts['mobil'] ?? 0 }}</span> unit siap</p>
                         <h3 class="card__title category-card__title">Mobil</h3>
                         <p>MPV, city car, dan SUV. Cocok untuk keluarga, perjalanan dinas, atau ke luar kota sampai
                             Muara Bungo dan Kerinci.</p>
@@ -173,7 +179,7 @@
                             alt="Ilustrasi motor" width="320" height="200" loading="lazy">
                     </div>
                     <div class="card__body">
-                        <p class="eyebrow"><span class="num">27</span> unit siap</p>
+                        <p class="eyebrow"><span class="num">{{ $categoryCounts['motor'] ?? 0 }}</span> unit siap</p>
                         <h3 class="card__title category-card__title">Motor</h3>
                         <p>Skuter matic untuk keliling kota. Helm dua buah dan jas hujan sudah termasuk di setiap sewa.
                         </p>
@@ -216,335 +222,66 @@
             </header>
 
             <div class="vehicle-grid">
-                {{-- LOOP: $popularVehicles as $vehicle --}}
-                {{-- PARTIAL: partials/vehicle-card.html --}}
-                <article class="card vehicle-card">
-                    <div class="card__media">
-                        {{-- DATA: $vehicle->image_url, $vehicle->name --}}
-                        <img class="vehicle-card__image" src="{{ asset('assets/img/toyota-avanza-2022.jpeg') }}"
-                            alt="Toyota Avanza 2022" width="320" height="200" loading="lazy">
-                        {{-- DATA: $vehicle->status --}}
-                        <span class="badge badge--available vehicle-card__status">Tersedia</span>
-                    </div>
-                    <div class="card__body">
-                        {{-- DATA: $vehicle->type, $vehicle->category --}}
-                        <p class="eyebrow">Mobil · MPV</p>
-                        <h3 class="card__title vehicle-card__name">
-                            {{-- DATA: route('vehicles.show', $vehicle), $vehicle->name --}}
-                            <a href="{{ url('/kendaraan/1') }}">Toyota Avanza 2022</a>
-                        </h3>
-                        <ul class="vehicle-card__specs" role="list">
-                            <li class="vehicle-card__spec">
-                                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="6" cy="5" r="1.5" />
-                                    <circle cx="12" cy="5" r="1.5" />
-                                    <circle cx="18" cy="5" r="1.5" />
-                                    <circle cx="6" cy="19" r="1.5" />
-                                    <circle cx="12" cy="19" r="1.5" />
-                                    <path d="M6 6.5v11M12 6.5v11M18 6.5V12H6" />
-                                </svg>
-                                <span class="visually-hidden">Transmisi:</span>
-                                {{-- DATA: $vehicle->transmission --}}
-                                Manual
-                            </li>
-                            <li class="vehicle-card__spec">
-                                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="9" cy="8" r="3" />
-                                    <path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6" />
-                                    <path d="M16 5.5a3 3 0 0 1 0 5M18 13.5c1.8.8 3 2.8 3 5.5" />
-                                </svg>
-                                <span class="visually-hidden">Kapasitas:</span>
-                                {{-- DATA: $vehicle->capacity --}}
-                                7 kursi
-                            </li>
-                            <li class="vehicle-card__spec">
-                                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path
-                                        d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3 20h13M5 10h9M14 8l3 2v7a1.5 1.5 0 0 0 3 0V8l-3-3" />
-                                </svg>
-                                <span class="visually-hidden">Bahan bakar:</span>
-                                {{-- DATA: $vehicle->fuel_type --}}
-                                Bensin
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="card__footer">
-                        <p class="vehicle-card__price">
-                            {{-- DATA: $vehicle->price_per_day (format Rupiah) --}}
-                            <span class="vehicle-card__amount num">Rp 350.000</span>
-                            <span class="vehicle-card__unit">/hari</span>
-                        </p>
-                        <a class="btn btn--primary btn--sm" href="{{ url('/kendaraan/1') }}">Sewa</a>
-                    </div>
-                </article>
-                {{-- /PARTIAL --}}
-
-                {{-- PARTIAL: partials/vehicle-card.html --}}
-                <article class="card vehicle-card">
-                    <div class="card__media">
-                        <img class="vehicle-card__image" src="{{ asset('assets/img/honda-brio.jpeg') }}"
-                            alt="Honda Brio 2023" width="320" height="200" loading="lazy">
-                        <span class="badge badge--available vehicle-card__status">Tersedia</span>
-                    </div>
-                    <div class="card__body">
-                        <p class="eyebrow">Mobil · City car</p>
-                        <h3 class="card__title vehicle-card__name"><a href="{{ url('/kendaraan/1') }}">Honda Brio
-                                2023</a></h3>
-                        <ul class="vehicle-card__specs" role="list">
-                            <li class="vehicle-card__spec">
-                                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="6" cy="5" r="1.5" />
-                                    <circle cx="12" cy="5" r="1.5" />
-                                    <circle cx="18" cy="5" r="1.5" />
-                                    <circle cx="6" cy="19" r="1.5" />
-                                    <circle cx="12" cy="19" r="1.5" />
-                                    <path d="M6 6.5v11M12 6.5v11M18 6.5V12H6" />
-                                </svg>
-                                <span class="visually-hidden">Transmisi:</span>
-                                Matic
-                            </li>
-                            <li class="vehicle-card__spec">
-                                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="9" cy="8" r="3" />
-                                    <path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6" />
-                                    <path d="M16 5.5a3 3 0 0 1 0 5M18 13.5c1.8.8 3 2.8 3 5.5" />
-                                </svg>
-                                <span class="visually-hidden">Kapasitas:</span>
-                                5 kursi
-                            </li>
-                            <li class="vehicle-card__spec">
-                                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path
-                                        d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3 20h13M5 10h9M14 8l3 2v7a1.5 1.5 0 0 0 3 0V8l-3-3" />
-                                </svg>
-                                <span class="visually-hidden">Bahan bakar:</span>
-                                Bensin
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="card__footer">
-                        <p class="vehicle-card__price">
-                            <span class="vehicle-card__amount num">Rp 300.000</span>
-                            <span class="vehicle-card__unit">/hari</span>
-                        </p>
-                        <a class="btn btn--primary btn--sm" href="{{ url('/kendaraan/1') }}">Sewa</a>
-                    </div>
-                </article>
-                {{-- /PARTIAL --}}
-
-                {{-- PARTIAL: partials/vehicle-card.html (keadaan: sedang disewa) --}}
-                <article class="card vehicle-card vehicle-card--unavailable">
-                    <div class="card__media">
-                        <img class="vehicle-card__image" src="{{ asset('assets/img/innova-reborn.jpeg') }}"
-                            alt="Toyota Innova Reborn 2021" width="320" height="200" loading="lazy">
-                        <span class="badge badge--rented vehicle-card__status">Disewa</span>
-                    </div>
-                    <div class="card__body">
-                        <p class="eyebrow">Mobil · MPV</p>
-                        <h3 class="card__title vehicle-card__name"><a href="{{ url('/kendaraan/1') }}">Toyota Innova
-                                Reborn 2021</a>
-                        </h3>
-                        <ul class="vehicle-card__specs" role="list">
-                            <li class="vehicle-card__spec">
-                                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="6" cy="5" r="1.5" />
-                                    <circle cx="12" cy="5" r="1.5" />
-                                    <circle cx="18" cy="5" r="1.5" />
-                                    <circle cx="6" cy="19" r="1.5" />
-                                    <circle cx="12" cy="19" r="1.5" />
-                                    <path d="M6 6.5v11M12 6.5v11M18 6.5V12H6" />
-                                </svg>
-                                <span class="visually-hidden">Transmisi:</span>
-                                Matic
-                            </li>
-                            <li class="vehicle-card__spec">
-                                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="9" cy="8" r="3" />
-                                    <path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6" />
-                                    <path d="M16 5.5a3 3 0 0 1 0 5M18 13.5c1.8.8 3 2.8 3 5.5" />
-                                </svg>
-                                <span class="visually-hidden">Kapasitas:</span>
-                                7 kursi
-                            </li>
-                            <li class="vehicle-card__spec">
-                                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path
-                                        d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3 20h13M5 10h9M14 8l3 2v7a1.5 1.5 0 0 0 3 0V8l-3-3" />
-                                </svg>
-                                <span class="visually-hidden">Bahan bakar:</span>
-                                Solar
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="card__footer">
-                        <p class="vehicle-card__price">
-                            <span class="vehicle-card__amount num">Rp 550.000</span>
-                            <span class="vehicle-card__unit">/hari</span>
-                        </p>
-                        <a class="btn btn--secondary btn--sm" href="{{ url('/kendaraan/1') }}">Lihat jadwal</a>
-                    </div>
-                </article>
-                {{-- /PARTIAL --}}
-
-                {{-- PARTIAL: partials/vehicle-card.html --}}
-                <article class="card vehicle-card">
-                    <div class="card__media">
-                        <img class="vehicle-card__image" src="{{ asset('assets/img/honda-beat.jpeg') }}"
-                            alt="Honda Beat 2023" width="320" height="200" loading="lazy">
-                        <span class="badge badge--available vehicle-card__status">Tersedia</span>
-                    </div>
-                    <div class="card__body">
-                        <p class="eyebrow">Motor · Skuter matic</p>
-                        <h3 class="card__title vehicle-card__name"><a href="{{ url('/kendaraan/1') }}">Honda Beat
-                                2023</a></h3>
-                        <ul class="vehicle-card__specs" role="list">
-                            <li class="vehicle-card__spec">
-                                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="6" cy="5" r="1.5" />
-                                    <circle cx="12" cy="5" r="1.5" />
-                                    <circle cx="18" cy="5" r="1.5" />
-                                    <circle cx="6" cy="19" r="1.5" />
-                                    <circle cx="12" cy="19" r="1.5" />
-                                    <path d="M6 6.5v11M12 6.5v11M18 6.5V12H6" />
-                                </svg>
-                                <span class="visually-hidden">Transmisi:</span>
-                                Matic
-                            </li>
-                            <li class="vehicle-card__spec">
-                                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="9" cy="8" r="3" />
-                                    <path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6" />
-                                    <path d="M16 5.5a3 3 0 0 1 0 5M18 13.5c1.8.8 3 2.8 3 5.5" />
-                                </svg>
-                                <span class="visually-hidden">Kapasitas:</span>
-                                2 orang
-                            </li>
-                            <li class="vehicle-card__spec">
-                                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path
-                                        d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3 20h13M5 10h9M14 8l3 2v7a1.5 1.5 0 0 0 3 0V8l-3-3" />
-                                </svg>
-                                <span class="visually-hidden">Bahan bakar:</span>
-                                Bensin
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="card__footer">
-                        <p class="vehicle-card__price">
-                            <span class="vehicle-card__amount num">Rp 75.000</span>
-                            <span class="vehicle-card__unit">/hari</span>
-                        </p>
-                        <a class="btn btn--primary btn--sm" href="{{ url('/kendaraan/1') }}">Sewa</a>
-                    </div>
-                </article>
-                {{-- /PARTIAL --}}
-
-                {{-- PARTIAL: partials/vehicle-card.html --}}
-                <article class="card vehicle-card">
-                    <div class="card__media">
-                        <img class="vehicle-card__image" src="{{ asset('assets/img/yamaha-nmax.jpeg') }}"
-                            alt="Yamaha NMAX 2023" width="320" height="200" loading="lazy">
-                        <span class="badge badge--available vehicle-card__status">Tersedia</span>
-                    </div>
-                    <div class="card__body">
-                        <p class="eyebrow">Motor · Skuter matic</p>
-                        <h3 class="card__title vehicle-card__name"><a href="{{ url('/kendaraan/1') }}">Yamaha NMAX
-                                2023</a></h3>
-                        <ul class="vehicle-card__specs" role="list">
-                            <li class="vehicle-card__spec">
-                                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="6" cy="5" r="1.5" />
-                                    <circle cx="12" cy="5" r="1.5" />
-                                    <circle cx="18" cy="5" r="1.5" />
-                                    <circle cx="6" cy="19" r="1.5" />
-                                    <circle cx="12" cy="19" r="1.5" />
-                                    <path d="M6 6.5v11M12 6.5v11M18 6.5V12H6" />
-                                </svg>
-                                <span class="visually-hidden">Transmisi:</span>
-                                Matic
-                            </li>
-                            <li class="vehicle-card__spec">
-                                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="9" cy="8" r="3" />
-                                    <path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6" />
-                                    <path d="M16 5.5a3 3 0 0 1 0 5M18 13.5c1.8.8 3 2.8 3 5.5" />
-                                </svg>
-                                <span class="visually-hidden">Kapasitas:</span>
-                                2 orang
-                            </li>
-                            <li class="vehicle-card__spec">
-                                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path
-                                        d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3 20h13M5 10h9M14 8l3 2v7a1.5 1.5 0 0 0 3 0V8l-3-3" />
-                                </svg>
-                                <span class="visually-hidden">Bahan bakar:</span>
-                                Bensin
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="card__footer">
-                        <p class="vehicle-card__price">
-                            <span class="vehicle-card__amount num">Rp 125.000</span>
-                            <span class="vehicle-card__unit">/hari</span>
-                        </p>
-                        <a class="btn btn--primary btn--sm" href="{{ url('/kendaraan/1') }}">Sewa</a>
-                    </div>
-                </article>
-                {{-- /PARTIAL --}}
-
-                {{-- PARTIAL: partials/vehicle-card.html --}}
-                <article class="card vehicle-card">
-                    <div class="card__media">
-                        <img class="vehicle-card__image" src="{{ asset('assets/img/honda-vario.jpeg') }}"
-                            alt="Honda Vario 160 2024" width="320" height="200" loading="lazy">
-                        <span class="badge badge--available vehicle-card__status">Tersedia</span>
-                    </div>
-                    <div class="card__body">
-                        <p class="eyebrow">Motor · Skuter matic</p>
-                        <h3 class="card__title vehicle-card__name"><a href="{{ url('/kendaraan/1') }}">Honda Vario 160
-                                2024</a></h3>
-                        <ul class="vehicle-card__specs" role="list">
-                            <li class="vehicle-card__spec">
-                                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="6" cy="5" r="1.5" />
-                                    <circle cx="12" cy="5" r="1.5" />
-                                    <circle cx="18" cy="5" r="1.5" />
-                                    <circle cx="6" cy="19" r="1.5" />
-                                    <circle cx="12" cy="19" r="1.5" />
-                                    <path d="M6 6.5v11M12 6.5v11M18 6.5V12H6" />
-                                </svg>
-                                <span class="visually-hidden">Transmisi:</span>
-                                Matic
-                            </li>
-                            <li class="vehicle-card__spec">
-                                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="9" cy="8" r="3" />
-                                    <path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6" />
-                                    <path d="M16 5.5a3 3 0 0 1 0 5M18 13.5c1.8.8 3 2.8 3 5.5" />
-                                </svg>
-                                <span class="visually-hidden">Kapasitas:</span>
-                                2 orang
-                            </li>
-                            <li class="vehicle-card__spec">
-                                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path
-                                        d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3 20h13M5 10h9M14 8l3 2v7a1.5 1.5 0 0 0 3 0V8l-3-3" />
-                                </svg>
-                                <span class="visually-hidden">Bahan bakar:</span>
-                                Bensin
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="card__footer">
-                        <p class="vehicle-card__price">
-                            <span class="vehicle-card__amount num">Rp 100.000</span>
-                            <span class="vehicle-card__unit">/hari</span>
-                        </p>
-                        <a class="btn btn--primary btn--sm" href="{{ url('/kendaraan/1') }}">Sewa</a>
-                    </div>
-                </article>
-                {{-- /PARTIAL --}}
-                {{-- /LOOP --}}
+                @foreach ($popularVehicles as $vehicle)
+                    <article
+                        class="card vehicle-card {{ $vehicle->status !== 'available' ? 'vehicle-card--unavailable' : '' }}">
+                        <div class="card__media">
+                            <img class="vehicle-card__image" src="{{ $vehicle->image_url }}" alt="{{ $vehicle->name }}"
+                                width="320" height="200" loading="lazy">
+                            <span class="badge badge--{{ $vehicle->status }} vehicle-card__status">
+                                {{ $vehicle->status_label }}
+                            </span>
+                        </div>
+                        <div class="card__body">
+                            <p class="eyebrow">{{ ucfirst($vehicle->type) }} · {{ strtoupper($vehicle->category) }}</p>
+                            <h3 class="card__title vehicle-card__name">
+                                <a href="{{ route('vehicles.show', $vehicle) }}">{{ $vehicle->name }}</a>
+                            </h3>
+                            <ul class="vehicle-card__specs" role="list">
+                                <li class="vehicle-card__spec">
+                                    <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                                        <circle cx="6" cy="5" r="1.5" />
+                                        <circle cx="12" cy="5" r="1.5" />
+                                        <circle cx="18" cy="5" r="1.5" />
+                                        <circle cx="6" cy="19" r="1.5" />
+                                        <circle cx="12" cy="19" r="1.5" />
+                                        <path d="M6 6.5v11M12 6.5v11M18 6.5V12H6" />
+                                    </svg>
+                                    <span class="visually-hidden">Transmisi:</span>
+                                    {{ ucfirst($vehicle->transmission) }}
+                                </li>
+                                <li class="vehicle-card__spec">
+                                    <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                                        <circle cx="9" cy="8" r="3" />
+                                        <path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+                                        <path d="M16 5.5a3 3 0 0 1 0 5M18 13.5c1.8.8 3 2.8 3 5.5" />
+                                    </svg>
+                                    <span class="visually-hidden">Kapasitas:</span>
+                                    {{ $vehicle->capacity }} {{ $vehicle->type === 'motor' ? 'orang' : 'kursi' }}
+                                </li>
+                                <li class="vehicle-card__spec">
+                                    <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3 20h13M5 10h9M14 8l3 2v7a1.5 1.5 0 0 0 3 0V8l-3-3" />
+                                    </svg>
+                                    <span class="visually-hidden">Bahan bakar:</span>
+                                    {{ ucfirst($vehicle->fuel_type) }}
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="card__footer">
+                            <p class="vehicle-card__price">
+                                <span class="vehicle-card__amount num">Rp
+                                    {{ number_format($vehicle->price_per_day, 0, ',', '.') }}</span>
+                                <span class="vehicle-card__unit">/hari</span>
+                            </p>
+                            <a class="btn {{ $vehicle->status === 'available' ? 'btn--primary' : 'btn--secondary' }} btn--sm"
+                                href="{{ route('vehicles.show', $vehicle) }}">
+                                {{ $vehicle->status === 'available' ? 'Sewa' : 'Lihat jadwal' }}
+                            </a>
+                        </div>
+                    </article>
+                @endforeach
             </div>
         </div>
     </section>
