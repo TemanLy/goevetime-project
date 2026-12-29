@@ -74,7 +74,7 @@
                 @endif
                 <label class="visually-hidden" for="q">Cari kode booking</label>
                 <input class="field__input orders__search-input num" type="search" id="q" name="q"
-                    value="{{ request('q') }}" placeholder="LJR-2611-0042" autocomplete="off">
+                    value="{{ request('q') }}" placeholder="GVT-2611-0042" autocomplete="off">
                 <button class="btn btn--secondary" type="submit">
                     <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="11" cy="11" r="6" />

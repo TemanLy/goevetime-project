@@ -62,7 +62,7 @@
                         };
 
                         $channelName = match ($payment?->method) {
-                            'transfer' => 'mutasi ' . strtoupper((string) $payment->provider),
+                            'bank_transfer', 'transfer' => 'mutasi ' . strtoupper((string) $payment->provider),
                             'ewallet' => 'riwayat ' . strtoupper((string) $payment->provider),
                             'qris' => 'laporan QRIS',
                             default => 'mutasi rekening',

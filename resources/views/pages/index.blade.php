@@ -100,7 +100,7 @@
                 <h2 class="board__title eyebrow" id="board-title">
                     Unit siap hari ini
                     {{-- DATA: now()->translatedFormat('D, d M Y') --}}
-                    <span class="num">· Min, 29 Nov 2026</span>
+                    <span class="num">· {{ now()->translatedFormat('D, j M Y') }}</span>
                 </h2>
                 <dl class="board__list">
                     <div class="board__item">
@@ -322,7 +322,7 @@
                 <li class="steps__item">
                     <span class="steps__num num" aria-hidden="true">04</span>
                     <h3 class="steps__title">Ambil kunci</h3>
-                    <p class="steps__text">Tunjukkan kode booking, misalnya <span class="num">LJR-2611-0042</span>,
+                    <p class="steps__text">Tunjukkan kode booking, misalnya <span class="num">GVT-2611-0042</span>,
                         dan KTP asli saat serah terima kendaraan.</p>
                 </li>
             </ol>

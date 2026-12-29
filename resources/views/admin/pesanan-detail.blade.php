@@ -69,7 +69,7 @@
         $lateFeePerHour = (int) config('goevetime.late_fee_per_hour.' . ($vehicle?->type ?? 'mobil'), 50000);
 
         $methodLabel = match ($payment?->method) {
-            'transfer' => 'Transfer bank · ' . strtoupper((string) $payment->provider),
+            'bank_transfer','transfer' => 'Transfer bank · ' . strtoupper((string) $payment->provider),
             'ewallet' => 'E-wallet · ' . strtoupper((string) $payment->provider),
             'qris' => 'QRIS',
             default => strtoupper((string) ($payment?->provider ?? ($payment?->method ?? '-'))),
