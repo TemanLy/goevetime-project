@@ -21,8 +21,7 @@ export default defineConfig({
                 'resources/css/pages/index.css',
                 'resources/css/pages/katalog.css',
                 'resources/css/pages/konfirmasi.css',
-                'resources/css/pages/pesanan.css',
-                'resources/css/pages/style-guide.css'
+                'resources/css/pages/pesanan.css'
             ],
             refresh: true,
             fonts: [
