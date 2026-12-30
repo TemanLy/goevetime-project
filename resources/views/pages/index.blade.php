@@ -106,18 +106,12 @@
                     <div class="board__item">
                         <dt>Mobil</dt>
                         {{-- DATA: $stats->cars_available --}}
-                        <dd class="board__value num">
-                            <p class="eyebrow"><span class="num">{{ $categoryCounts['mobil'] ?? 0 }}</span> unit siap
-                            </p>
-                        </dd>
+                        <dd class="board__value num">{{ $categoryCounts['mobil'] ?? 0 }}</dd>
                     </div>
                     <div class="board__item">
                         <dt>Motor</dt>
                         {{-- DATA: $stats->motorcycles_available --}}
-                        <dd class="board__value num">
-                            <p class="eyebrow"><span class="num">{{ $categoryCounts['motor'] ?? 0 }}</span> unit siap
-                            </p>
-                        </dd>
+                        <dd class="board__value num">{{ $categoryCounts['motor'] ?? 0 }}</dd>
                     </div>
                     <div class="board__item">
                         <dt>Titik ambil</dt>
